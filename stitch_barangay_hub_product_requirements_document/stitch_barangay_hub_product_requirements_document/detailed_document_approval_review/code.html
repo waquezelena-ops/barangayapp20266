@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Approval • The Civic Sentinel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb3ad",
+              "inverse-on-surface": "#f0f1f3",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#ff8a83",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#410004",
+              "on-primary-fixed": "#00164e",
+              "surface-container-highest": "#e1e2e4",
+              "secondary-fixed": "#6ffbbe",
+              "tertiary-fixed": "#ffdad7",
+              "outline": "#757682",
+              "secondary": "#006c49",
+              "tertiary": "#5c0008",
+              "on-secondary-fixed": "#002113",
+              "background": "#f8f9fb",
+              "on-background": "#191c1e",
+              "on-error": "#ffffff",
+              "outline-variant": "#c5c5d3",
+              "surface-container-low": "#f3f4f6",
+              "inverse-surface": "#2e3132",
+              "surface-bright": "#f8f9fb",
+              "surface-tint": "#4059aa",
+              "surface-dim": "#d9dadc",
+              "secondary-fixed-dim": "#4edea3",
+              "surface-container": "#edeef0",
+              "primary-fixed-dim": "#b6c4ff",
+              "primary-container": "#1e3a8a",
+              "primary-fixed": "#dce1ff",
+              "on-secondary": "#ffffff",
+              "secondary-container": "#6cf8bb",
+              "on-error-container": "#93000a",
+              "on-primary-container": "#90a8ff",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#444651",
+              "error": "#ba1a1a",
+              "on-secondary-container": "#00714d",
+              "on-primary-fixed-variant": "#264191",
+              "surface": "#f8f9fb",
+              "on-surface": "#191c1e",
+              "tertiary-container": "#860011",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#b6c4ff",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-container-high": "#e7e8ea",
+              "primary": "#00236f",
+              "on-tertiary-fixed-variant": "#930013",
+              "surface-variant": "#e1e2e4"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tonal-transition { transition: background-color 0.3s ease; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 flex items-center px-6 h-16 bg-slate-50/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-4 w-full max-w-7xl mx-auto">
+<button class="material-symbols-outlined text-blue-900 p-2 hover:bg-slate-100 transition-colors rounded-full active:scale-95 duration-200">arrow_back</button>
+<h1 class="font-inter headline-sm font-semibold tracking-tight text-blue-900 flex-grow">Resident Name • #REQ-8821</h1>
+<div class="flex items-center gap-2 px-3 py-1 bg-secondary-container/30 rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">Cloud Synced</span>
+</div>
+<button class="material-symbols-outlined text-blue-900 p-2 hover:bg-slate-100 transition-colors rounded-full active:scale-95 duration-200">more_vert</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Profile & Checklist -->
+<div class="lg:col-span-4 flex flex-col gap-8">
+<!-- Resident Profile Card -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_8px_24px_rgba(25,28,30,0.04)]">
+<div class="flex items-start gap-5">
+<div class="relative">
+<img alt="Resident Portrait" class="w-20 h-20 rounded-full object-cover grayscale-[0.2]" data-alt="Professional portrait of a male resident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCofOck2VxG9kI963hQ_TxSM71k-ij2X89QfpiB87Sj46z7WvGoqspoUd4PZ16N5FDArPqBTdeMDr9bufRXNpvQWmix9Za48OqZMePuBbKo5oKIedIU1T-JwEZ3EF-Sh6YPl8Bsf1LnaThbvfl4AinTqmFiVCG1fqmRm72Bv1dsn3xeGX6MbpL9OJfp-5_pLmq1Ild0g7kLV2ngdfLY1AQX3JZK3I-vsnLadmDOGJw5MYdbtrBYjRcWwTIURhhuW36S8H8Uhi9bd4kL"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary-container text-on-secondary-container p-1 rounded-full border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="label-md text-primary font-bold tracking-widest uppercase mb-1">Level 2 Resident</span>
+<h2 class="headline-sm text-on-surface font-bold leading-tight">Mateo S. Dela Cruz</h2>
+<p class="text-on-surface-variant text-sm font-medium">ID: PH-RES-2024-8821</p>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-surface-container-high flex justify-between items-center">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-tighter text-on-surface-variant/60 font-bold">Registration Date</span>
+<span class="text-sm font-semibold text-on-surface">Oct 12, 2023</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="text-[10px] uppercase tracking-tighter text-on-surface-variant/60 font-bold">Current Status</span>
+<span class="text-sm font-bold text-tertiary">Pending Review</span>
+</div>
+</div>
+</section>
+<!-- Verification Checklist -->
+<section class="bg-surface-container-low rounded-xl p-6">
+<h3 class="title-md text-on-surface mb-4 font-bold">Verification Checklist</h3>
+<div class="space-y-4">
+<label class="flex items-center gap-4 group cursor-pointer p-3 bg-surface-container-lowest rounded-xl hover:bg-white transition-colors">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary transition-all" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">ID Authenticity</span>
+<span class="text-[11px] text-on-surface-variant">Check for watermarks and holographic seals.</span>
+</div>
+</label>
+<label class="flex items-center gap-4 group cursor-pointer p-3 bg-surface-container-lowest rounded-xl hover:bg-white transition-colors">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary transition-all" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Proof of Residency</span>
+<span class="text-[11px] text-on-surface-variant">Verify utility bill matches declared address.</span>
+</div>
+</label>
+<label class="flex items-center gap-4 group cursor-pointer p-3 bg-surface-container-lowest rounded-xl hover:bg-white transition-colors">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary transition-all" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Photo Clarity</span>
+<span class="text-[11px] text-on-surface-variant">Selfie matches ID photo without obstruction.</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Internal Notes -->
+<section class="flex flex-col gap-2">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant ml-1">Staff Findings &amp; Notes</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-outline-variant" placeholder="Add observation details for the approval history..." rows="4"></textarea>
+</section>
+</div>
+<!-- Right Column: Document Preview & Comparison -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Document Thumbnails (Horizontal Scroll) -->
+<section class="flex flex-col gap-3">
+<div class="flex justify-between items-end px-1">
+<h3 class="title-md font-bold text-on-surface">Document Evidence</h3>
+<span class="label-md text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">3 Files Uploaded</span>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar">
+<div class="flex-none w-48 aspect-[3/4] bg-surface-container-high rounded-xl overflow-hidden group cursor-zoom-in relative">
+<img alt="National ID" class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Official identification card preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAkez2fymeJXpXEuSTH7GabzqLeepaculSaD1HdcGzyGuPU4i4JfqKWfdhqmrN9MEQVKuCtyxEw0QaCOmhVG6qYtcBSqDl4ndtgUpRDuEj6vArX3Ug9W0uqB4AjSYdjjFpSI2JEgz1hVOfLGw54-EDFsoZQUAGuk5JhCaHeLQMkS2_yEm7tpctHF6Af6XpRs7LK2IJwiqasetir3_66V0lS61qqr4JQ-5p5deQ0fagxhXfa6PUnl2QzcNLx6bqzrpoT2iv4OuJZeOg"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">fullscreen</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 bg-black/60 backdrop-blur-md p-2 rounded-lg">
+<p class="text-[10px] text-white font-bold truncate">PH_NATIONAL_ID.jpg</p>
+</div>
+</div>
+<div class="flex-none w-48 aspect-[3/4] bg-surface-container-high rounded-xl overflow-hidden group cursor-zoom-in relative">
+<img alt="Utility Bill" class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Utility bill document preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAbFFED4gijLMR7gbhrjThNkiOHp5C6N2sDLPWjtldAGDnUwi0RFw4RusUu7_cGAzsyT0gGBPfR9oV33F8EvZ-1OVhnvwlG4lA_63wTyXJFnPb2LLrgy6o99qr7TmfJ9NkRwSVo64JRZo_KwiLXLbAa3rGYakzrFDF8LtpNEj05nPmV9wiPHOjBqre243wTik1Xe2c9Jhi2MpgZxT5muGnmooyM68_nIDkHK2b_fTjS2K_e9MqOPL48bfnzqO_9kBGr0_UiwvBNURk"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">fullscreen</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 bg-black/60 backdrop-blur-md p-2 rounded-lg">
+<p class="text-[10px] text-white font-bold truncate">MERALCO_BILL_MAR24.pdf</p>
+</div>
+</div>
+<div class="flex-none w-48 aspect-[3/4] bg-surface-container-high rounded-xl overflow-hidden group cursor-zoom-in relative border-2 border-dashed border-outline-variant flex items-center justify-center">
+<div class="text-center p-4">
+<span class="material-symbols-outlined text-outline-variant text-4xl mb-2">description</span>
+<p class="text-[10px] text-on-surface-variant font-bold">BARANGAY_CERT.pdf</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Comparison Grid (Bento Style) -->
+<section class="bg-surface-container-low rounded-2xl p-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="md:col-span-2">
+<h3 class="title-md font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                                Profile Reconciliation
+                            </h3>
+</div>
+<!-- Data Row 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-primary shadow-sm">
+<label class="label-md text-on-surface-variant font-bold opacity-60">Full Name (Profile)</label>
+<p class="body-lg font-bold text-on-surface mt-1">Mateo Santos Dela Cruz</p>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-secondary-fixed-dim shadow-sm">
+<label class="label-md text-on-surface-variant font-bold opacity-60">Extracted from National ID</label>
+<div class="flex items-center gap-2 mt-1">
+<p class="body-lg font-bold text-on-surface">MATEO S. DELA CRUZ</p>
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+</div>
+</div>
+<!-- Data Row 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-primary shadow-sm">
+<label class="label-md text-on-surface-variant font-bold opacity-60">Date of Birth</label>
+<p class="body-lg font-bold text-on-surface mt-1">July 24, 1988</p>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-secondary-fixed-dim shadow-sm">
+<label class="label-md text-on-surface-variant font-bold opacity-60">Extracted from National ID</label>
+<div class="flex items-center gap-2 mt-1">
+<p class="body-lg font-bold text-on-surface">1988/07/24</p>
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+</div>
+</div>
+<!-- Data Row 3 (Address) -->
+<div class="md:col-span-2 bg-surface-container-lowest p-5 rounded-xl border-l-4 border-error/40 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<label class="label-md text-on-surface-variant font-bold opacity-60">Registered Address</label>
+<p class="body-lg font-bold text-on-surface mt-1">#42 Mangga St., Zone 4, Barangay Central</p>
+</div>
+<div class="text-right">
+<label class="label-md text-on-surface-variant font-bold opacity-60">Utility Bill Match</label>
+<p class="body-lg font-bold text-tertiary mt-1">#42-A Mangga St.</p>
+<span class="text-[10px] font-bold text-tertiary uppercase">Minor Discrepancy</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions Section -->
+<div class="flex flex-col sm:flex-row gap-4 mt-4">
+<button class="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-xl font-bold active:scale-[0.98] transition-all shadow-lg">
+<span class="material-symbols-outlined">approval_delegation</span>
+                        Approve with Digital Seal
+                    </button>
+<button class="flex-1 flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-4 rounded-xl font-bold active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">history_edu</span>
+                        Request Revision
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-white/80 backdrop-blur-md rounded-t-2xl shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] md:hidden">
+<a class="flex flex-col items-center justify-center text-slate-500 px-5 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Pending</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-100/50 text-blue-800 rounded-xl px-5 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Verified</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-5 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">History</span>
+</a>
+</nav>
+<!-- Floating Action Button Suppression - Not rendered per instruction for detail screens -->
+</body></html>

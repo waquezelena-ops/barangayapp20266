@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Review | Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#ff8a83",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-tertiary-fixed": "#410004",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#00164e",
+                        "surface-container-highest": "#e1e2e4",
+                        "tertiary": "#5c0008",
+                        "on-secondary-fixed": "#002113",
+                        "background": "#f8f9fb",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#ffdad7",
+                        "outline": "#757682",
+                        "secondary": "#006c49",
+                        "outline-variant": "#c5c5d3",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9fb",
+                        "surface-container-low": "#f3f4f6",
+                        "inverse-surface": "#2e3132",
+                        "surface-dim": "#d9dadc",
+                        "surface-tint": "#4059aa",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container": "#edeef0",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "primary-container": "#1e3a8a",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#444651",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#90a8ff",
+                        "surface": "#f8f9fb",
+                        "on-secondary-container": "#00714d",
+                        "on-primary-fixed-variant": "#264191",
+                        "tertiary-container": "#860011",
+                        "on-surface": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-container-high": "#e7e8ea",
+                        "primary": "#00236f",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "surface-variant": "#e1e2e4",
+                        "on-secondary-fixed-variant": "#005236"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(248, 249, 251, 0.8);
+            backdrop-filter: blur(15px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- TopAppBar Section -->
+<header class="fixed top-0 w-full z-50 glass-header shadow-sm border-none">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-none">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low transition-colors active:scale-95 duration-200 rounded-full">
+<span class="material-symbols-outlined text-primary-container">arrow_back</span>
+</button>
+<h1 class="font-headline font-semibold text-lg tracking-tight text-primary-container">Document Review</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-low transition-colors active:scale-95 duration-200 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-high h-[1px] w-full"></div>
+</header>
+<main class="pt-24 pb-12 px-6 max-w-7xl mx-auto space-y-10">
+<!-- Resident Header (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 bg-surface-container-lowest p-6 rounded-xl flex items-center gap-6">
+<div class="relative">
+<img alt="Resident Portrait" class="w-24 h-24 rounded-full object-cover ring-4 ring-surface-container" data-alt="Professional portrait of a male resident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVrbUgG7h9DNUBhUKPGwtS8UL1Hx4rP-VDobH81AFxWFdkQLWGzSBgJQsIBQcMU5TZ-_gXdGgukQYiibzxo5ZqiGGGwlMTnB8bR5kTybag9SM7qcFN2PUnGZ4ZZa46_cWAEUDYJKC7Ng-dwNdOLdKBgej6BTxhHJK-Ul7Ikao1RvwJa1rHzHT0hpqyqsDA5vm34IvVHHTXc5UsVJ3vbA7PbJbzNye2C_xBRHtc4k4hodNVmAuj4czZpj2bu5dK3Sz-xcub87P76-MO"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest p-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-error text-xl" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h2 class="text-2xl font-headline font-bold text-on-surface">Mateo Rodriguez</h2>
+<span class="bg-error-container text-on-error-container px-3 py-0.5 rounded-full text-xs font-label font-bold uppercase tracking-wider">Unverified</span>
+</div>
+<p class="text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                        Joined on Oct 24, 2023
+                    </p>
+<div class="mt-3 flex gap-4">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-full text-xs font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                            Zone 4, District 2
+                        </div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-low rounded-full text-xs font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">mail</span>
+                            m.rodriguez@email.com
+                        </div>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container p-6 rounded-xl flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-on-primary-container/80 text-xs font-label uppercase tracking-widest mb-1">Queue Priority</p>
+<p class="text-on-primary text-xl font-headline font-bold">Standard Review</p>
+</div>
+<div class="relative z-10 text-on-primary-container text-sm">
+                    Assigned to: Level 2 Staff
+                </div>
+<!-- Decorative pattern -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full -ml-12 -mb-12"></div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Left Column: Document Viewing -->
+<div class="lg:col-span-7 space-y-10">
+<!-- Government ID Viewer -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-title-md font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">badge</span>
+                            Government Issued ID
+                        </h3>
+<div class="flex items-center gap-2 text-secondary font-medium text-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Verified Legibility
+                        </div>
+</div>
+<div class="relative group cursor-zoom-in">
+<div class="bg-surface-container-highest rounded-xl aspect-[1.6/1] overflow-hidden flex items-center justify-center">
+<img alt="Sample ID Card" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A sample government identification card with text and photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN9mD4vIBGZ_2f4HeMSH7Wf1o2C_9gcN-kKVf2QLTi-R6FRYaEdDg28W3iYmRe34U7ygnVD7OIqO_66qOrwO-vpclTw_0ozqajQewFNq3usQ6OFImH0h8uRhdODpa5Cgc7KxKkQyiyVFdwiAxBlFEEOA4qFRVWKCNY3CGMYS-KzZtVKTIO4F8afOIdweiKh0TVD8DqLamS68qtSBMpLuRtC3eSk5vkSSVDjSbNvUKYv9c_OuHSQb46abFYtV68qJ2bPn5fVZGmyrUn"/>
+</div>
+<div class="absolute bottom-4 right-4 bg-surface-container-lowest/80 backdrop-blur-md p-3 rounded-full shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary-container">zoom_in</span>
+</div>
+<div class="absolute top-4 left-4 bg-primary-container text-on-primary px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-tighter">
+                            National ID
+                        </div>
+</div>
+</div>
+<!-- Residency Proof -->
+<div class="space-y-4">
+<h3 class="text-title-md font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">description</span>
+                        Proof of Residency
+                    </h3>
+<div class="bg-surface-container-low p-6 rounded-xl border-dashed border-2 border-outline-variant flex flex-col items-center justify-center text-center gap-4 min-h-[240px]">
+<img alt="Utility Bill Document" class="w-32 h-44 object-cover shadow-md rounded-sm rotate-2" data-alt="Detailed utility bill document on paper surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVkoUBc9BXflMD1clb69J8hm6JXzvMaMn_lnQUf2cZmvNhRvqMByKVwaCpdL3jBsaE2Unt_PPTPp4vA8TJSXFxepcFPGM40UouCBnQquqX35lR5GTVPRXHQLhah188HE48bfmjCSTMoUW2utStulrD9j4euaD32kaMzO6b34x6XDXKlHM62EdvvAbNt7CTgHgarxPjQLkwcZI_rtaWrYK-bkU5KD6eBrvdyhqy5xtYrBc6cC_xCNP0C3sU0fSsinQ2O2nFWIKC9-yc"/>
+<div>
+<p class="font-semibold text-on-surface text-sm">Utility Bill - September 2023</p>
+<p class="text-xs text-on-surface-variant">Click to view full document (PDF, 2.4 MB)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Verification & Actions -->
+<div class="lg:col-span-5 space-y-10">
+<!-- Data Verification Table -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-6">
+<h3 class="text-title-md font-semibold text-on-surface">Data Verification</h3>
+<div class="space-y-6">
+<!-- Row: Full Name -->
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<p class="text-[10px] font-label text-outline uppercase tracking-wider">Full Name</p>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm font-medium text-on-surface">Mateo Luis Rodriguez</p>
+<p class="text-xs text-on-surface-variant italic">ID: MATEO L. RODRIGUEZ</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Row: Birth Date -->
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<p class="text-[10px] font-label text-outline uppercase tracking-wider">Birth Date</p>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm font-medium text-on-surface">May 12, 1992</p>
+<p class="text-xs text-on-surface-variant italic">ID: 12-05-1992</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Row: Address -->
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<p class="text-[10px] font-label text-outline uppercase tracking-wider">Address</p>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm font-medium text-on-surface">124 Maple Avenue, Quezon City</p>
+<p class="text-xs text-on-surface-variant italic">ID: 124 MAPLE AVE, Q.C.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Row: ID Number -->
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<p class="text-[10px] font-label text-outline uppercase tracking-wider">ID Number</p>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm font-medium text-on-surface">7440-2210-9988-5124</p>
+<p class="text-xs text-error font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">warning</span>
+                                        Manual Review Required
+                                    </p>
+</div>
+</div>
+<button class="text-primary-container p-1 hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined">edit_square</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Staff Review Actions -->
+<div class="bg-surface-container-low p-6 rounded-xl space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-label text-on-surface-variant uppercase tracking-widest ml-1">Internal Reviewer Notes</label>
+<textarea class="w-full h-32 bg-surface-container-lowest border-none rounded-xl text-sm focus:ring-2 focus:ring-primary-container resize-none" placeholder="Enter private observations or reasons for request..."></textarea>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-xl font-headline font-bold flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">verified</span>
+                            Approve Verification
+                        </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-surface-container-high text-on-surface-variant py-3 rounded-xl font-semibold text-sm hover:bg-surface-dim transition-colors active:scale-[0.98]">
+                                Request Revision
+                            </button>
+<button class="text-error font-semibold text-sm hover:bg-error-container/20 py-3 rounded-xl transition-colors active:scale-[0.98]">
+                                Reject Request
+                            </button>
+</div>
+</div>
+</div>
+<!-- System Info -->
+<div class="px-2 flex items-center justify-between text-[10px] font-medium text-outline uppercase tracking-widest">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+                        Sync Status: Ready
+                    </div>
+<div>
+                        Supabase RBAC: staff_lvl_2
+                    </div>
+</div>
+</div>
+</div>
+</main>
+<!-- Navigation suppressed for focused task flow (Document Review) -->
+</body></html>

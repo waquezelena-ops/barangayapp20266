@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Civic Sentinel - Analytics Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e1e2e4",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-bright": "#f8f9fb",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "primary-fixed": "#dce1ff",
+                        "on-surface": "#191c1e",
+                        "secondary": "#006c49",
+                        "surface-dim": "#d9dadc",
+                        "outline": "#757682",
+                        "on-primary-fixed": "#00164e",
+                        "on-primary-container": "#90a8ff",
+                        "on-background": "#191c1e",
+                        "primary-container": "#1e3a8a",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9fb",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary": "#00236f",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-tertiary-container": "#ff8a83",
+                        "tertiary": "#5c0008",
+                        "inverse-primary": "#b6c4ff",
+                        "surface": "#f8f9fb",
+                        "on-surface-variant": "#444651",
+                        "tertiary-container": "#860011",
+                        "on-tertiary-fixed": "#410004",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container": "#edeef0",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e2e4",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "outline-variant": "#c5c5d3",
+                        "surface-tint": "#4059aa",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary-container": "#00714d",
+                        "inverse-surface": "#2e3132"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-6 py-3 w-full font-inter antialiased">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tight text-blue-900 dark:text-blue-50">The Civic Sentinel</span>
+<div class="hidden md:flex gap-6 ml-10">
+<span class="text-blue-700 dark:text-blue-300 font-semibold cursor-pointer">Executive Summary</span>
+<span class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded cursor-pointer">Resources</span>
+<span class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded cursor-pointer">Archive</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Search analytics..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-100 rounded-full transition-colors active:scale-95 duration-200" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-100 rounded-full transition-colors active:scale-95 duration-200" data-icon="settings">settings</button>
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Official Profile avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUZb6BNbwd2r9VTE5f2ahcJ2SKbr2l-yupMPbriQn03PiGMOLN9z4VLmEXYpYSiTak0RR-nU4wYR4tXRVXpCii1c2qdI34VeEMxUJo4Eook5L0qSDdBOMDMMfX08vOD3TuXYHwGJW44gSXLn43SzaA6EWI6vkznuzo91iagZHAquMYEzKKGYvlOgFntokrcMS3_Uqe5iHwwHlkTFD4liA1qQOVIHzT2aMpgP5DxnBc_evdPlalWumc8dyjgR2jbh-TkNPByH9sWC6v"/>
+</div>
+</header>
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-slate-50 dark:bg-slate-950 flex flex-col h-full pt-20 pb-6 hidden md:flex font-inter text-sm font-medium">
+<div class="px-6 mb-8">
+<h2 class="text-lg font-bold text-blue-900 dark:text-blue-50">Official Insights</h2>
+<p class="text-xs text-slate-500">Barangay Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-100 rounded-lg px-4 py-2 mx-2 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Executive Summary</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 px-4 py-2 mx-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span>Health Metrics</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 px-4 py-2 mx-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span>Security Alerts</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 px-4 py-2 mx-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Document Flow</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 px-4 py-2 mx-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</div>
+</nav>
+<div class="px-4 mb-4">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-3 rounded-xl font-semibold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+                Generate Report
+            </button>
+</div>
+<div class="mt-auto space-y-1">
+<div class="text-slate-600 dark:text-slate-400 px-4 py-2 mx-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 px-4 py-2 mx-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 px-6 pb-12 lg:px-12">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
+<div>
+<p class="text-label-md uppercase tracking-widest text-primary font-semibold mb-2">Analytics Hub</p>
+<h1 class="text-3xl font-bold tracking-tight text-on-surface">Official Dashboard</h1>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-high text-on-surface-variant px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2 transition-colors hover:bg-surface-dim">
+<span class="material-symbols-outlined text-lg">download</span>
+                    Export CSV
+                </button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+                    Official PDF Summary
+                </button>
+</div>
+</header>
+<!-- KPI Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-error">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-md uppercase text-outline font-semibold">Active SOS Alerts</span>
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded text-xs font-bold animate-pulse">URGENT</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-extrabold text-error">03</span>
+<span class="text-sm text-on-surface-variant font-medium">Pending Response</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-md uppercase text-outline font-semibold">Document Clearances</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-extrabold text-primary">12</span>
+<span class="text-sm text-on-surface-variant font-medium">Awaiting Review</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-secondary">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-md uppercase text-outline font-semibold">Health Visits Today</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-extrabold text-secondary">28</span>
+<span class="text-sm text-on-surface-variant font-medium">Scheduled</span>
+</div>
+</div>
+</section>
+<!-- Main Data Visualization -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+<!-- Sophisticated Trend Analysis -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-sm relative overflow-hidden">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="text-title-md font-bold text-on-surface">Incident Trend Analysis</h3>
+<p class="text-sm text-on-surface-variant">Last 7 days community engagement data</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-medium text-outline">Complaints</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-xs font-medium text-outline">Health Visits</span>
+</div>
+</div>
+</div>
+<!-- Mock Chart Visualization -->
+<div class="h-64 flex items-end justify-between gap-4 px-2 relative">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between py-1 border-b border-outline-variant">
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+</div>
+<!-- Bars/Lines Mock -->
+<div class="flex-1 flex flex-col justify-end gap-1 group">
+<div class="w-full bg-primary/20 rounded-t h-[40%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-full bg-secondary/20 rounded-t h-[60%] hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-center mt-2 font-semibold">MON</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 group">
+<div class="w-full bg-primary/20 rounded-t h-[55%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-full bg-secondary/20 rounded-t h-[45%] hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-center mt-2 font-semibold">TUE</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 group">
+<div class="w-full bg-primary/20 rounded-t h-[30%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-full bg-secondary/20 rounded-t h-[80%] hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-center mt-2 font-semibold">WED</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 group">
+<div class="w-full bg-primary/20 rounded-t h-[70%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-full bg-secondary/20 rounded-t h-[50%] hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-center mt-2 font-semibold">THU</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 group">
+<div class="w-full bg-primary/20 rounded-t h-[45%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-full bg-secondary/20 rounded-t h-[65%] hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-center mt-2 font-semibold">FRI</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 group">
+<div class="w-full bg-primary/20 rounded-t h-[20%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-full bg-secondary/20 rounded-t h-[30%] hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-center mt-2 font-semibold">SAT</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1 group">
+<div class="w-full bg-primary/20 rounded-t h-[15%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-full bg-secondary/20 rounded-t h-[20%] hover:bg-secondary/40 transition-colors"></div>
+<span class="text-[10px] text-center mt-2 font-semibold">SUN</span>
+</div>
+</div>
+</div>
+<!-- Operational Efficiency -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm text-center">
+<h3 class="text-sm font-bold text-on-surface-variant mb-6 uppercase tracking-wider">Doc Throughput</h3>
+<div class="relative w-32 h-32 mx-auto mb-4">
+<!-- Progress Gauge Mock -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364" stroke-dashoffset="44" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center rotate-90">
+<span class="text-2xl font-bold text-on-surface">88%</span>
+<span class="text-[10px] text-outline font-medium uppercase">Goal</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant">Daily target nearly achieved</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<h3 class="text-sm font-bold text-on-surface-variant mb-4 uppercase tracking-wider">Verification Progress</h3>
+<div class="space-y-4">
+<div class="flex justify-between text-xs font-semibold mb-1">
+<span>Resident Identity</span>
+<span class="text-primary">72%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 72%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inventory and Health Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+<!-- Health Inventory -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<h3 class="text-title-md font-bold text-on-surface">Health Center Inventory</h3>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium text-on-surface">COVID-19 Vaccines</span>
+<span class="text-xs font-bold text-secondary bg-secondary-container px-2 py-0.5 rounded">Optimal - 82%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="bg-secondary h-full rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium text-on-surface">PPE Sets</span>
+<span class="text-xs font-bold text-error bg-error-container px-2 py-0.5 rounded">Low Stock - 14%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="bg-error h-full rounded-full" style="width: 14%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium text-on-surface">First Aid Kits</span>
+<span class="text-xs font-bold text-outline bg-surface-container-high px-2 py-0.5 rounded">Stable - 58%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="bg-blue-900 h-full rounded-full" style="width: 58%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Heatmap / District List -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm overflow-hidden relative">
+<h3 class="text-title-md font-bold text-on-surface mb-6">Regional Alert Density</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg flex justify-between items-center">
+<div>
+<p class="text-xs font-bold text-outline uppercase">District 1</p>
+<p class="text-lg font-bold">12 Cases</p>
+</div>
+<span class="w-3 h-3 rounded-full bg-error"></span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex justify-between items-center">
+<div>
+<p class="text-xs font-bold text-outline uppercase">District 2</p>
+<p class="text-lg font-bold">04 Cases</p>
+</div>
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex justify-between items-center">
+<div>
+<p class="text-xs font-bold text-outline uppercase">District 3</p>
+<p class="text-lg font-bold">08 Cases</p>
+</div>
+<span class="w-3 h-3 rounded-full bg-error/40"></span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex justify-between items-center">
+<div>
+<p class="text-xs font-bold text-outline uppercase">District 4</p>
+<p class="text-lg font-bold">02 Cases</p>
+</div>
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+</div>
+</div>
+<!-- Map representation -->
+<div class="mt-6 h-32 w-full rounded-lg bg-slate-200 overflow-hidden relative grayscale opacity-60">
+<img class="w-full h-full object-cover" data-alt="Stylized district map layout" data-location="Manila" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR3oj5eINpafQDt1KC89QhnsVeEmwlwhX8RI7L-df61iALDtJAG07GGzaU5lxoder7U6YNLpQSnDAKbBFjp_a2NlkJcdSZIh-vm14LaS7w2Ru0xKvaOOJ7HtWvl-tdBr_vgjV2nqvgoXG97e6ivxM__6C697xuH-9VOhOT1w5jcHL56SkUAT0yUkNnSeXZo8CRoM4Wpe1V5CopgtbMSy1uIHaUpMKu4sIpHhNlfGCc6rmzBakSwtk00SJ9r1Wce00K_5WnPQ5c8ZR9"/>
+<div class="absolute inset-0 bg-blue-900/10"></div>
+</div>
+</div>
+</div>
+<!-- Technical System Pulse -->
+<footer class="bg-surface-container-low p-6 rounded-2xl flex flex-wrap gap-10 items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<div>
+<p class="text-[10px] font-bold text-outline uppercase leading-tight">Sync Latency</p>
+<p class="text-sm font-bold text-on-surface">14ms <span class="text-secondary font-medium ml-1">Near Real-time</span></p>
+</div>
+</div>
+<div class="flex items-center gap-3 border-l border-outline-variant pl-6">
+<span class="material-symbols-outlined text-outline text-sm">database</span>
+<div>
+<p class="text-[10px] font-bold text-outline uppercase leading-tight">Local Storage</p>
+<p class="text-sm font-bold text-on-surface">42.8 MB <span class="text-outline font-medium ml-1">of 512 MB</span></p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">sync</span>
+                    Offline-First Enabled (WatermelonDB)
+                </span>
+<span class="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-secondary">check_circle</span>
+                    Supabase Connected
+                </span>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Mobile/Tablet Viewports) -->
+<div class="fixed bottom-8 right-8 md:hidden">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary w-14 h-14 rounded-full shadow-2xl flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</body></html>

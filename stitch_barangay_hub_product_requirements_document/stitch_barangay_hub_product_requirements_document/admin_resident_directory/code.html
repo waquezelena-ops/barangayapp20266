@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resident Directory | Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed": "#00164e",
+                        "surface-variant": "#e1e2e4",
+                        "surface-tint": "#4059aa",
+                        "outline": "#757682",
+                        "tertiary": "#5c0008",
+                        "surface-container-high": "#e7e8ea",
+                        "inverse-on-surface": "#f0f1f3",
+                        "primary": "#00236f",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-container-highest": "#e1e2e4",
+                        "background": "#f8f9fb",
+                        "surface": "#f8f9fb",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-container": "#860011",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-primary": "#b6c4ff",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#1e3a8a",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-fixed": "#dce1ff",
+                        "on-primary-container": "#90a8ff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#444651",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary-container": "#ff8a83",
+                        "on-background": "#191c1e",
+                        "secondary": "#006c49",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-secondary-container": "#00714d",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeef0",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "outline-variant": "#c5c5d3",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "surface-dim": "#d9dadc",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fb"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-nav {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+        .tap-highlight-none { -webkit-tap-highlight-color: transparent; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#1E3A8A]" data-icon="shield_person">shield_person</span>
+<h1 class="text-xl font-bold text-[#1E3A8A] font-headline tracking-tight">Resident Directory</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#f3f4f6]/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#44474e]" data-icon="search">search</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold">
+                    AD
+                </div>
+</div>
+</div>
+<div class="bg-gradient-to-b from-[#f3f4f6] to-transparent h-4"></div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto space-y-10">
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[12px] font-medium tracking-wide uppercase text-on-surface-variant mb-1">Total Users</p>
+<h2 class="text-4xl font-bold text-on-background tracking-tighter">1,284</h2>
+</div>
+<span class="material-symbols-outlined text-primary/20 text-4xl" data-icon="group">group</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-secondary text-sm font-semibold flex items-center">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up">trending_up</span>
+                        +12%
+                    </span>
+<span class="text-on-surface-variant text-xs">from last month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-tertiary-container">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[12px] font-medium tracking-wide uppercase text-on-surface-variant mb-1">Pending Verifications</p>
+<h2 class="text-4xl font-bold text-on-background tracking-tighter">42</h2>
+</div>
+<span class="material-symbols-outlined text-tertiary/20 text-4xl" data-icon="pending_actions">pending_actions</span>
+</div>
+<div class="mt-4">
+<button class="text-primary text-xs font-bold uppercase tracking-widest hover:underline">Review Now</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-secondary">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-[12px] font-medium tracking-wide uppercase text-on-surface-variant mb-1">Active Officials</p>
+<h2 class="text-4xl font-bold text-on-background tracking-tighter">18</h2>
+</div>
+<span class="material-symbols-outlined text-secondary/20 text-4xl" data-icon="verified_user">verified_user</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-surface-container-high"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-surface-container-high"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-surface-container-high"></div>
+</div>
+<span class="text-on-surface-variant text-xs">+15 others</span>
+</div>
+</div>
+</section>
+<section class="space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<h3 class="text-xl font-semibold tracking-tight">System Registry</h3>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="bg-primary-container text-white px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">All Members</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">Verified</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">Unverified</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">Staff</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm transition-transform hover:scale-[1.01]">
+<div class="flex items-center gap-4 mb-6">
+<div class="relative">
+<img alt="Resident" class="w-14 h-14 rounded-full object-cover" data-alt="Professional headshot of a smiling middle-aged man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmA4viULpuEL7-4E2S7XEwXuqnvawjEojgwS-cFrMVHn-MFKOdNcKydyd_2z8sfkJTbMidW9xyxeE3H1k4Nuzs15Uqb-7y0UVq0g5U29IC0kjclKyU6Hcvp5usfv6TrwupyHA-ZxQWb9cKtP4TG241s3GOHYsbTvwodG_idR2ZvSERiYjuODuI5bppfpeNIpZVjpCPXuPzU4UzpRE9wrn__3MFQ_MtO-7-Thdg97T7-nLJF1rmp2cwZozhKGVyCO7K-y3E0DOLu7hs"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary-container text-on-secondary-container p-0.5 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-[14px] block" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg text-on-background leading-tight">Marcus Thorne</h4>
+<p class="text-sm text-on-surface-variant">Joined Jan 12, 2024</p>
+</div>
+<div class="bg-secondary-container/30 px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-on-secondary-container uppercase tracking-widest">Verified</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 mb-6 flex justify-between items-center">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Current Role</p>
+<span class="text-sm font-semibold text-primary">Resident</span>
+</div>
+<span class="material-symbols-outlined text-primary/40" data-icon="shield">shield</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="upgrade">upgrade</span>
+                            Promote
+                        </button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="manage_accounts">manage_accounts</span>
+                            Status
+                        </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm transition-transform hover:scale-[1.01]">
+<div class="flex items-center gap-4 mb-6">
+<div class="relative">
+<img alt="Resident" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a professional young woman with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk1deGTvLHpvI16p3dfKn_h7jIh5h4W9uY_37jxrBma3SdQxx1DUJGCV4D75ThHMnvq0uBq9nk7IZtclFfdMIWgox908j1DPZlH74QGKHE_wdM3PIN5EXtw3kP0ewTBMnOz107GMM0_feEOaKMpwlsZ6ZQ7iLCLtJIPfXdJlOL8Ze8ZYQhmOdOppHCjEilcq4KgBlO1UVOeJLROjFwNG4UcYyzXnyXFp-RWZuqOGAANvWkMiMl9VOEzlLC3zKDJUGgN_fQCieah93G"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary-container text-on-secondary-container p-0.5 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-[14px] block" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg text-on-background leading-tight">Elena Rodriguez</h4>
+<p class="text-sm text-on-surface-variant">Joined Feb 05, 2024</p>
+</div>
+<div class="bg-secondary-container/30 px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-on-secondary-container uppercase tracking-widest">Verified</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 mb-6 flex justify-between items-center">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Current Role</p>
+<span class="text-sm font-semibold text-secondary">Staff</span>
+</div>
+<span class="material-symbols-outlined text-secondary/40" data-icon="badge">badge</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="upgrade">upgrade</span>
+                            Promote
+                        </button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="manage_accounts">manage_accounts</span>
+                            Status
+                        </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm transition-transform hover:scale-[1.01]">
+<div class="flex items-center gap-4 mb-6">
+<div class="relative">
+<img alt="Resident" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a young man in a casual shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5TepwUe4YVQRyyXlYTOjP71lrg5psHcb2l9o75N8J3UCBr1gHlj1xYKwEvButaphHutUZfq4fsDsXKjMI4WeT7-M5vX_ycqFA4VFd9VTjzd2NwkXOQsJRM2y11VCZwk46b6TUBZk3sT4VkyX_TFogxmDMX5nLDtfkFnb9WWujZVz6Qw0SsGObqC2U1SkhEsaZe45cNsSvrsZA__TG6s5AXWsaH7dAHsE0KK5vZuw_JD0yMt3q9evdPDeEtg1Wsayy9jRIJPgiMbYS"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-highest text-outline p-0.5 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-[14px] block" data-icon="help">help</span>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg text-on-background leading-tight">Julian Vance</h4>
+<p class="text-sm text-on-surface-variant">Joined Today</p>
+</div>
+<div class="bg-surface-container-high px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Unverified</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 mb-6 flex justify-between items-center">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Current Role</p>
+<span class="text-sm font-semibold text-outline">Resident</span>
+</div>
+<span class="material-symbols-outlined text-outline/40" data-icon="person">person</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="upgrade">upgrade</span>
+                            Promote
+                        </button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="manage_accounts">manage_accounts</span>
+                            Status
+                        </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm transition-transform hover:scale-[1.01]">
+<div class="flex items-center gap-4 mb-6">
+<div class="relative">
+<img alt="Resident" class="w-14 h-14 rounded-full object-cover" data-alt="Candid portrait of a woman looking sideways" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjZgCx7vY6qu9ROmnkm0JOa7fH0ahfVWdiC6WLTzzotXpu01i3ojxAcgeMg3fNV70AiFhPVrayezI2v1EF4Y0a-Ry23Tw3xLvsxxdB_I9f93gOHpsFr7JfZST0sjWliyZEx2wcFGY6KG3z8HyIZbTBKYXPjnGSnWhgtR-eH6P0VlvT6p5U-r2OKo7D4aaV4w1gWvPa6JMeGZAdSSGV2Xe5x5pQsALz5BYJnpIAPi8gfqFFYFBPPHIl3hGlGl2epGB1RvqeDC0Rw1rI"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary-container text-on-secondary-container p-0.5 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-[14px] block" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg text-on-background leading-tight">Sarah Jenkins</h4>
+<p class="text-sm text-on-surface-variant">Joined Nov 20, 2023</p>
+</div>
+<div class="bg-secondary-container/30 px-3 py-1 rounded-full">
+<span class="text-[10px] font-bold text-on-secondary-container uppercase tracking-widest">Verified</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 mb-6 flex justify-between items-center">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Current Role</p>
+<span class="text-sm font-semibold text-primary-container">Official</span>
+</div>
+<span class="material-symbols-outlined text-primary-container/40" data-icon="policy">policy</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="upgrade">upgrade</span>
+                            Promote
+                        </button>
+<button class="flex items-center justify-center gap-2 bg-surface-container-high text-on-surface-variant py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="manage_accounts">manage_accounts</span>
+                            Status
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#ffffff]/80 backdrop-blur-[15px] z-50 shadow-[0_-8px_24px_rgba(25,28,30,0.08)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-2 tap-highlight-none transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-[12px] font-medium tracking-wide uppercase mt-1">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#00236f] to-[#1e3a8a] text-white rounded-2xl px-5 py-2 tap-highlight-none transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-['Inter'] text-[12px] font-medium tracking-wide uppercase mt-1">Residents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-2 tap-highlight-none transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-['Inter'] text-[12px] font-medium tracking-wide uppercase mt-1">Security</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-2 tap-highlight-none transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-[12px] font-medium tracking-wide uppercase mt-1">Audit</span>
+</a>
+</nav>
+</body></html>

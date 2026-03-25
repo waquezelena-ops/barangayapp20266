@@ -1,0 +1,1340 @@
+[
+  {
+    "table_name": "barangay_configurations",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "uuid_generate_v4()"
+  },
+  {
+    "table_name": "barangay_configurations",
+    "column_name": "document_fees",
+    "data_type": "jsonb",
+    "column_default": "'{\"Barangay ID\": 100, \"Barangay Clearance\": 50, \"Construction Clearance\": 500, \"Certificate of Indigency\": 0, \"Certificate of Residency\": 50, \"Business Clearance/Permit\": 200}'::jsonb"
+  },
+  {
+    "table_name": "barangay_configurations",
+    "column_name": "ewallet_qr_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "barangay_configurations",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "barangay_news",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "barangay_news",
+    "column_name": "title",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "barangay_news",
+    "column_name": "description",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "barangay_news",
+    "column_name": "image_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "barangay_news",
+    "column_name": "author",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "barangay_news",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "barangay_news",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "benefit_applications",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_applications",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_applications",
+    "column_name": "program_id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_applications",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "benefit_applications",
+    "column_name": "notes",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_applications",
+    "column_name": "form_data",
+    "data_type": "jsonb",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_applications",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "benefit_applications",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "benefit_programs",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_programs",
+    "column_name": "title",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_programs",
+    "column_name": "description",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_programs",
+    "column_name": "category",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_programs",
+    "column_name": "icon",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "benefit_programs",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'active'::text"
+  },
+  {
+    "table_name": "benefit_programs",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "title",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "description",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "image_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'ongoing'::text"
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "start_date",
+    "data_type": "date",
+    "column_default": null
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "end_date",
+    "data_type": "date",
+    "column_default": null
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "budget",
+    "data_type": "numeric",
+    "column_default": null
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "community_projects",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "casenumber",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "type",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "details",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "date",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "mediationdate",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "complaints",
+    "column_name": "mediationlocation",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": "uuid_generate_v4()"
+  },
+  {
+    "table_name": "documents",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "type",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "documents",
+    "column_name": "details",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "date",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "notes",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "form_data",
+    "data_type": "jsonb",
+    "column_default": "'{}'::jsonb"
+  },
+  {
+    "table_name": "documents",
+    "column_name": "rejection_reason",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "documents",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "documents",
+    "column_name": "amount",
+    "data_type": "numeric",
+    "column_default": "0"
+  },
+  {
+    "table_name": "documents",
+    "column_name": "payment_status",
+    "data_type": "text",
+    "column_default": "'unpaid'::text"
+  },
+  {
+    "table_name": "documents",
+    "column_name": "payment_method",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "reference_no",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "documents",
+    "column_name": "payment_screenshot_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "evacuation_centers",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "evacuation_centers",
+    "column_name": "name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "evacuation_centers",
+    "column_name": "location_address",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "evacuation_centers",
+    "column_name": "capacity",
+    "data_type": "integer",
+    "column_default": "100"
+  },
+  {
+    "table_name": "evacuation_centers",
+    "column_name": "current_occupancy",
+    "data_type": "integer",
+    "column_default": "0"
+  },
+  {
+    "table_name": "evacuation_centers",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'open'::text"
+  },
+  {
+    "table_name": "evacuation_centers",
+    "column_name": "resources",
+    "data_type": "jsonb",
+    "column_default": "'{\"food\": \"Optimal\", \"water\": \"Optimal\", \"medicine\": \"Optimal\"}'::jsonb"
+  },
+  {
+    "table_name": "evacuation_centers",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "type",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "date",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "time",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "location",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'upcoming'::text"
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "service_type",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_appointments",
+    "column_name": "notes",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "item_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "category",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "quantity",
+    "data_type": "integer",
+    "column_default": "0"
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "min_stock",
+    "data_type": "integer",
+    "column_default": "10"
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "unit",
+    "data_type": "text",
+    "column_default": "'units'::text"
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "location",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "health_inventory",
+    "column_name": "requires_prescription",
+    "data_type": "boolean",
+    "column_default": "false"
+  },
+  {
+    "table_name": "health_medicine_requests",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "health_medicine_requests",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_medicine_requests",
+    "column_name": "item_id",
+    "data_type": "uuid",
+    "column_default": null
+  },
+  {
+    "table_name": "health_medicine_requests",
+    "column_name": "quantity",
+    "data_type": "integer",
+    "column_default": null
+  },
+  {
+    "table_name": "health_medicine_requests",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'pending'::text"
+  },
+  {
+    "table_name": "health_medicine_requests",
+    "column_name": "prescription_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_medicine_requests",
+    "column_name": "rejection_reason",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_medicine_requests",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "health_records",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "health_records",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_records",
+    "column_name": "document_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_records",
+    "column_name": "document_type",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_records",
+    "column_name": "file_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "health_records",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "inventory",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "inventory",
+    "column_name": "item_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "inventory",
+    "column_name": "category",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "inventory",
+    "column_name": "quantity",
+    "data_type": "integer",
+    "column_default": "0"
+  },
+  {
+    "table_name": "inventory",
+    "column_name": "min_stock_level",
+    "data_type": "integer",
+    "column_default": "10"
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "uuid_generate_v4()"
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "complainant_id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "respondent_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "respondent_id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "nature_of_complaint",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "statement",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'filed'::text"
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "hearing_date",
+    "data_type": "date",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "hearing_time",
+    "data_type": "time without time zone",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "hearing_location",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "rejection_reason",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "res_first_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "res_middle_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "res_last_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "res_suffix",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "incident_date",
+    "data_type": "date",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "incident_time",
+    "data_type": "time without time zone",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "respondent_address",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "lupon_complaints",
+    "column_name": "evidence_urls",
+    "data_type": "jsonb",
+    "column_default": "'[]'::jsonb"
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "seller_id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "title",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "description",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "price",
+    "data_type": "numeric",
+    "column_default": "0.00"
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "category",
+    "data_type": "text",
+    "column_default": "'Other'::text"
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'available'::text"
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "image_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "marketplace_listings",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "medical_records",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "medical_records",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "medical_records",
+    "column_name": "diagnosis",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "medical_records",
+    "column_name": "treatment",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "medical_records",
+    "column_name": "doctor",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "medical_records",
+    "column_name": "date",
+    "data_type": "date",
+    "column_default": "CURRENT_DATE"
+  },
+  {
+    "table_name": "medical_records",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "user_id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "title",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "content",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "type",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "priority",
+    "data_type": "text",
+    "column_default": "'normal'::text"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "is_read",
+    "data_type": "boolean",
+    "column_default": "false"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "metadata",
+    "data_type": "jsonb",
+    "column_default": "'{}'::jsonb"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "role",
+    "data_type": "text",
+    "column_default": "'resident'::text"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "fullname",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "email",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "username",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "mobilenumber",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "role",
+    "data_type": "text",
+    "column_default": "'resident'::text"
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'unverified'::text"
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "password",
+    "data_type": "text",
+    "column_default": "'password'::text"
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "brgyid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "profilestrength",
+    "data_type": "integer",
+    "column_default": "0"
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "lastactive",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "birthday",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "address",
+    "data_type": "jsonb",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "karma",
+    "data_type": "integer",
+    "column_default": "0"
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "reportscount",
+    "data_type": "integer",
+    "column_default": "0"
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "user_id",
+    "data_type": "uuid",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "first_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "last_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "middle_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "profiles",
+    "column_name": "suffix",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "relief_allocations",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "relief_allocations",
+    "column_name": "event_id",
+    "data_type": "uuid",
+    "column_default": null
+  },
+  {
+    "table_name": "relief_allocations",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "relief_allocations",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'eligible'::text"
+  },
+  {
+    "table_name": "relief_allocations",
+    "column_name": "claimed_at",
+    "data_type": "timestamp with time zone",
+    "column_default": null
+  },
+  {
+    "table_name": "relief_allocations",
+    "column_name": "notes",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "relief_allocations",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "relief_distributions",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "relief_distributions",
+    "column_name": "event_name",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "relief_distributions",
+    "column_name": "description",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "relief_distributions",
+    "column_name": "date",
+    "data_type": "date",
+    "column_default": "CURRENT_DATE"
+  },
+  {
+    "table_name": "relief_distributions",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'scheduled'::text"
+  },
+  {
+    "table_name": "relief_distributions",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "timezone('utc'::text, now())"
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "gen_random_uuid()"
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "title",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "description",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "image_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'ongoing'::text"
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "start_date",
+    "data_type": "date",
+    "column_default": null
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "end_date",
+    "data_type": "date",
+    "column_default": null
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "sk_projects",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "category",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'active'::text"
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "location_address",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "location_lat",
+    "data_type": "numeric",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "location_lng",
+    "data_type": "numeric",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "responder_notes",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_alerts",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "sos_incident_logs",
+    "column_name": "id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_incident_logs",
+    "column_name": "sos_id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_incident_logs",
+    "column_name": "staff_id",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_incident_logs",
+    "column_name": "action",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_incident_logs",
+    "column_name": "notes",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "sos_incident_logs",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "id",
+    "data_type": "uuid",
+    "column_default": "uuid_generate_v4()"
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "residentid",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "fullname",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "id_type",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "id_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "bill_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "selfie_url",
+    "data_type": "text",
+    "column_default": null
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "status",
+    "data_type": "text",
+    "column_default": "'draft'::text"
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "extracted_details",
+    "data_type": "jsonb",
+    "column_default": null
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  },
+  {
+    "table_name": "verifications",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "column_default": "now()"
+  }
+]

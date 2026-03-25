@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Barangay Hub - Resident Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#444651",
+              "surface-container-low": "#f3f4f6",
+              "secondary-fixed-dim": "#4edea3",
+              "surface-variant": "#e1e2e4",
+              "outline-variant": "#c5c5d3",
+              "secondary-fixed": "#6ffbbe",
+              "on-primary-container": "#90a8ff",
+              "inverse-surface": "#2e3132",
+              "inverse-primary": "#b6c4ff",
+              "on-error": "#ffffff",
+              "outline": "#757682",
+              "tertiary-fixed": "#ffdad7",
+              "tertiary-container": "#860011",
+              "primary-fixed-dim": "#b6c4ff",
+              "error-container": "#ffdad6",
+              "secondary-container": "#6cf8bb",
+              "on-tertiary": "#ffffff",
+              "surface": "#f8f9fb",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-container-highest": "#e1e2e4",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-background": "#191c1e",
+              "surface-container-high": "#e7e8ea",
+              "on-secondary-fixed": "#002113",
+              "background": "#f8f9fb",
+              "primary-container": "#1e3a8a",
+              "on-error-container": "#93000a",
+              "surface-container": "#edeef0",
+              "tertiary": "#5c0008",
+              "on-secondary-container": "#00714d",
+              "on-tertiary-fixed": "#410004",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#930013",
+              "surface-dim": "#d9dadc",
+              "primary-fixed": "#dce1ff",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#006c49",
+              "surface-bright": "#f8f9fb",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#264191",
+              "on-surface": "#191c1e",
+              "inverse-on-surface": "#f0f1f3",
+              "primary": "#00236f",
+              "surface-tint": "#4059aa",
+              "on-tertiary-container": "#ff8a83",
+              "on-primary-fixed": "#00164e"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high ring-2 ring-error/20">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrVKJPNVXEh9AgN9sCrN8b5jJUVL5alHkZI6A4XE4rxIREiRTYVL5AT5irtBA7WELl_-ojJz31n4fbJTo7rn3wqyxarAL3l_IS0uMUSA55paCgRBMn6wcX7v8lrO2WF33wo4sC-KIOOT5veYkl1ApWK0TzsblvVyuWXR-3O1KM9Bu5lHyACJkxHWwmJPHTWZwz9ttKkdb6SJ6H5uOIqoCE-o6dJjCKwVM0T-9aMsr247cXNtBBX6QATOjrqq4Ife6DVY2oxtesQsAG"/>
+</div>
+<div>
+<span class="font-['Inter'] font-bold text-[#1E3A8A] text-xl tracking-tight block leading-none">Barangay Hub</span>
+<span class="text-[10px] font-bold text-error uppercase tracking-widest leading-none">Role: Resident • Unverified</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-[#44474e] hover:bg-[#f3f4f6] rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="mt-16 px-6 pt-6 max-w-5xl mx-auto space-y-8">
+<!-- Verification Alert Banner -->
+<div class="bg-error-container text-on-error-container p-4 rounded-2xl flex items-center gap-4 border border-error/20 shadow-sm">
+<span class="material-symbols-outlined text-error">warning</span>
+<div class="flex-1">
+<p class="font-bold text-sm">Account Verification Required</p>
+<p class="text-xs opacity-90">Please complete your profile to access ID and Clearance services.</p>
+</div>
+<button class="bg-error text-on-error px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">Verify Now</button>
+</div>
+<!-- Hero Section: SOS & Greeting -->
+<section class="relative overflow-hidden rounded-[2rem] bg-surface-container-low p-8">
+<div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+<div class="space-y-4">
+<p class="text-on-surface-variant font-medium tracking-wide label-md">WELCOME BACK, RESIDENT</p>
+<h1 class="text-4xl md:text-5xl font-bold text-primary tracking-tight leading-tight">Your safety is our priority.</h1>
+<p class="text-on-surface-variant body-lg max-w-sm">Emergency SOS is active for all residents. Verify your account for full document services.</p>
+</div>
+<div class="flex flex-col items-center justify-center">
+<button class="group relative flex items-center justify-center w-48 h-48 rounded-full bg-tertiary text-on-tertiary shadow-[0_8px_24px_rgba(92,0,8,0.3)] active:scale-90 transition-all duration-300">
+<div class="absolute inset-0 rounded-full bg-tertiary animate-ping opacity-20"></div>
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1;">sos</span>
+<span class="font-bold text-lg tracking-widest uppercase">SOS</span>
+</div>
+</button>
+<p class="mt-4 text-tertiary font-semibold text-sm">Emergency Dispatch Ready</p>
+</div>
+</div>
+<div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+</section>
+<!-- Service Bento Grid -->
+<section class="space-y-4">
+<h2 class="text-xl font-semibold text-on-surface headline-sm px-1">Quick Services</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Document Clearance - Locked -->
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex flex-col gap-4 relative opacity-75 grayscale-[0.5] border border-transparent">
+<div class="absolute top-4 right-4 text-error">
+<span class="material-symbols-outlined text-lg">lock</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-outline-variant/20 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<div>
+<p class="font-bold text-on-surface-variant">Document Clearance</p>
+<p class="text-[10px] text-error font-medium mt-1">VERIFICATION REQUIRED</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex flex-col gap-4 hover:shadow-sm transition-shadow">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Health Services</p>
+<p class="text-xs text-on-surface-variant mt-1">Book Check-up</p>
+</div>
+</div>
+<!-- Barangay ID - Locked -->
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex flex-col gap-4 relative opacity-75 grayscale-[0.5]">
+<div class="absolute top-4 right-4 text-error">
+<span class="material-symbols-outlined text-lg">lock</span>
+</div>
+<div class="w-12 h-12 rounded-2xl bg-outline-variant/20 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-3xl">badge</span>
+</div>
+<div>
+<p class="font-bold text-on-surface-variant">Barangay ID</p>
+<p class="text-[10px] text-error font-medium mt-1">VERIFICATION REQUIRED</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[1.5rem] flex flex-col gap-4 hover:shadow-sm transition-shadow">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container/10 flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined text-3xl">campaign</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Community Alerts</p>
+<p class="text-xs text-on-surface-variant mt-1">Latest News</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Status Cards -->
+<section class="grid md:grid-cols-3 gap-6">
+<!-- My Requests - Empty/Blocked State -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-[2rem] p-8 flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h3 class="text-lg font-bold text-on-surface">My Requests</h3>
+<span class="bg-surface-container text-outline px-3 py-1 rounded-full text-xs font-bold">0 ACTIVE</span>
+</div>
+<div class="flex flex-col items-center justify-center py-10 text-center space-y-3">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline-variant">
+<span class="material-symbols-outlined text-4xl">inventory_2</span>
+</div>
+<div class="max-w-xs">
+<p class="font-semibold text-on-surface">No Active Requests</p>
+<p class="text-sm text-on-surface-variant">Verify your account to start applying for clearances and certificates.</p>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-[#1E3A8A] text-[#ffffff] rounded-[2rem] p-6 shadow-xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed">event</span>
+<h3 class="font-bold">Next Health Visit</h3>
+</div>
+<p class="text-3xl font-bold tracking-tight">Tomorrow</p>
+<p class="text-sm opacity-80 mt-1">09:30 AM • Room 402</p>
+<button class="mt-6 w-full py-3 bg-[#ffffff]/20 rounded-xl font-bold text-sm backdrop-blur-sm active:scale-95 transition-all">Reschedule</button>
+</div>
+<div class="bg-surface-container-lowest rounded-[2rem] p-6">
+<h3 class="font-bold text-on-surface mb-3">Lupon Complaint</h3>
+<div class="flex items-start gap-3">
+<div class="w-1.5 h-12 rounded-full bg-secondary"></div>
+<div>
+<p class="font-semibold text-on-surface text-sm">Case #2024-081</p>
+<p class="text-xs text-on-surface-variant mt-1">Mediation scheduled for Friday at the Hall.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#ffffff]/80 backdrop-blur-[15px] z-50 rounded-t-[24px] shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<button class="flex flex-col items-center justify-center bg-[#D1E2FF] text-[#001d4a] rounded-[16px] px-5 py-1.5 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 hover:bg-[#f3f4f6] rounded-[16px] active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Requests</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 hover:bg-[#f3f4f6] rounded-[16px] active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Health</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 hover:bg-[#f3f4f6] rounded-[16px] active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">campaign</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Report</span>
+</button>
+</nav>
+</body></html>

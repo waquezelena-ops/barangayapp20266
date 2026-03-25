@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Civic Sentinel - Analytics Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline": "#757682",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9fb",
+                        "surface-bright": "#f8f9fb",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-primary-fixed": "#00164e",
+                        "surface-tint": "#4059aa",
+                        "surface-container-high": "#e7e8ea",
+                        "inverse-primary": "#b6c4ff",
+                        "primary": "#00236f",
+                        "surface-container-low": "#f3f4f6",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ff8a83",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#edeef0",
+                        "on-background": "#191c1e",
+                        "on-surface-variant": "#444651",
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed": "#002113",
+                        "surface": "#f8f9fb",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-variant": "#e1e2e4",
+                        "outline-variant": "#c5c5d3",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#264191",
+                        "primary-container": "#1e3a8a",
+                        "on-primary-container": "#90a8ff",
+                        "inverse-surface": "#2e3132",
+                        "surface-dim": "#d9dadc",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "primary-fixed": "#dce1ff",
+                        "tertiary-fixed": "#ffdad7",
+                        "tertiary": "#5c0008",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "tertiary-container": "#860011",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006c49",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-tertiary-fixed": "#410004"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md text-blue-900 dark:text-blue-100 docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img alt="Official Profile" class="w-full h-full object-cover" data-alt="Portrait of a professional local government official" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDye7i8fTlbRJWOvtBZ9Lw7_knMSNJ8tQkzMjCmhF77HbXtAd-ZhHnxmXGH7JZiZZIwk2RYAz-DmtrWjEPYpNA0_9Rs2HfHXHchWnkr28jJx0ecDFIWXBvhFpHGR7Yzrehpt-4p3Rz4M4ppOR5ao2OQcVpF6DVB3nHy_9tuCFhIJRBZnWZbhjF0HHBliiajDCnsX0nztAKctmbIrFpORFiPCg0EGY7Egu8QBQy3395f6rJxT7ke7yh2zDhKiKNmKYkfbKkhlPsBbs9_"/>
+</div>
+<h1 class="text-lg font-bold text-blue-900 dark:text-blue-50 font-inter tracking-tight headline-sm">Civic Sentinel</h1>
+</div>
+<button class="material-symbols-outlined text-2xl active:scale-95 duration-200 p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">notifications</button>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 h-[1px] w-full"></div>
+</header>
+<main class="px-6 pt-6 flex flex-col gap-8">
+<!-- Dashboard Greeting -->
+<section>
+<p class="text-label-md font-medium text-primary uppercase tracking-wider mb-1">Official Analytics Hub</p>
+<h2 class="text-headline-sm font-semibold tracking-tight">Barangay Performance</h2>
+</section>
+<!-- Daily Statistics: Bento Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- SOS Card - Priority Asymmetry -->
+<div class="col-span-2 bg-tertiary rounded-xl p-5 relative overflow-hidden flex flex-col justify-between shadow-[0_8px_24px_rgba(92,0,8,0.15)] h-40">
+<div class="flex justify-between items-start z-10">
+<span class="text-white/80 font-medium text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+                        Active SOS Alerts
+                    </span>
+<span class="bg-white/20 px-2 py-1 rounded text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="z-10">
+<span class="text-5xl font-bold text-white tracking-tighter">02</span>
+<p class="text-white/70 text-xs mt-1">Requiring immediate response</p>
+</div>
+<!-- Abstract Texture -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">warning</span>
+</div>
+</div>
+<!-- Pending Clearances -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col justify-between">
+<div>
+<span class="text-label-md font-semibold text-outline tracking-wider block mb-2 uppercase">Clearances</span>
+<span class="text-3xl font-bold text-on-background tracking-tight">28</span>
+</div>
+<div class="mt-4 flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs font-semibold">+12%</span>
+</div>
+</div>
+<!-- Health Visits -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col justify-between">
+<div>
+<span class="text-label-md font-semibold text-outline tracking-wider block mb-2 uppercase">Visits</span>
+<span class="text-3xl font-bold text-on-background tracking-tight">15</span>
+</div>
+<div class="mt-4 flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-xs font-semibold">On Track</span>
+</div>
+</div>
+</section>
+<!-- Weekly Trends: Lupon Complaints -->
+<section class="bg-surface-container-lowest p-6 rounded-xl">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-title-md font-semibold text-on-background">Lupon Complaints</h3>
+<span class="text-xs text-outline font-medium">Last 7 Days</span>
+</div>
+<!-- Custom Chart Representation -->
+<div class="flex items-end justify-between h-32 gap-2 mb-4">
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[40%]"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[65%]"></div>
+<div class="flex-1 bg-primary rounded-t-lg h-[85%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">12</div>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[50%]"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[30%]"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[45%]"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[60%]"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline font-bold uppercase tracking-tighter">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</section>
+<!-- Health Indicators -->
+<section class="bg-surface-container-lowest p-6 rounded-xl">
+<h3 class="text-title-md font-semibold text-on-background mb-6">Health Indicators</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="font-medium text-on-surface-variant">Maternal Care Coverage</span>
+<span class="font-bold text-secondary">88%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full w-[88%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="font-medium text-on-surface-variant">Infant Immunization</span>
+<span class="font-bold text-primary">72%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full w-[72%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Inventory Alerts -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-error text-xl">inventory_2</span>
+<h3 class="text-title-md font-semibold text-on-background">Inventory Alerts</h3>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-1">
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-error-container">medication</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-background">Paracetamol</p>
+<p class="text-xs text-error font-semibold">12 units remaining</p>
+</div>
+</div>
+<button class="bg-error text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider active:scale-95 duration-200">Restock</button>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="flex flex-col gap-3 pb-12">
+<button class="w-full h-14 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl font-semibold text-sm flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">download</span>
+                Download Full Weekly Report
+            </button>
+<button class="w-full h-14 bg-surface-container-high text-on-surface-variant rounded-xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">ios_share</span>
+                Export Data
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-t border-slate-100 dark:border-slate-800 shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
+<!-- Analytics (Active) -->
+<div class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 rounded-xl px-3 py-1.5 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-inter label-md font-medium uppercase tracking-wider text-[10px] mt-1">Analytics</span>
+</div>
+<!-- Reports -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 active:scale-90 transition-transform duration-150 hover:text-blue-800 dark:hover:text-blue-200">
+<span class="material-symbols-outlined text-2xl">description</span>
+<span class="font-inter label-md font-medium uppercase tracking-wider text-[10px] mt-1">Reports</span>
+</div>
+<!-- Inventory -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 active:scale-90 transition-transform duration-150 hover:text-blue-800 dark:hover:text-blue-200">
+<span class="material-symbols-outlined text-2xl">inventory_2</span>
+<span class="font-inter label-md font-medium uppercase tracking-wider text-[10px] mt-1">Inventory</span>
+</div>
+<!-- Settings -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 active:scale-90 transition-transform duration-150 hover:text-blue-800 dark:hover:text-blue-200">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<span class="font-inter label-md font-medium uppercase tracking-wider text-[10px] mt-1">Settings</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,646 @@
+{
+  "tables": [
+    {
+      "schemaname": "public",
+      "tablename": "health_appointments",
+      "rowsecurity": false
+    },
+    {
+      "schemaname": "public",
+      "tablename": "inventory",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "documents",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "health_medicine_requests",
+      "rowsecurity": false
+    },
+    {
+      "schemaname": "public",
+      "tablename": "health_inventory",
+      "rowsecurity": false
+    },
+    {
+      "schemaname": "public",
+      "tablename": "health_records",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "barangay_configurations",
+      "rowsecurity": false
+    },
+    {
+      "schemaname": "public",
+      "tablename": "verifications",
+      "rowsecurity": false
+    },
+    {
+      "schemaname": "public",
+      "tablename": "lupon_complaints",
+      "rowsecurity": false
+    },
+    {
+      "schemaname": "public",
+      "tablename": "marketplace_listings",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "notifications",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "profiles",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sos_alerts",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "medical_records",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "barangay_news",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sk_projects",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "community_projects",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "benefit_programs",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "relief_distributions",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "evacuation_centers",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "relief_allocations",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "complaints",
+      "rowsecurity": false
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sos_incident_logs",
+      "rowsecurity": true
+    },
+    {
+      "schemaname": "public",
+      "tablename": "benefit_applications",
+      "rowsecurity": true
+    }
+  ],
+  "policies": [
+    {
+      "schemaname": "public",
+      "tablename": "documents",
+      "policyname": "Staff can manage all documents",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "lupon_complaints",
+      "policyname": "Residents can file complaints",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((auth.uid())::text = complainant_id)"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "lupon_complaints",
+      "policyname": "Parties can view complaints",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "(((auth.uid())::text = complainant_id) OR ((auth.uid())::text = respondent_id))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "lupon_complaints",
+      "policyname": "Staff can manage all complaints",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "barangay_configurations",
+      "policyname": "Allow public read access to configurations",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "community_projects",
+      "policyname": "Anyone can view community projects",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sk_projects",
+      "policyname": "Anyone can view SK projects",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "profiles",
+      "policyname": "Public profiles are viewable by everyone",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "profiles",
+      "policyname": "Allow manual update",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "UPDATE",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "marketplace_listings",
+      "policyname": "Anyone can view available listings",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "marketplace_listings",
+      "policyname": "Residents can insert own listings",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "true"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "marketplace_listings",
+      "policyname": "Sellers can update own listings",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "UPDATE",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "marketplace_listings",
+      "policyname": "Sellers can delete own listings",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "DELETE",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sos_alerts",
+      "policyname": "Anyone can view active alerts",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "lupon_complaints",
+      "policyname": "Staff can manage cases",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "documents",
+      "policyname": "Staff view all documents",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "barangay_configurations",
+      "policyname": "Public can view configuration",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "barangay_configurations",
+      "policyname": "Only staff/admin can manage configuration",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "barangay_news",
+      "policyname": "Anyone can view barangay news",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "barangay_configurations",
+      "policyname": "Admin manage configurations",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = 'admin'::text))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sos_alerts",
+      "policyname": "Staff can manage alerts",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = 'staff'::text))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "notifications",
+      "policyname": "Residents can update own notifications",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "UPDATE",
+      "qual": "(((auth.uid())::text = user_id) AND (role = 'resident'::text))",
+      "with_check": "(((auth.uid())::text = user_id) AND (role = 'resident'::text))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "relief_distributions",
+      "policyname": "Staff manage all relief events",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "is_staff()",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "relief_allocations",
+      "policyname": "Staff manage all allocations",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "is_staff()",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sos_alerts",
+      "policyname": "Residents manage own alerts",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sos_incident_logs",
+      "policyname": "Staff can view all incident logs",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sos_incident_logs",
+      "policyname": "Staff can insert incident logs",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "true"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "notifications",
+      "policyname": "Residents can view own notifications",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "notifications",
+      "policyname": "Residents manage own notifications",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "documents",
+      "policyname": "Residents can view own documents.",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "documents",
+      "policyname": "Residents manage own documents",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "health_records",
+      "policyname": "Residents view own health records",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "medical_records",
+      "policyname": "Residents can view own records",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "notifications",
+      "policyname": "Staff can update staff notifications",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "UPDATE",
+      "qual": "((EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text]))))) AND (role = 'staff'::text))",
+      "with_check": "((EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text]))))) AND (role = 'staff'::text))"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "barangay_news",
+      "policyname": "Staff can manage barangay news",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sos_alerts",
+      "policyname": "Staff manage all alerts",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "is_staff()",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "community_projects",
+      "policyname": "Staff can manage community projects",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "sk_projects",
+      "policyname": "Staff can manage SK projects",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "profiles",
+      "policyname": "Public profiles are viewable by everyone.",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "documents",
+      "policyname": "Staff can view and update all documents.",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = (auth.uid())::text) AND (profiles.role = ANY (ARRAY['staff'::text, 'official'::text, 'admin'::text])))))",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "documents",
+      "policyname": "Staff manage all documents",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "is_staff()",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "profiles",
+      "policyname": "Staff manage all profiles",
+      "permissive": "PERMISSIVE",
+      "roles": "{authenticated}",
+      "cmd": "ALL",
+      "qual": "is_staff()",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "benefit_programs",
+      "policyname": "Public can view benefit programs",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "benefit_applications",
+      "policyname": "Residents can view own benefit apps",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "((auth.uid())::text = residentid)",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "complaints",
+      "policyname": "Residents manage own complaints",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "is_resident(residentid)",
+      "with_check": "is_resident(residentid)"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "lupon_complaints",
+      "policyname": "Parties manage their cases",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "(is_resident(complainant_id) OR is_resident(respondent_id))",
+      "with_check": "is_resident(complainant_id)"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "health_records",
+      "policyname": "Staff manage all health records",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "is_staff()",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "evacuation_centers",
+      "policyname": "Public view evacuation centers",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "relief_distributions",
+      "policyname": "Public view relief events",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "relief_allocations",
+      "policyname": "Residents view own allocations",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "SELECT",
+      "qual": "is_resident(residentid)",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "evacuation_centers",
+      "policyname": "Staff manage all disaster tables",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "ALL",
+      "qual": "is_staff()",
+      "with_check": null
+    },
+    {
+      "schemaname": "public",
+      "tablename": "profiles",
+      "policyname": "Enable insert for registration",
+      "permissive": "PERMISSIVE",
+      "roles": "{public}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "true"
+    }
+  ]
+}

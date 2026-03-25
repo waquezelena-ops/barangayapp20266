@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>File a Complaint - Barangay Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#b6c4ff",
+              "outline-variant": "#c5c5d3",
+              "secondary-fixed": "#6ffbbe",
+              "on-primary-fixed": "#00164e",
+              "on-surface-variant": "#444651",
+              "on-secondary-container": "#00714d",
+              "on-background": "#191c1e",
+              "inverse-surface": "#2e3132",
+              "surface-variant": "#e1e2e4",
+              "on-tertiary-fixed-variant": "#930013",
+              "on-secondary-fixed-variant": "#005236",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-tertiary-container": "#ff8a83",
+              "on-surface": "#191c1e",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d9dadc",
+              "secondary-fixed-dim": "#4edea3",
+              "primary-fixed": "#dce1ff",
+              "primary-container": "#1e3a8a",
+              "inverse-on-surface": "#f0f1f3",
+              "secondary-container": "#6cf8bb",
+              "surface": "#f8f9fb",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed": "#410004",
+              "tertiary": "#5c0008",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#757682",
+              "surface-tint": "#4059aa",
+              "surface-container": "#edeef0",
+              "secondary": "#006c49",
+              "surface-container-low": "#f3f4f6",
+              "tertiary-container": "#860011",
+              "on-error": "#ffffff",
+              "surface-bright": "#f8f9fb",
+              "on-primary-container": "#90a8ff",
+              "inverse-primary": "#b6c4ff",
+              "surface-container-high": "#e7e8ea",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdad7",
+              "surface-container-highest": "#e1e2e4",
+              "on-primary-fixed-variant": "#264191",
+              "primary": "#00236f",
+              "error": "#ba1a1a",
+              "background": "#f8f9fb",
+              "on-secondary-fixed": "#002113"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8f9fb;
+        color: #191c1e;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 dark:bg-[#191c1e]/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-200 hover:bg-[#f3f4f6] dark:hover:bg-[#44474e] p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[#1E3A8A] dark:text-[#D1E2FF]">arrow_back</span>
+</button>
+<h1 class="font-['Inter'] font-semibold text-lg tracking-tight text-[#1E3A8A] dark:text-[#D1E2FF]">File a Complaint</h1>
+</div>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</div>
+<div class="bg-gradient-to-b from-[#f3f4f6] to-transparent h-px"></div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-10">
+<!-- Summary Section / Resident Identity -->
+<section class="flex items-center justify-between p-6 bg-surface-container-lowest rounded-full shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<h2 class="text-title-md font-semibold text-on-surface">Mateo dela Cruz</h2>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[10px] font-bold tracking-wider uppercase text-on-secondary-container">Verified Resident</span>
+</div>
+</div>
+</div>
+<div class="px-3 py-1 bg-surface-container-low rounded-full">
+<span class="text-label-md text-on-surface-variant font-medium">Bgy. Central</span>
+</div>
+</section>
+<!-- Complaint Form -->
+<div class="space-y-12">
+<!-- Step 1: Classification -->
+<div class="space-y-6">
+<div class="flex flex-col">
+<span class="text-label-md text-primary font-bold tracking-widest uppercase mb-2">Section 01</span>
+<h3 class="text-headline-sm font-bold text-on-surface">Incident Classification</h3>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<div class="group">
+<label class="block text-label-md font-semibold text-on-surface-variant mb-2 ml-1">Complaint Category</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 text-body-lg focus:ring-2 focus:ring-primary transition-all appearance-none cursor-pointer">
+<option>Neighborhood Dispute</option>
+<option>Financial/Debt Matters</option>
+<option>Physical Altercation</option>
+<option>Property Damage</option>
+<option>Noise Complaint</option>
+<option>Others</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="group">
+<label class="block text-label-md font-semibold text-on-surface-variant mb-2 ml-1">Date of Incident</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 text-body-lg focus:ring-2 focus:ring-primary transition-all" type="date"/>
+</div>
+<div class="group">
+<label class="block text-label-md font-semibold text-on-surface-variant mb-2 ml-1">Time</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 text-body-lg focus:ring-2 focus:ring-primary transition-all" type="time"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2: Involved Parties -->
+<div class="space-y-6">
+<div class="flex flex-col">
+<span class="text-label-md text-primary font-bold tracking-widest uppercase mb-2">Section 02</span>
+<h3 class="text-headline-sm font-bold text-on-surface">Respondent Details</h3>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl space-y-4">
+<div class="group">
+<label class="block text-label-md font-semibold text-on-surface-variant mb-2 ml-1">Name of Other Party</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-4 px-5 text-body-lg focus:ring-2 focus:ring-primary shadow-sm transition-all" placeholder="Full Legal Name" type="text"/>
+</div>
+<div class="group">
+<label class="block text-label-md font-semibold text-on-surface-variant mb-2 ml-1">Respondent's Address</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-4 px-5 text-body-lg focus:ring-2 focus:ring-primary shadow-sm transition-all" placeholder="House No., Street, Block" type="text"/>
+</div>
+</div>
+</div>
+<!-- Step 3: The Narrative -->
+<div class="space-y-6">
+<div class="flex flex-col">
+<span class="text-label-md text-primary font-bold tracking-widest uppercase mb-2">Section 03</span>
+<h3 class="text-headline-sm font-bold text-on-surface">Detailed Narrative</h3>
+</div>
+<div class="group">
+<label class="block text-label-md font-semibold text-on-surface-variant mb-2 ml-1">Description of Incident</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 text-body-lg focus:ring-2 focus:ring-primary transition-all" placeholder="Provide a chronological account of the events..." rows="6"></textarea>
+</div>
+</div>
+<!-- Step 4: Evidence -->
+<div class="space-y-6">
+<div class="flex flex-col">
+<span class="text-label-md text-primary font-bold tracking-widest uppercase mb-2">Section 04</span>
+<h3 class="text-headline-sm font-bold text-on-surface">Supporting Evidence</h3>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-10 flex flex-col items-center justify-center text-center space-y-4 bg-surface-container-low/30">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+</div>
+<div>
+<p class="text-body-lg font-semibold text-on-surface">Upload Photos or Documents</p>
+<p class="text-label-md text-on-surface-variant">Max 10MB per file. Formats: JPG, PNG, PDF</p>
+</div>
+<button class="px-6 py-2 bg-surface-container-high text-on-surface-variant font-semibold rounded-full hover:bg-surface-container-highest transition-colors active:scale-95">
+                        Select Files
+                    </button>
+</div>
+</div>
+<!-- Submission Confirmation -->
+<div class="pt-8 space-y-8">
+<div class="p-6 bg-error-container/30 border-l-4 border-error rounded-r-xl">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<div>
+<h4 class="text-label-md font-bold text-on-error-container uppercase tracking-wider">Legal Notice</h4>
+<p class="text-body-lg text-on-surface-variant mt-1 leading-relaxed">
+                                By submitting this complaint, you certify that the information provided is true and correct. False statements may be subject to legal penalties under existing local laws and the Revised Penal Code.
+                            </p>
+</div>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-full font-bold text-lg shadow-lg active:scale-95 transition-all duration-200">
+                    Submit Complaint
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50">
+<div class="bg-[#ffffff]/80 dark:bg-[#191c1e]/80 backdrop-blur-[15px] rounded-t-[0.75rem] shadow-[0_-8px_24px_rgba(25,28,30,0.08)] flex justify-around items-center px-4 pb-4 pt-2">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-2 hover:bg-[#f3f4f6] dark:hover:bg-[#44474e] rounded-[0.75rem] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[12px] font-medium tracking-wide">Home</span>
+</a>
+<!-- Reports (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#D1E2FF] dark:bg-[#004494] text-[#001d4d] dark:text-[#d1e2ff] rounded-[0.75rem] px-5 py-2 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-['Inter'] text-[12px] font-medium tracking-wide">Reports</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-2 hover:bg-[#f3f4f6] dark:hover:bg-[#44474e] rounded-[0.75rem] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-['Inter'] text-[12px] font-medium tracking-wide">Alerts</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-2 hover:bg-[#f3f4f6] dark:hover:bg-[#44474e] rounded-[0.75rem] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[12px] font-medium tracking-wide">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

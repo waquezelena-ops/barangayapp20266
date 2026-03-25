@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#191c1e",
+                        "secondary": "#006c49",
+                        "on-surface-variant": "#444651",
+                        "surface-container": "#edeef0",
+                        "primary-container": "#1e3a8a",
+                        "on-background": "#191c1e",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "outline-variant": "#c5c5d3",
+                        "surface-container-low": "#f3f4f6",
+                        "on-primary-fixed": "#00164e",
+                        "surface-dim": "#d9dadc",
+                        "on-tertiary-container": "#ff8a83",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8ea",
+                        "on-primary-fixed-variant": "#264191",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-primary-container": "#90a8ff",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-variant": "#e1e2e4",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary": "#5c0008",
+                        "on-secondary-fixed": "#002113",
+                        "surface-tint": "#4059aa",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#dce1ff",
+                        "background": "#f8f9fb",
+                        "tertiary-fixed": "#ffdad7",
+                        "tertiary-container": "#860011",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface": "#f8f9fb",
+                        "primary": "#00236f",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fb",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#00714d",
+                        "outline": "#757682",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e1e2e4",
+                        "inverse-on-surface": "#f0f1f3"
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#f8f9fb] dark:bg-slate-950 flex items-center justify-between px-6 py-4 w-full sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white overflow-hidden">
+<img alt="Staff Profile" class="w-full h-full object-cover" data-alt="Professional male government staff profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAig5qztfgrtO-ajR2ciwwafsUyyD0Y4sSodlrwOB_G1okX7veY4nqlYl4j_EuRLvgOXqt7UOxvkm6URrISKBwoZN-JRj4Sysw1yNaTFv8ZvKyuVzhpl27HTIoGYHapLbBrsUo-EIDAKkHkjggQ-jyEjithoup_8LoNKBB1zPWNWsxrjpvrFfenLQSK3hT4aEGXAx50kRsLpEb7sAFnK6bPsabnswevZyJbgD3CTVJgGLR6Kg3sblZw1eonw1a_A2L9i9VLbiHYqWsQ"/>
+</div>
+<div>
+<h1 class="text-[#1E3A8A] dark:text-blue-400 text-2xl font-semibold tracking-tight font-['Inter']">Document Approval</h1>
+<div class="flex items-center gap-1.5 text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]">sync_saved_locally</span>
+<span>Last synced: 2m ago</span>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[#1E3A8A]">filter_list</span>
+</button>
+</header>
+<main class="max-w-4xl mx-auto px-6 mt-6">
+<!-- Search & Filter Section -->
+<div class="space-y-6 mb-10">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full py-4 pl-12 pr-6 shadow-sm focus:ring-2 focus:ring-primary/20 placeholder:text-outline-variant" placeholder="Search residents or request IDs..." type="text"/>
+</div>
+<div class="flex p-1 bg-surface-container-low rounded-full w-full max-w-md mx-auto">
+<button class="flex-1 py-2.5 px-4 rounded-full text-sm font-semibold bg-primary text-white shadow-md transition-all">Pending</button>
+<button class="flex-1 py-2.5 px-4 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container-high transition-all">In Progress</button>
+<button class="flex-1 py-2.5 px-4 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container-high transition-all">Ready</button>
+</div>
+</div>
+<!-- Request Cards List -->
+<div class="space-y-6">
+<!-- Card 1: Urgent & Verified -->
+<div class="bg-surface-container-lowest rounded-full p-6 transition-all hover:translate-y-[-2px]">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img alt="Resident" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a smiling Filipino female resident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC-nnE5RzOev3GYTPGbLE1MnC8i5UHdt9vXh89rVEiRVC1k52BEFKpJUhDDSWQ4mKETXXLR9Cke8rVYAuDpSvdhSqipsAuZFXPbKNI1JFelpB5MuSrSRtbAylw9ueUAQ10Hk1tiY0gHEWFCNn1uTM1_MQMBpHbghfiH97WQWJMF6s_lhqVQShv2trULR_3ZQd_QXR2OuweTwxzrSwOxogfDarnj5kILhGePrx-ZsBh6FcJrXIgs6zkzewfLqfAh0ncObsBsXFpkxEU"/>
+<span class="absolute -bottom-1 -right-1 bg-secondary text-white rounded-full p-0.5 border-2 border-white">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="text-on-surface font-semibold text-lg">Elena M. Santos</h3>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Urgent</span>
+</div>
+<p class="text-primary font-medium text-sm mb-1">Barangay Clearance</p>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Oct 24, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">fingerprint</span> #REQ-8821</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-semibold text-sm hover:bg-surface-dim transition-all active:scale-95">Review</button>
+<button class="px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-semibold text-sm shadow-md hover:opacity-90 transition-all active:scale-95">Quick Approve</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Regular & Pending Verification -->
+<div class="bg-surface-container-lowest rounded-full p-6 transition-all hover:translate-y-[-2px]">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img alt="Resident" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a middle-aged Filipino male resident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOl9c4FW4aJeBNU873LCNTEbk468ie8GRFhTczi-CUufW2os5XPMZsb1py9NwUn46e36O4gSC0WH-68IqrQhjQuKw-jHZO-42z3mz5iO_Bm4bylPrMLhYrLaanuwuD1yjbjBJBMOMCOA8qfxOrUpQXqJeYcIsJL9O9unY_m_7i1VMSPUJv7NDGCarqI7UyFYOG4Z6J0VeYQHDAegHCP-OJAob9Tx6dOqr7ra1mTI4aRgWP5RT4kwsKEueXfXyDGq328bZWqvIkkKaZ"/>
+<span class="absolute -bottom-1 -right-1 bg-outline-variant text-white rounded-full p-0.5 border-2 border-white">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="text-on-surface font-semibold text-lg">Ricardo G. Delos Reyes</h3>
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Pending Verification</span>
+</div>
+<p class="text-primary font-medium text-sm mb-1">Certificate of Residency</p>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Oct 25, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">fingerprint</span> #REQ-9012</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-semibold text-sm hover:bg-surface-dim transition-all active:scale-95">Review</button>
+<button class="px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-semibold text-sm shadow-md hover:opacity-90 transition-all active:scale-95">Quick Approve</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Normal -->
+<div class="bg-surface-container-lowest rounded-full p-6 transition-all hover:translate-y-[-2px]">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="relative">
+<img alt="Resident" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a young female resident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBliKlT-jjByUKTE_DvLO4lKZ88w5sjPyW9JB0UO4l3sy4E4Csgvg7M_np-6lohTZ8KNHBEUVal23gwyg10Fd8gtKwjff_b5xFMCkAPAu4uulU0U3KLjRbKkupXpwsin7D-BEGTVb0eg3uNITGU_9B8nA0GXs0afHHcje3GHSwAfizyGmgcwyt_ucYlIopQR02ph6-gChdB2NkEk7gDo4rwVE6YvFepFYYxmiojNNA_ie8ARSSwQCfYLDaQSYH0tq1OQKInkQ4UsOJP"/>
+<span class="absolute -bottom-1 -right-1 bg-secondary text-white rounded-full p-0.5 border-2 border-white">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="text-on-surface font-semibold text-lg">Maria Clara Lopez</h3>
+</div>
+<p class="text-primary font-medium text-sm mb-1">Indigency Certificate</p>
+<div class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Oct 25, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">fingerprint</span> #REQ-9015</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-semibold text-sm hover:bg-surface-dim transition-all active:scale-95">Review</button>
+<button class="px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-semibold text-sm shadow-md hover:opacity-90 transition-all active:scale-95">Quick Approve</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Tonal Separation Empty State Placeholder (Logic for when list is empty) -->
+<div class="hidden flex-col items-center justify-center py-20 text-center space-y-4">
+<div class="w-48 h-48 bg-surface-container-low rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-6xl">checklist_rtl</span>
+</div>
+<div>
+<h4 class="text-xl font-semibold text-on-surface">All caught up!</h4>
+<p class="text-on-surface-variant">There are no pending documents for approval at this time.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0_-8px_24px_rgba(25,28,30,0.08)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center bg-[#1E3A8A] text-white rounded-2xl px-5 py-2 transition-transform duration-200 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wider uppercase mt-1">Requests</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1E3A8A] transition-transform duration-200 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wider uppercase mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1E3A8A] transition-transform duration-200 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wider uppercase mt-1">Residents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1E3A8A] transition-transform duration-200 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wider uppercase mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

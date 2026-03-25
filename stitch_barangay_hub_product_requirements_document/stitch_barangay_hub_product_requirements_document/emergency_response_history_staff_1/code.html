@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Response History - Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d9dadc",
+              "on-secondary": "#ffffff",
+              "surface-container-low": "#f3f4f6",
+              "on-secondary-fixed": "#002113",
+              "inverse-primary": "#b6c4ff",
+              "on-surface": "#191c1e",
+              "on-background": "#191c1e",
+              "error-container": "#ffdad6",
+              "surface-variant": "#e1e2e4",
+              "on-secondary-fixed-variant": "#005236",
+              "outline-variant": "#c5c5d3",
+              "on-tertiary-fixed": "#410004",
+              "secondary-container": "#6cf8bb",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-tertiary": "#ffffff",
+              "on-error": "#ffffff",
+              "tertiary-container": "#860011",
+              "on-primary-container": "#90a8ff",
+              "inverse-on-surface": "#f0f1f3",
+              "secondary-fixed": "#6ffbbe",
+              "primary-container": "#1e3a8a",
+              "surface-bright": "#f8f9fb",
+              "on-tertiary-container": "#ff8a83",
+              "inverse-surface": "#2e3132",
+              "on-surface-variant": "#444651",
+              "surface-container": "#edeef0",
+              "secondary": "#006c49",
+              "surface-container-highest": "#e1e2e4",
+              "tertiary": "#5c0008",
+              "on-tertiary-fixed-variant": "#930013",
+              "background": "#f8f9fb",
+              "on-primary-fixed-variant": "#264191",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdad7",
+              "surface-container-high": "#e7e8ea",
+              "on-secondary-container": "#00714d",
+              "surface-tint": "#4059aa",
+              "secondary-fixed-dim": "#4edea3",
+              "surface-container-lowest": "#ffffff",
+              "error": "#ba1a1a",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "primary-fixed": "#dce1ff",
+              "primary": "#00236f",
+              "surface": "#f8f9fb",
+              "on-error-container": "#93000a",
+              "outline": "#757682",
+              "on-primary-fixed": "#00164e"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-[#f8f9fb]/80 dark:bg-[#191c1e]/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#00236f] dark:text-[#d6e2ff]" data-icon="emergency">emergency</span>
+<h1 class="text-xl font-bold text-[#00236f] dark:text-[#d6e2ff] font-headline tracking-tight">Civic Sentinel</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-medium text-on-surface-variant uppercase tracking-widest leading-none">Status</span>
+<span class="text-[10px] text-secondary font-semibold">Online</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-b from-[#f3f4f6] to-transparent h-px"></div>
+</header>
+<main class="pt-20 px-6">
+<!-- Operational Metrics Section (Intentional Asymmetry) -->
+<section class="mb-8 mt-4">
+<h2 class="text-on-surface-variant font-label text-[10px] uppercase tracking-[0.15em] mb-4">Operational Pulse</h2>
+<div class="grid grid-cols-12 gap-4">
+<!-- Average Response Card -->
+<div class="col-span-7 bg-surface-container-lowest p-5 rounded-full shadow-sm flex flex-col justify-between h-40 border-l-4 border-primary">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="pace">pace</span>
+</div>
+<div>
+<div class="text-4xl font-bold text-on-surface tracking-tighter leading-none mb-1">8<span class="text-lg font-medium ml-1">mins</span></div>
+<div class="text-xs font-medium text-on-surface-variant leading-tight">Avg. Response Time</div>
+</div>
+</div>
+<!-- Total Alerts Card -->
+<div class="col-span-5 flex flex-col gap-4">
+<div class="bg-primary-container p-4 rounded-full flex-1 flex flex-col justify-center items-center text-center">
+<span class="text-3xl font-bold text-on-primary-container tracking-tighter leading-none">142</span>
+<span class="text-[10px] font-bold text-on-primary-container/80 uppercase mt-1 tracking-wider">Total Alerts</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-full flex-1 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold text-secondary">12% Improved</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Search & Filter Cluster -->
+<section class="mb-8">
+<div class="relative mb-6">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-full py-4 pl-12 pr-4 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/50 font-body" placeholder="Search incidents or residents..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide no-scrollbar">
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-full text-xs font-semibold whitespace-nowrap shadow-sm">All Cases</button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant rounded-full text-xs font-semibold whitespace-nowrap hover:bg-surface-container-high">Medical</button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant rounded-full text-xs font-semibold whitespace-nowrap hover:bg-surface-container-high">Fire</button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant rounded-full text-xs font-semibold whitespace-nowrap hover:bg-surface-container-high">Security</button>
+</div>
+</section>
+<!-- Incident Log -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<h3 class="text-headline-sm font-bold text-on-surface tracking-tight">Incident Log</h3>
+<span class="text-[10px] font-medium text-on-surface-variant uppercase tracking-widest pb-1">Last Sync: 2m ago</span>
+</div>
+<div class="space-y-6">
+<!-- Incident Card 1 -->
+<div class="bg-surface-container-lowest rounded-full p-1 shadow-sm overflow-hidden group active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-4 pr-6">
+<div class="w-16 h-16 rounded-full bg-tertiary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-container text-2xl" data-icon="medical_services">medical_services</span>
+</div>
+<div class="flex-1 py-3">
+<div class="flex justify-between items-start mb-0.5">
+<h4 class="font-bold text-on-surface text-base">Elena Rodriguez</h4>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Resolved</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium mb-2">Today, 10:42 AM • Unit Delta-4</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<div class="w-4 h-4 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Profile of Responder Mark Santos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkBc1PwT9PzYNH5b6CL9IAdzaMKtLXPzvLWizYRaqVs5E5KUlK4iBjj_-wrmctxGIH7ut3WClpkTNyxyPTjGRqaozJ4WgKUc9I3yRXtHB6fsUMWD70hHy55XbBWWGgo6rS4d5OYAm2cuGaHsf3Xesl-X6_WT7VhwFvr5hykNCrjl6VZqjSTnuiw_DjfZGZGmY3zvb81Z_Skzr3KX0-WKR1xEhvUCpB8O2PpUnCHOpy9_MV7DrDgxxEVXl9ow7ltICBM1UvRXm1PSmb"/>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tight">Mark Santos</span>
+</div>
+<button class="text-[11px] font-extrabold text-primary uppercase tracking-widest flex items-center gap-1">
+                                    View Report
+                                    <span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Incident Card 2 -->
+<div class="bg-surface-container-lowest rounded-full p-1 shadow-sm overflow-hidden active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-4 pr-6">
+<div class="w-16 h-16 rounded-full bg-[#1e3a8a] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary-container text-2xl" data-icon="security">security</span>
+</div>
+<div class="flex-1 py-3">
+<div class="flex justify-between items-start mb-0.5">
+<h4 class="font-bold text-on-surface text-base">Julian Mercado</h4>
+<span class="text-[10px] font-bold text-primary-container uppercase tracking-tighter">Dispatched</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium mb-2">Today, 09:15 AM • Unit Alpha-1</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<div class="w-4 h-4 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Profile of Responder Sarah Tan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ03M3elgKASz108d4wU878zew-u9Iax7ow6ziMBVOhaoYA23kX3ryyOygU1fxV4lT-kxDTO9HeBLawyOjnDa17hYZyEseQDBxdUI4SOXAgXcZV8FjZh6rXuRgdmMQJPLqqzqiEdXVn5303GTE9RsTq8AW31znhrAN9ZR_QAxGZ0zteYi6HFEsyoIbJtQ5aq64kiRtUtUFINsEnsFHvMznul3XTJYMJiiOGBosSq_MIjx39SNOYoyr8-pcL13kS8j_MgzsVBlx8Wsv"/>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tight">Sarah Tan</span>
+</div>
+<button class="text-[11px] font-extrabold text-primary uppercase tracking-widest flex items-center gap-1">
+                                    View Report
+                                    <span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Incident Card 3 -->
+<div class="bg-surface-container-lowest rounded-full p-1 shadow-sm overflow-hidden active:scale-[0.98] transition-transform opacity-80">
+<div class="flex items-center gap-4 pr-6">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-2xl" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<div class="flex-1 py-3">
+<div class="flex justify-between items-start mb-0.5">
+<h4 class="font-bold text-on-surface text-base">Mrs. Clara Lim</h4>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Cancelled</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium mb-2">Yesterday, 06:30 PM • System Auto</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<div class="w-4 h-4 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[8px]" data-icon="robot">smart_toy</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-tight">Auto-Log</span>
+</div>
+<button class="text-[11px] font-extrabold text-primary uppercase tracking-widest flex items-center gap-1">
+                                    View Report
+                                    <span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-[#191c1e]/80 backdrop-blur-lg rounded-t-3xl z-50 shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 hover:bg-[#f3f4f6] dark:hover:bg-[#44474e] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="notifications_active">notifications_active</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide uppercase">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#d6e2ff] dark:bg-[#004494] text-[#001b3d] dark:text-[#d6e2ff] rounded-2xl px-5 py-1.5 scale-110 transition-transform duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide uppercase">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 hover:bg-[#f3f4f6] dark:hover:bg-[#44474e] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="assessment">assessment</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide uppercase">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 hover:bg-[#f3f4f6] dark:hover:bg-[#44474e] rounded-2xl transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="account_circle">account_circle</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide uppercase">Profile</span>
+</a>
+</nav>
+</body></html>

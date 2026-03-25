@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Configuration - Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#444651",
+                        "surface-container": "#edeef0",
+                        "secondary": "#006c49",
+                        "surface-bright": "#f8f9fb",
+                        "on-tertiary-container": "#ff8a83",
+                        "inverse-surface": "#2e3132",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdad7",
+                        "surface-container-high": "#e7e8ea",
+                        "on-secondary-container": "#00714d",
+                        "surface-container-highest": "#e1e2e4",
+                        "tertiary": "#5c0008",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "background": "#f8f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#4059aa",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface": "#f8f9fb",
+                        "on-error-container": "#93000a",
+                        "outline": "#757682",
+                        "on-primary-fixed": "#00164e",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "primary-fixed": "#dce1ff",
+                        "primary": "#00236f",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e2e4",
+                        "surface-dim": "#d9dadc",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-primary": "#b6c4ff",
+                        "on-surface": "#191c1e",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed": "#410004",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary-fixed-variant": "#005236",
+                        "outline-variant": "#c5c5d3",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#860011",
+                        "on-primary-container": "#90a8ff",
+                        "inverse-on-surface": "#f0f1f3",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#1e3a8a",
+                        "secondary-fixed": "#6ffbbe"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fb; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-400" data-icon="settings_gear">settings</span>
+<h1 class="font-inter headline-sm font-semibold tracking-tight text-blue-900 dark:text-blue-400">System Configuration</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden md:block">
+<p class="text-sm font-bold text-on-surface">Admin Profile</p>
+<p class="text-xs text-outline">Level 4 Access</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-10 mb-32">
+<!-- Global System Status & Maintenance Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- Maintenance Mode Card -->
+<div class="md:col-span-1 bg-surface-container-lowest rounded-xl p-6 flex flex-col justify-between border border-transparent hover:border-outline-variant/20 transition-all">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="construction">construction</span>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+</div>
+</div>
+<h3 class="title-md font-semibold mb-1">Maintenance Mode</h3>
+<p class="body-lg text-outline text-sm">Restrict app access for residents during scheduled updates.</p>
+</div>
+<div class="mt-4 bg-tertiary/5 rounded-lg p-3">
+<p class="text-xs font-medium text-tertiary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                        Status: Operational (Live)
+                    </p>
+</div>
+</div>
+<!-- Service Health -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl p-6 border border-transparent">
+<div class="flex justify-between items-center mb-6">
+<h3 class="title-md font-semibold">Global System Status</h3>
+<span class="label-md bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full">ALL SYSTEMS NOMINAL</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="cloud_done">cloud_done</span>
+</div>
+<div>
+<p class="text-xs text-outline font-medium uppercase tracking-wider">Supabase Services</p>
+<p class="text-sm font-semibold">99.9% Uptime (24h)</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="sync_saved_locally">sync_saved_locally</span>
+</div>
+<div>
+<p class="text-xs text-outline font-medium uppercase tracking-wider">WatermelonDB Sync</p>
+<p class="text-sm font-semibold">Last Sync: 2m ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Sections Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+<!-- User Role Management -->
+<section>
+<div class="flex items-baseline justify-between mb-4">
+<h2 class="headline-sm font-semibold">User Role Management</h2>
+<a class="text-primary text-sm font-medium hover:underline" href="#">View Directory</a>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between group cursor-pointer transition-colors hover:bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-blue-50 flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="group">group</span>
+</div>
+<div>
+<h4 class="font-bold">Resident</h4>
+<p class="text-sm text-outline">Standard local access</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold">1,420</p>
+<p class="text-xs text-secondary font-medium">+12 this week</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between group cursor-pointer transition-colors hover:bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-green-50 flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined text-secondary" data-icon="badge">badge</span>
+</div>
+<div>
+<h4 class="font-bold">Staff</h4>
+<p class="text-sm text-outline">Departmental workers</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold">42</p>
+<p class="text-xs text-outline">Active members</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between group cursor-pointer transition-colors hover:bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-amber-50 flex items-center justify-center rounded-xl">
+<span class="material-symbols-outlined text-amber-700" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h4 class="font-bold">Official</h4>
+<p class="text-sm text-outline">Legislative &amp; executive</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold">12</p>
+<p class="text-xs text-outline">Council members</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Security Policies (RLS) -->
+<section>
+<div class="flex items-baseline justify-between mb-4">
+<h2 class="headline-sm font-semibold">Security Policies (RLS)</h2>
+<span class="material-symbols-outlined text-outline" data-icon="security">security</span>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant/10">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-outline tracking-wider">POLICY NAME</th>
+<th class="px-6 py-4 text-xs font-bold text-outline tracking-wider">STATUS</th>
+<th class="px-6 py-4 text-xs font-bold text-outline tracking-wider text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low/50">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">Enable Read for Residents</p>
+<p class="text-xs text-outline">Table: announcements</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary-fixed p-1 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="toggle_on">toggle_on</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">Staff Update Complaints</p>
+<p class="text-xs text-outline">Table: civic_tickets</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:bg-primary-fixed p-1 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="toggle_on">toggle_on</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">Delete Restricted Records</p>
+<p class="text-xs text-outline">Table: audit_logs</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">Disabled</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-outline hover:bg-surface-container-high p-1 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="toggle_off">toggle_off</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Bottom Grid: DB Settings & Logs -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Database & API Settings -->
+<div class="lg:col-span-1 bg-surface-container-lowest rounded-2xl p-6 border border-transparent shadow-sm">
+<h3 class="title-md font-semibold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+                    Database &amp; API
+                </h3>
+<div class="space-y-6">
+<div>
+<label class="block text-xs font-bold text-outline mb-2 uppercase">Supabase API Key</label>
+<div class="flex items-center bg-surface-container-low px-4 py-3 rounded-xl border border-outline-variant/20">
+<span class="text-sm font-mono flex-grow overflow-hidden text-ellipsis">••••••••••••••••••••••••A47X</span>
+<span class="material-symbols-outlined text-sm text-outline cursor-pointer" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-outline mb-2 uppercase">Sync Interval (Minutes)</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl text-sm py-3 px-4 focus:ring-2 focus:ring-primary/20">
+<option>Every 5 Minutes</option>
+<option selected="">Every 15 Minutes</option>
+<option>Every 60 Minutes</option>
+</select>
+</div>
+<div class="pt-2">
+<button class="w-full bg-primary-container text-on-primary py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="save">save</span>
+                            Apply Settings
+                        </button>
+</div>
+</div>
+</div>
+<!-- System Logs Preview -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-2xl p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="title-md font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+                        Recent System Logs
+                    </h3>
+<button class="text-xs font-bold text-primary tracking-wider uppercase">View All Logs</button>
+</div>
+<div class="space-y-0">
+<div class="py-4 border-b border-surface-container flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-blue-500"></div>
+<div class="flex-grow">
+<p class="text-sm font-medium">User role updated: <span class="text-primary">Juan Dela Cruz</span></p>
+<p class="text-xs text-outline">Modified by Admin_04 • 2 mins ago</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="py-4 border-b border-surface-container flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<div class="flex-grow">
+<p class="text-sm font-medium">Database sync completed successfully</p>
+<p class="text-xs text-outline">Volume: 124 records • 15 mins ago</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="py-4 border-b border-surface-container flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<div class="flex-grow">
+<p class="text-sm font-medium">Failed login attempt detected</p>
+<p class="text-xs text-outline">IP: 192.168.1.45 • 1 hour ago</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="py-4 flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-blue-500"></div>
+<div class="flex-grow">
+<p class="text-sm font-medium">New RLS policy created: 'Complaints_View'</p>
+<p class="text-xs text-outline">Created by System • 3 hours ago</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_-8px_24px_rgba(0,0,0,0.08)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-blue-700 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="label-md font-medium tracking-wider uppercase mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-blue-700 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="label-md font-medium tracking-wider uppercase mt-1">Directory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-blue-700 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="label-md font-medium tracking-wider uppercase mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-blue-700 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="label-md font-medium tracking-wider uppercase mt-1">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/30 text-blue-900 dark:text-blue-200 rounded-xl px-4 py-1.5 scale-95 duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="label-md font-medium tracking-wider uppercase mt-1">System</span>
+</a>
+</nav>
+</body></html>

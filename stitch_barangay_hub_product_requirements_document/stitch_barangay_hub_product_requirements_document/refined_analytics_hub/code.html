@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Civic Sentinel - Analytics Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#00164e",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-primary-fixed-variant": "#264191",
+              "on-error-container": "#93000a",
+              "on-background": "#191c1e",
+              "tertiary": "#5c0008",
+              "surface-dim": "#d9dadc",
+              "secondary-fixed-dim": "#4edea3",
+              "on-secondary-fixed": "#002113",
+              "on-primary": "#ffffff",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "outline-variant": "#c5c5d3",
+              "secondary-fixed": "#6ffbbe",
+              "on-surface": "#191c1e",
+              "inverse-on-surface": "#f0f1f3",
+              "outline": "#757682",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#444651",
+              "primary-container": "#1e3a8a",
+              "surface-container-low": "#f3f4f6",
+              "on-tertiary-fixed-variant": "#930013",
+              "surface-container": "#edeef0",
+              "primary": "#00236f",
+              "inverse-surface": "#2e3132",
+              "inverse-primary": "#b6c4ff",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#dce1ff",
+              "surface-container-high": "#e7e8ea",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface": "#f8f9fb",
+              "tertiary-fixed": "#ffdad7",
+              "surface-container-highest": "#e1e2e4",
+              "tertiary-container": "#860011",
+              "surface-variant": "#e1e2e4",
+              "error": "#ba1a1a",
+              "on-tertiary-container": "#ff8a83",
+              "on-primary-container": "#90a8ff",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-tint": "#4059aa",
+              "background": "#f8f9fb",
+              "secondary-container": "#6cf8bb",
+              "on-error": "#ffffff",
+              "on-secondary-container": "#00714d",
+              "surface-bright": "#f8f9fb",
+              "on-tertiary-fixed": "#410004",
+              "secondary": "#006c49"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md shadow-sm flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Resident Profile" class="w-full h-full object-cover" data-alt="Official profile picture avatar for Barangay leader" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK8YD8JY3XlYyNIp-itNSYSmZgeXu9ovz2N6sM6xp63lrm7r4JchBybFOF6fRITDpTmFoYu41x5Z5EqvWDVr4SCX_9GZXY_2QFocj2ybePuEnUTd_UQw9q9rpYs5GZRZb_XbH7mEkHNadqFeJf5bfobrirO6oz7TU0Z6yR6HXlz3i8WJT28YxxR6bez1vXAxF3518URvx0JGG4tlSMsndYuKbgjYcy_Kh6UknmR_FMHKmx8dhWbTyPprrznychRsK4s5MAWq7gFajp"/>
+</div>
+<h1 class="font-inter text-lg font-bold tracking-tight text-[#1E3A8A]">Civic Sentinel</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-all duration-200 active:scale-95 text-[#44474e]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="mt-20 px-6 max-w-7xl mx-auto space-y-8">
+<!-- Header Section -->
+<section class="space-y-1">
+<p class="font-label text-label-md text-secondary font-semibold uppercase tracking-wider">Operational Overview</p>
+<h2 class="font-headline text-headline-sm font-semibold text-on-surface">Analytics Hub</h2>
+</section>
+<!-- Real-time Counter Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Active SOS (Urgent) -->
+<div class="bg-tertiary text-on-tertiary rounded-xl p-6 flex flex-col justify-between h-40 shadow-lg relative overflow-hidden">
+<div class="z-10">
+<span class="material-symbols-outlined mb-2" data-icon="emergency_home" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<p class="text-sm font-medium opacity-80 uppercase tracking-widest">Active SOS Alerts</p>
+</div>
+<div class="flex items-baseline gap-2 z-10">
+<span class="text-5xl font-bold">03</span>
+<span class="text-xs font-semibold px-2 py-0.5 bg-white/20 rounded-full">CRITICAL</span>
+</div>
+<!-- Abstract Pulse Effect -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+</div>
+<!-- Pending Clearances -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col justify-between h-40 shadow-sm transition-all hover:bg-surface-container-low">
+<div>
+<span class="material-symbols-outlined text-primary mb-2" data-icon="receipt_long">receipt_long</span>
+<p class="text-sm font-medium text-on-surface-variant uppercase tracking-widest">Pending Clearances</p>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-bold text-on-surface">24</span>
+<span class="text-xs font-medium text-secondary">+12% vs last week</span>
+</div>
+</div>
+<!-- Health Visits -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col justify-between h-40 shadow-sm transition-all hover:bg-surface-container-low">
+<div>
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="medical_services">medical_services</span>
+<p class="text-sm font-medium text-on-surface-variant uppercase tracking-widest">Today's Health Visits</p>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-bold text-on-surface">18</span>
+<span class="text-xs font-medium text-on-surface-variant">4 remaining</span>
+</div>
+</div>
+</section>
+<!-- Trends Section (Asymmetric Charts) -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+<!-- Lupon Complaints Trend -->
+<div class="lg:col-span-3 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-title-md font-semibold text-on-surface">Lupon Complaints</h3>
+<p class="text-sm text-on-surface-variant">Weekly dispute resolution tracking</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs font-medium">This Week</span>
+</div>
+</div>
+<!-- Visual Chart Representation (Simulated) -->
+<div class="h-48 flex items-end gap-3 w-full">
+<div class="flex-1 bg-surface-container-high rounded-t-lg h-[20%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg h-[45%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg h-[30%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-primary rounded-t-lg h-[85%] relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs font-bold text-primary">Peak</div>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg h-[60%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg h-[40%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-surface-container-high rounded-t-lg h-[55%] transition-all hover:bg-primary"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+<!-- Health Issues Breakdown -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl p-8">
+<h3 class="text-title-md font-semibold text-on-surface mb-6">Health Indicators</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>Maternal Care</span>
+<span class="text-secondary">42%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>Immunization</span>
+<span class="text-primary">88%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 88%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>Elderly Checkups</span>
+<span class="text-tertiary">15%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20">
+<button class="w-full py-3 bg-surface-container-lowest text-primary font-semibold text-sm rounded-full shadow-sm hover:bg-white transition-all">
+                        Generate Full Health Report
+                    </button>
+</div>
+</div>
+</section>
+<!-- Inventory Alerts -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-8 flex items-center justify-between border-b border-surface-container-low">
+<div>
+<h3 class="text-title-md font-semibold text-on-surface">Health Center Inventory</h3>
+<p class="text-sm text-on-surface-variant">Low stock critical alerts</p>
+</div>
+<span class="px-4 py-1.5 bg-error-container text-on-error-container text-xs font-bold rounded-full">3 ALERTS</span>
+</div>
+<div class="divide-y divide-surface-container-low">
+<!-- Item 1 -->
+<div class="p-6 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-error-container/30 rounded-xl flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="vaccines">vaccines</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Influenza Vaccines</p>
+<p class="text-xs text-on-surface-variant">Standard Adult Dose</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-error font-bold text-lg">12 units</p>
+<p class="text-[10px] font-bold text-error uppercase">Reorder Immediately</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-6 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="medication">medication</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Paracetamol 500mg</p>
+<p class="text-xs text-on-surface-variant">Generic Tablet</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-on-surface font-bold text-lg">145 units</p>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">Normal Stock</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-6 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="first_aid">wounds_injuries</span>
+</div>
+<div>
+<p class="font-semibold text-on-surface">Emergency Trauma Kits</p>
+<p class="text-xs text-on-surface-variant">Standard Deployment Size</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-tertiary font-bold text-lg">2 units</p>
+<p class="text-[10px] font-bold text-tertiary uppercase">Running Low</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 text-center">
+<button class="text-primary font-bold text-xs uppercase tracking-widest hover:underline">View Full Inventory Manifest</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 bg-white/80 glass-nav flex justify-around items-center px-4 pb-2 rounded-t-[24px] z-50 shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<!-- Hub (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#D1E2FF] text-[#001d4a] rounded-full px-5 py-1 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase">Hub</span>
+</a>
+<!-- Safety -->
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1 hover:text-[#1E3A8A] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase">Safety</span>
+</a>
+<!-- Reports -->
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1 hover:text-[#1E3A8A] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase">Reports</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1 hover:text-[#1E3A8A] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase">Settings</span>
+</a>
+</nav>
+</body></html>

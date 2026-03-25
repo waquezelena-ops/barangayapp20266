@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Audit Trail - Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container": "#edeef0",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#002113",
+              "surface-variant": "#e1e2e4",
+              "on-primary-container": "#90a8ff",
+              "surface-container-high": "#e7e8ea",
+              "on-surface-variant": "#444651",
+              "primary": "#00236f",
+              "secondary-container": "#6cf8bb",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-tertiary-container": "#ff8a83",
+              "tertiary": "#5c0008",
+              "on-primary-fixed": "#00164e",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-background": "#191c1e",
+              "error": "#ba1a1a",
+              "outline": "#757682",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-tertiary-fixed-variant": "#930013",
+              "secondary-fixed-dim": "#4edea3",
+              "surface-container-low": "#f3f4f6",
+              "on-surface": "#191c1e",
+              "primary-fixed": "#dce1ff",
+              "on-secondary-container": "#00714d",
+              "inverse-primary": "#b6c4ff",
+              "secondary-fixed": "#6ffbbe",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#410004",
+              "on-secondary-fixed-variant": "#005236",
+              "background": "#f8f9fb",
+              "tertiary-container": "#860011",
+              "surface-tint": "#4059aa",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "surface-dim": "#d9dadc",
+              "primary-container": "#1e3a8a",
+              "inverse-surface": "#2e3132",
+              "surface-bright": "#f8f9fb",
+              "surface": "#f8f9fb",
+              "on-primary-fixed-variant": "#264191",
+              "outline-variant": "#c5c5d3",
+              "tertiary-fixed": "#ffdad7",
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#f0f1f3",
+              "surface-container-highest": "#e1e2e4",
+              "secondary": "#006c49"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="hover:bg-[#f3f4f6] transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#1E3A8A]">arrow_back</span>
+</button>
+<h1 class="text-[#1E3A8A] font-semibold text-lg tracking-tight font-['Inter']">System Audit Trail</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/20 border border-secondary/10">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">Supabase Edge: Synced</span>
+</div>
+<button class="hover:bg-[#f3f4f6] transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#1E3A8A]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="bg-[#f3f4f6] h-[1px]"></div>
+</header>
+<main class="pt-20 px-6 max-w-5xl mx-auto">
+<!-- Activity Dashboard Summary (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1">
+<span class="text-label-md font-medium uppercase tracking-wider text-outline">Total Events</span>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-primary tracking-tight">1,284</span>
+<span class="text-secondary text-xs font-semibold">+12%</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Active logging across all clusters</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-error/20 flex flex-col gap-1">
+<span class="text-label-md font-medium uppercase tracking-wider text-outline">Security Alerts</span>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-tertiary tracking-tight">03</span>
+<span class="text-error text-xs font-semibold">Critical</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Requires Level 4 verification</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-1">
+<span class="text-label-md font-medium uppercase tracking-wider text-outline">Role Changes</span>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-primary-container tracking-tight">24</span>
+<span class="text-outline text-xs font-semibold">Last 24h</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Permission escalations logged</p>
+</div>
+</section>
+<!-- Search and Filter Bar -->
+<div class="sticky top-20 z-40 mb-8">
+<div class="bg-surface-container-lowest rounded-full shadow-sm flex items-center px-6 py-3 gap-4 border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder-outline/50 text-sm" placeholder="Filter by Actor, Action, or Date..." type="text"/>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<button class="flex items-center gap-2 text-primary font-semibold text-xs uppercase tracking-widest hover:bg-surface-container-low px-4 py-2 rounded-full transition-colors">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                    Today
+                </button>
+</div>
+</div>
+<!-- High-Density Audit Log -->
+<div class="space-y-6">
+<h2 class="text-label-md font-bold uppercase tracking-[0.15em] text-outline px-2">Live Stream — Oct 28, 2023</h2>
+<div class="flex flex-col gap-4">
+<!-- Log Entry 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-start gap-4 hover:shadow-md transition-all cursor-pointer group">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Professional headshot of a male system administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyqlfQ87ZXQD5E2AdoQ7z3m-6GlWa4lD2WiVpB8sfLyYlpk8twhxmsJDtxUdpPIRI7-JPLF2QWIhDSbIn5Ejc4A8jC0jjOolKzcERYat6QEgko0XfwUwtq8lrDp3RM_Us2iNxpcFhi9W6i5LdsQR9CxGAIrfFP3C-bY4hvbZ640nTYyl9nLNJNHlX432vEN_-qV2pBaY-dVxdOLWl6Hxkd6HQoXDpEor3EV5g3mr5NuzPNH0JrzYIDUYSxlBO-zGxBivymziwTcsq3"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5">
+<span class="material-symbols-outlined text-error text-[14px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="font-bold text-on-surface text-sm">Marcus Chen</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Security</span>
+</div>
+<span class="text-[11px] text-outline font-medium">14:32:01</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Attempted unauthorized access to <span class="font-semibold text-on-surface">Encryption_Vault_01</span>. IP: 192.168.1.45</p>
+<div class="mt-2 flex items-center gap-4 text-[11px] text-primary font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                            View Detailed Metadata
+                            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Log Entry 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-start gap-4 hover:shadow-md transition-all cursor-pointer group">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Close up portrait of a female manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSSA2KIwUvcAfJjLn3M-c3pEd6lnqA17ECZ5OeiH5EWJgdqh5ImAusljFP-gBNVV_RguNUjkjx7LS8duJ3qLRrNiSmDzdGaYZ-D3F-tapo7YRRllyXCYgQ1hRJ_8fSW34WmDUS-9Me6aRv7dBoUK0shm7LlQa_GQf-smuipSx_BlYgFOXhoAJ9-MqtVX15c8J3IXed9C2H8nCweLkOZfCixoR-5hhUOp24fkezPfqaISRvCpFPovEvXHnurRnykOnrbalFxrql98FN"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="font-bold text-on-surface text-sm">Sarah Jenkins</span>
+<span class="bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Role_Change</span>
+</div>
+<span class="text-[11px] text-outline font-medium">13:15:44</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Promoted <span class="font-semibold text-on-surface">Juan Dela Cruz</span> to <span class="text-primary font-medium">Senior Staff Admin</span></p>
+<div class="mt-2 flex items-center gap-4 text-[11px] text-primary font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                            View Detailed Metadata
+                            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Log Entry 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-start gap-4 hover:shadow-md transition-all cursor-pointer group">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">settings_suggest</span>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5">
+<span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="font-bold text-on-surface text-sm">System Process</span>
+<span class="bg-surface-variant text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Sys_Config</span>
+</div>
+<span class="text-[11px] text-outline font-medium">12:00:00</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Automated backup of <span class="font-semibold text-on-surface">Citizen_Database_v4</span> completed successfully.</p>
+<div class="mt-2 flex items-center gap-4 text-[11px] text-primary font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                            View Detailed Metadata
+                            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Log Entry 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-start gap-4 hover:shadow-md transition-all cursor-pointer group">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a young male professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWCfyjvAh45S_gTEO1WYrPyrIoDaqRlOMzotEGrj7F6bqePPnYor4slrRNPCi2nkh6pf4VzKChONRDElNWjJ-4bAO-FanFnUvKhX1yvEG2mcVb3o6eeQt8w5qQ-M3j-UK8WRBuNOcF8hUfcJUopcIXP6h3LEP7YKSMPRjd0gRtSlhF6RZML4tyRTazn_rQf_UF_Lyh0PbZPWO9bfFKsKN8mThDrCVOjXwIjILYw-ftuvTIogxmDdvGIkLmAwp2jQnrKlT24om6aMgN"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest rounded-full p-0.5">
+<span class="material-symbols-outlined text-error text-[14px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="font-bold text-on-surface text-sm">Alex Rivera</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter">Security</span>
+</div>
+<span class="text-[11px] text-outline font-medium">10:45:12</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Deleted <span class="font-semibold text-on-surface">32 audit records</span> older than 90 days. Forced override used.</p>
+<div class="mt-2 flex items-center gap-4 text-[11px] text-primary font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                            View Detailed Metadata
+                            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50">
+<div class="bg-white/80 dark:bg-[#191c1e]/80 backdrop-blur-md shadow-[0_-8px_24px_rgba(0,0,0,0.08)] rounded-t-xl flex justify-around items-center px-4 pb-4 pt-2 w-full">
+<button class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 hover:bg-[#f3f4f6] active:scale-90 duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-[#D1E2FF] dark:bg-[#004494] text-[#001d4a] dark:text-[#d1e2ff] rounded-2xl px-5 py-1.5 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Logs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 hover:bg-[#f3f4f6] active:scale-90 duration-200">
+<span class="material-symbols-outlined">security</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Security</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 hover:bg-[#f3f4f6] active:scale-90 duration-200">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Settings</span>
+</button>
+</div>
+</nav>
+<!-- Contextual Sync Status (Mobile Specific) -->
+<div class="md:hidden fixed bottom-24 right-6">
+<div class="bg-surface-container-lowest/90 backdrop-blur shadow-lg border border-outline-variant/20 px-4 py-2 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-[9px] font-bold uppercase tracking-widest text-on-surface">Cloud Synced</span>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#4edea3",
+              "surface": "#f8f9fb",
+              "primary": "#00236f",
+              "error": "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#ffdad7",
+              "tertiary-container": "#860011",
+              "on-secondary-fixed-variant": "#005236",
+              "inverse-surface": "#2e3132",
+              "secondary-fixed": "#6ffbbe",
+              "primary-fixed": "#dce1ff",
+              "background": "#f8f9fb",
+              "on-tertiary-fixed": "#410004",
+              "tertiary": "#5c0008",
+              "on-secondary-fixed": "#002113",
+              "surface-tint": "#4059aa",
+              "inverse-on-surface": "#f0f1f3",
+              "surface-container-highest": "#e1e2e4",
+              "surface-bright": "#f8f9fb",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#00714d",
+              "outline": "#757682",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "surface-container-low": "#f3f4f6",
+              "on-primary-fixed": "#00164e",
+              "surface-dim": "#d9dadc",
+              "on-tertiary-container": "#ff8a83",
+              "surface-container-lowest": "#ffffff",
+              "outline-variant": "#c5c5d3",
+              "primary-container": "#1e3a8a",
+              "on-background": "#191c1e",
+              "secondary-container": "#6cf8bb",
+              "on-tertiary-fixed-variant": "#930013",
+              "on-surface": "#191c1e",
+              "secondary": "#006c49",
+              "on-surface-variant": "#444651",
+              "surface-container": "#edeef0",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-primary-container": "#90a8ff",
+              "inverse-primary": "#b6c4ff",
+              "surface-variant": "#e1e2e4",
+              "surface-container-high": "#e7e8ea",
+              "on-primary-fixed-variant": "#264191"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-100" data-icon="emergency">emergency</span>
+<h1 class="font-inter font-semibold tracking-tight text-blue-900 dark:text-blue-50 text-lg">Incident Alert</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary">Local Sync Active</span>
+<div class="h-1 w-16 bg-secondary-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-full"></div>
+</div>
+</div>
+<img alt="Responder Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Close-up portrait of an emergency responder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTK9MaWEC0wuZTUgNyH-g9SMbewYrkAdm6O6Yd62Ye5yzcXxpa339DaACG80vfJv9H7gd9rBrJYopCJZD5oLLit0abhyE8SfnDWzt4AN4_jMkWHHm4I3jtFCqMPh7gDp522UKKTgNhwUgvEtI-VKvgjJSlNgjlYnVujbHtlS0rVFcAp3_X0PcKa-rZamPQ_wGVIeH7LE1E8vaVJ9UpECf6xDDTInBS2sxAdzWuZkGMWrzPTn20DnT3tpBGNuWi8fwag56P42Flv1TE"/>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 h-px"></div>
+</header>
+<main class="pt-20 pb-32 px-4 max-w-md mx-auto space-y-6">
+<!-- Active Incident Header: Bento Card -->
+<section class="bg-surface-container-lowest rounded-full p-6 space-y-4 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-3">
+<span class="px-3 py-1 bg-tertiary text-on-tertiary rounded-full text-[10px] font-bold tracking-widest uppercase">Priority 1</span>
+</div>
+<div class="space-y-1">
+<p class="text-label-md text-on-surface-variant font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-error" data-icon="medical_services">medical_services</span>
+                    Active Medical Emergency
+                </p>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Elena Rodriguez</h2>
+<p class="text-body-lg text-on-surface-variant">Unit Delta-4 • Floor 4</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-xs font-semibold">Dispatched</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-semibold flex items-center gap-1">
+<span class="w-2 h-2 bg-secondary rounded-full"></span>
+                    En Route
+                </span>
+</div>
+</section>
+<!-- Navigation Section -->
+<section class="space-y-3">
+<button class="w-full bg-primary py-4 px-6 rounded-full flex items-center justify-between group active:scale-95 transition-transform">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="directions">directions</span>
+</div>
+<div class="text-left">
+<p class="text-white text-sm font-semibold">Open in Maps</p>
+<p class="text-white/60 text-xs">Estimated Arrival: 4 mins</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/40 group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full bg-surface-container-high py-4 px-6 rounded-full flex items-center gap-4 active:scale-95 transition-transform text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+<span class="text-sm font-semibold">Call Dispatch Center</span>
+</button>
+</section>
+<!-- Critical Vitals / Notes Section -->
+<section class="bg-surface-container-low rounded-full p-6 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-title-md font-semibold text-on-surface">Resident Intelligence</h3>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="info">info</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl space-y-1">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-wider">Known Conditions</p>
+<p class="text-sm font-semibold text-on-surface">Type 2 Diabetes, Hypertension</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl space-y-1">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-wider">Allergies</p>
+<p class="text-sm font-semibold text-error">Penicillin</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl space-y-2">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-wider">Initial Trigger Message</p>
+<p class="text-sm italic text-on-surface">"Unable to stand, chest tightness, alone at home."</p>
+</div>
+</section>
+<!-- On-scene Documentation -->
+<section class="space-y-3">
+<h3 class="text-title-md font-semibold px-2">Evidence Gathering</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-surface-container-lowest p-6 rounded-full flex flex-col items-center justify-center gap-2 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-xs font-bold uppercase tracking-wider">Attach Photo</span>
+</button>
+<button class="bg-surface-container-lowest p-6 rounded-full flex flex-col items-center justify-center gap-2 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="mic">mic</span>
+<span class="text-xs font-bold uppercase tracking-wider">Voice Note</span>
+</button>
+</div>
+</section>
+<!-- Quick Status Map Preview (Small Tonal Shift) -->
+<section class="h-40 w-full rounded-full bg-surface-container-highest relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist map showing the responder location and incident target" data-location="Manila, Philippines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFtBgqKlMqvZxrZyn4lOfCkx3ESFnObvzU_80PrxfrRiHJtpHutQakz9rytumsrHzEq7-Jjrlr8noaCNd9IuISoJbjpuwiJJsikEpe6TaoIlNC6GNUedxbTVvPccDofUWpSBk_9yuv4ghvbA36DfwkkOgk7GFSscdTdk6WynR3qjdHn0hRii34JuEfrry7e5Qe4icPof-6lXMFbEeWLH5ZfpYTFSdTUeuweMt73u-ntF7TRTRd79bl_EBd7DDsA3yceX1AVECsW7sB"/>
+<div class="absolute inset-0 bg-primary/10 pointer-events-none"></div>
+<div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-2 rounded-full shadow-lg">
+<p class="text-[10px] font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="location_on">location_on</span>
+                    850m to target
+                </p>
+</div>
+</section>
+</main>
+<!-- Bottom Action Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50">
+<div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0_-8px_24px_rgba(0,0,0,0.08)] rounded-t-3xl pb-safe">
+<div class="flex justify-around items-center px-4 py-4 gap-2">
+<!-- Arrived Active Mapping -->
+<button class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-100 rounded-2xl px-4 py-3 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-wider mt-1">Arrived</span>
+</button>
+<!-- Request Backup -->
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-wider mt-1">Backup</span>
+</button>
+<!-- Resolve Incident -->
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-wider mt-1">Resolved</span>
+</button>
+</div>
+</div>
+</nav>
+</body></html>

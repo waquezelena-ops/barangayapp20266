@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case History | Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-border { border: none !important; }
+        .tonal-shift { background-color: rgba(243, 244, 246, 1); }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d9dadc",
+              "surface": "#f8f9fb",
+              "on-secondary-container": "#00714d",
+              "surface-bright": "#f8f9fb",
+              "surface-container-high": "#e7e8ea",
+              "on-error-container": "#93000a",
+              "secondary": "#006c49",
+              "inverse-primary": "#b6c4ff",
+              "error-container": "#ffdad6",
+              "on-secondary": "#ffffff",
+              "surface-tint": "#4059aa",
+              "surface-container-highest": "#e1e2e4",
+              "on-surface-variant": "#444651",
+              "surface-variant": "#e1e2e4",
+              "error": "#ba1a1a",
+              "surface-container": "#edeef0",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#5c0008",
+              "primary-fixed": "#dce1ff",
+              "primary-fixed-dim": "#b6c4ff",
+              "tertiary-container": "#860011",
+              "on-primary-fixed": "#00164e",
+              "secondary-fixed-dim": "#4edea3",
+              "secondary-fixed": "#6ffbbe",
+              "on-background": "#191c1e",
+              "on-tertiary-fixed": "#410004",
+              "tertiary-fixed": "#ffdad7",
+              "on-tertiary-fixed-variant": "#930013",
+              "on-tertiary-container": "#ff8a83",
+              "on-primary-container": "#90a8ff",
+              "inverse-on-surface": "#f0f1f3",
+              "inverse-surface": "#2e3132",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#f3f4f6",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#264191",
+              "primary": "#00236f",
+              "outline": "#757682",
+              "on-secondary-fixed-variant": "#005236",
+              "primary-container": "#1e3a8a",
+              "on-surface": "#191c1e",
+              "background": "#f8f9fb",
+              "outline-variant": "#c5c5d3",
+              "on-secondary-fixed": "#002113",
+              "secondary-container": "#6cf8bb",
+              "on-primary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 dark:bg-[#191c1e]/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="transition-all duration-200 active:scale-95 text-[#1e3a8a] dark:text-[#d1e1ff]">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-['Inter'] font-semibold text-lg tracking-tight text-[#1e3a8a] dark:text-[#d1e1ff]">Case History</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span class="text-[10px] font-bold tracking-widest uppercase">Synced</span>
+</div>
+<button class="transition-all duration-200 active:scale-95 text-[#44474e] dark:text-[#c4c6cf]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-5xl mx-auto space-y-10">
+<!-- Case Header Bento Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-full shadow-sm flex flex-col justify-between min-h-[180px]">
+<div class="space-y-1">
+<span class="text-label-md font-medium text-outline tracking-wider uppercase">Case Reference</span>
+<h2 class="text-headline-sm font-extrabold tracking-tight text-primary">LUPON-2023-089</h2>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<span class="text-label-md font-medium text-outline tracking-wider uppercase block mb-1">Dispute Type</span>
+<p class="text-title-md font-semibold text-on-surface">Boundary Dispute</p>
+</div>
+<div class="bg-secondary-container px-6 py-2 rounded-full">
+<span class="text-on-secondary-container font-bold text-sm tracking-wide">Settled</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-8 rounded-full shadow-sm text-on-primary flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-4xl mb-2" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<p class="text-label-md opacity-80 uppercase tracking-widest font-medium">Resolution Authority</p>
+<p class="text-title-md font-bold mt-1">Lupon Tagapamayapa</p>
+</div>
+</section>
+<!-- Parties Involved -->
+<section>
+<h3 class="text-label-md font-bold text-outline tracking-widest uppercase mb-6 px-2">Parties Involved</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Complainant Card -->
+<div class="bg-surface-container-lowest p-6 rounded-full flex items-center justify-between group transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<div>
+<p class="text-label-md text-primary font-bold tracking-tight">Complainant</p>
+<p class="text-title-md font-bold text-on-surface">Elena Vance</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-transform active:scale-90">
+<span class="material-symbols-outlined text-xl">call</span>
+</button>
+</div>
+<!-- Respondent Card -->
+<div class="bg-surface-container-lowest p-6 rounded-full flex items-center justify-between group transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<div>
+<p class="text-label-md text-tertiary font-bold tracking-tight">Respondent</p>
+<p class="text-title-md font-bold text-on-surface">Mateo Rodriguez</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-transform active:scale-90">
+<span class="material-symbols-outlined text-xl">call</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Mediation Timeline & Settlement Summary -->
+<section class="grid grid-cols-1 md:grid-cols-5 gap-10">
+<!-- Timeline -->
+<div class="md:col-span-2">
+<h3 class="text-label-md font-bold text-outline tracking-widest uppercase mb-8 px-2">Mediation Timeline</h3>
+<div class="space-y-0 relative ml-4">
+<div class="absolute left-[11px] top-2 bottom-2 w-[2px] bg-surface-container-highest"></div>
+<div class="relative pl-10 pb-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-on-secondary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<p class="text-label-md font-bold text-secondary uppercase tracking-tight">Complaint Filed</p>
+<p class="text-body-lg text-on-surface font-medium">Aug 12, 2023</p>
+</div>
+<div class="relative pl-10 pb-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-on-secondary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<p class="text-label-md font-bold text-secondary uppercase tracking-tight">First Mediation</p>
+<p class="text-body-lg text-on-surface font-medium">Aug 20, 2023</p>
+</div>
+<div class="relative pl-10 pb-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-on-secondary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<p class="text-label-md font-bold text-secondary uppercase tracking-tight">Agreement Drafted</p>
+<p class="text-body-lg text-on-surface font-medium">Sep 05, 2023</p>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center z-10 outline outline-4 outline-background">
+<span class="material-symbols-outlined text-[14px] text-on-primary" style="font-variation-settings: 'FILL' 1;">flag</span>
+</div>
+<p class="text-label-md font-bold text-primary uppercase tracking-tight">Final Settlement</p>
+<p class="text-body-lg text-on-surface font-medium">Sep 12, 2023</p>
+</div>
+</div>
+</div>
+<!-- Settlement Summary -->
+<div class="md:col-span-3 space-y-6">
+<div class="bg-surface-container-low p-8 rounded-full">
+<h3 class="text-label-md font-bold text-outline tracking-widest uppercase mb-4">Settlement Summary</h3>
+<p class="text-body-lg leading-relaxed text-on-surface-variant mb-6">
+                        Both parties have agreed to the formal realignment of the property fence between Lots 402 and 403. The respondent, Mr. Rodriguez, has committed to relocating the existing structure within 30 days.
+                    </p>
+<div class="bg-surface-container-lowest p-6 rounded-full flex items-center justify-between">
+<div>
+<p class="text-label-md font-bold text-secondary uppercase">Monetary Compensation</p>
+<p class="text-headline-sm font-bold text-on-surface">₱ 15,000.00</p>
+</div>
+<div class="text-right">
+<p class="text-label-md font-bold text-outline uppercase">Status</p>
+<p class="text-title-md font-bold text-on-secondary-container">Fully Paid</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Evidence & Docs -->
+<section>
+<div class="flex items-center justify-between mb-6 px-2">
+<h3 class="text-label-md font-bold text-outline tracking-widest uppercase">Evidence &amp; Documentation</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1">
+                    View All <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="aspect-square bg-surface-container-high rounded-full overflow-hidden relative group">
+<img class="w-full h-full object-cover" data-alt="Scanned legal document with stamp" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzJhzTP85Z_7tB_j0ftcfIdoxRqiTVQzi47OqbThJ4y-KbY6dWGlfmpX6X6zFDwkfTnVNJzGMPn2PzOGASUWh23ICHCdqXqSsJKnKxONnHb_VubHCuJ3AhtE2c9t2Bz4rWsZZ2SwnUS8Lo7Qa3tqfoDkW9oRUNWu8ITlxl40uX0dpcSyktNY-4ecLaJN3H-PPP2begGELBtHFYlqFfDUZdF7Snjtox3I_TOT_U8fuww2ooNjCwv2FbGNXetMRkbkF8jarJUHuHrxhT"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">visibility</span>
+</div>
+</div>
+<div class="aspect-square bg-surface-container-high rounded-full overflow-hidden relative group">
+<img class="w-full h-full object-cover" data-alt="Boundary fence photo evidence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDckQjl9lBy3YpnWnNiCu9q1CmU3ymCqiJeRhCUt6Js1g3uxA9JpbBPsR4FhFsytf4VaAISeoxad1cfunzTtE81X4sbApnwgGa9DISVyTnwfmXZ6_TZnW6d0s8ApVzzqujArcCGT_eysNSsHVtBV4Jgi1giNBzd0CKVa6IdMSNEQC_gUzwpsToYQkssrbvm37L0SfvkvlpO-oRSbi-JpIqwtoOlTStZvzHEPmiLDQlc9mv6MklmGl5N7sIZdhZ--b61oJKkfrPfbYAZ"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">visibility</span>
+</div>
+</div>
+<div class="aspect-square bg-surface-container-high rounded-full overflow-hidden relative group">
+<img class="w-full h-full object-cover" data-alt="Property map blueprint" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIK2uyyLJNUxI8yYoTqrIjN3l1v3yCEdMMLqnuQeqxlG4dtbNyeLiGYcWZ1aEH3rZyYWKjTFyS6bWgfweqYinpR9bNjikPjiwwv8x0MVyycKgFGNEeXFidsq0vjm9f-aFYwInrKkeBL_M6_qWA_A-_EnJlm74IoNEq0zRJ2vb2q7hHcSS6Orm1b5gQ92JLLJLU76lu1ZehdfBGiXIjutyymT_J4Z3q0GTRRfQ8Ed3qERznliloWs1Rd24agZNByy_n7IGIa2D8XjN2"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">visibility</span>
+</div>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-full border-2 border-dashed border-outline-variant flex flex-col items-center justify-center text-outline cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-2xl">add_a_photo</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Add File</span>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<section class="flex flex-col sm:flex-row gap-4 pt-4 pb-12">
+<button class="flex-1 bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-full font-bold shadow-lg shadow-primary/20 flex items-center justify-center gap-3 transition-transform active:scale-95">
+<span class="material-symbols-outlined">description</span>
+                Generate Certificate
+            </button>
+<button class="flex-1 bg-surface-container-high text-on-surface-variant py-4 rounded-full font-bold flex items-center justify-center gap-3 transition-transform active:scale-95">
+<span class="material-symbols-outlined">history</span>
+                Re-open Case
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-[#191c1e]/80 backdrop-blur-md shadow-[0_-8px_24px_rgba(25,28,30,0.08)] rounded-t-3xl z-50 no-border tonal-shift">
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 transition-transform duration-200 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#d1e1ff] dark:bg-[#004494] text-[#001d4a] dark:text-[#d1e1ff] rounded-2xl px-5 py-1.5 transition-transform duration-200 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Cases</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 transition-transform duration-200 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Mediation</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1.5 transition-transform duration-200 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Requests - Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#e1e2e4",
+                        "surface-container": "#edeef0",
+                        "surface": "#f8f9fb",
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary-fixed": "#410004",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-primary": "#b6c4ff",
+                        "tertiary-container": "#860011",
+                        "on-tertiary-container": "#ff8a83",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#5c0008",
+                        "surface-container-high": "#e7e8ea",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-variant": "#e1e2e4",
+                        "surface-bright": "#f8f9fb",
+                        "background": "#f8f9fb",
+                        "outline": "#757682",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#4059aa",
+                        "surface-dim": "#d9dadc",
+                        "on-surface-variant": "#444651",
+                        "on-primary-container": "#90a8ff",
+                        "tertiary-fixed": "#ffdad7",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#dce1ff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "primary": "#00236f",
+                        "secondary": "#006c49",
+                        "primary-container": "#1e3a8a",
+                        "on-primary-fixed-variant": "#264191",
+                        "outline-variant": "#c5c5d3",
+                        "on-secondary-container": "#00714d",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00164e"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fb;
+            color: #191c1e;
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-sm flex items-center justify-between px-6 h-16">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100/50 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-blue-900">menu</span>
+</button>
+<h1 class="text-blue-900 font-inter headline-sm font-semibold tracking-tight">My Requests</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-slate-100/50 transition-colors rounded-full">
+<span class="material-symbols-outlined text-blue-900">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile avatar portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCwPuewRFDBJU94UYI2TvfnOu2ptnqgPCtLHFXw8SMHb0ZnLDyOMGYjmf_rb3HTy13znjf7vfP4JwwYcZXrkJ27YGLgJdemrJ4dLV6JCB-XADVTtPB-Bwawtr9qhCIHMcc7qgsDSe17I-iH675mr-fSc17OnbCP2Ep1s7kJWLg59Cos3FhlIf9H_DQM41IYBnVIdL1D90rUZHvW3j4QcoOJ4zvwbLtCazFEENDJyL2GNqLzweyKtDXlKs3reNS5yo_SiTs_qE3254R"/>
+</div>
+</div>
+</header>
+<main class="flex-1 mt-16 mb-24 px-6 max-w-4xl mx-auto w-full">
+<!-- Status at a Glance / Filter Tabs -->
+<section class="py-6">
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4 px-1">Status at a Glance</h2>
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-medium text-sm shadow-sm flex-shrink-0">All</button>
+<button class="px-5 py-2 rounded-full bg-white border border-slate-200 text-on-surface-variant font-medium text-sm hover:bg-surface-container-high transition-colors flex-shrink-0">Processing</button>
+<button class="px-5 py-2 rounded-full bg-white border border-slate-200 text-on-surface-variant font-medium text-sm hover:bg-surface-container-high transition-colors flex-shrink-0">Ready</button>
+<button class="px-5 py-2 rounded-full bg-white border border-slate-200 text-on-surface-variant font-medium text-sm hover:bg-surface-container-high transition-colors flex-shrink-0">Attention</button>
+</div>
+</section>
+<!-- Active Requests List -->
+<div class="flex flex-col gap-6">
+<!-- Action Required Alert -->
+<div class="bg-error-container/20 border border-error/20 rounded-xl p-4 flex items-start gap-4 animate-pulse">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="flex-1">
+<h4 class="text-on-error-container font-bold text-sm">Action Required</h4>
+<p class="text-xs text-on-error-container opacity-90 leading-relaxed mt-1">REQ-2023-072 needs a document re-upload to proceed. Please check the request details.</p>
+</div>
+</div>
+<!-- Card 1: Ready with Vertical Stepper -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-slate-100 group cursor-pointer">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">REQ-2023-084</span>
+<h3 class="text-lg font-bold text-blue-900 leading-tight">Barangay Clearance</h3>
+<p class="text-xs text-on-surface-variant opacity-60">Submitted: Oct 12, 2023</p>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Ready</span>
+</div>
+<!-- Vertical Progress Stepper -->
+<div class="flex flex-col gap-6 ml-1">
+<div class="flex gap-4 relative">
+<div class="absolute left-[9px] top-6 bottom-[-24px] w-0.5 bg-secondary"></div>
+<div class="z-10 bg-secondary rounded-full w-5 h-5 flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-secondary uppercase">Submitted</span>
+<span class="text-[10px] text-slate-400">Oct 12, 09:30 AM</span>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="absolute left-[9px] top-6 bottom-[-24px] w-0.5 bg-secondary"></div>
+<div class="z-10 bg-secondary rounded-full w-5 h-5 flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-secondary uppercase">Under Review</span>
+<span class="text-[10px] text-slate-400">Oct 12, 02:15 PM</span>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="absolute left-[9px] top-6 bottom-[-24px] w-0.5 bg-secondary"></div>
+<div class="z-10 bg-secondary rounded-full w-5 h-5 flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-secondary uppercase">Approved</span>
+<span class="text-[10px] text-slate-400">Oct 13, 10:00 AM</span>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="z-10 bg-secondary rounded-full w-5 h-5 flex items-center justify-center ring-4 ring-secondary/20">
+<span class="material-symbols-outlined text-[12px] text-white" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-secondary uppercase">Ready for Pickup</span>
+<span class="text-[10px] text-slate-400">Oct 13, 11:30 AM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Processing -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-slate-100">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">REQ-2023-091</span>
+<h3 class="text-lg font-bold text-blue-900 leading-tight">Business Permit Renewal</h3>
+<p class="text-xs text-on-surface-variant opacity-60">Submitted: Oct 14, 2023</p>
+</div>
+<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Processing</span>
+</div>
+<div class="flex flex-col gap-6 ml-1">
+<div class="flex gap-4 relative">
+<div class="absolute left-[9px] top-6 bottom-[-24px] w-0.5 bg-blue-600"></div>
+<div class="z-10 bg-blue-600 rounded-full w-5 h-5 flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-blue-600 uppercase">Submitted</span>
+<span class="text-[10px] text-slate-400">Oct 14, 08:00 AM</span>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="absolute left-[9px] top-6 bottom-[-24px] w-0.5 bg-slate-200"></div>
+<div class="z-10 bg-blue-600 rounded-full w-5 h-5 flex items-center justify-center ring-4 ring-blue-100">
+<span class="material-symbols-outlined text-[12px] text-white">pending</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-blue-600 uppercase">Under Review</span>
+<span class="text-[10px] text-blue-500 font-medium">In Progress...</span>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="absolute left-[9px] top-6 bottom-[-24px] w-0.5 bg-slate-200"></div>
+<div class="z-10 bg-white border-2 border-slate-200 rounded-full w-5 h-5"></div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-400 uppercase">Approved</span>
+</div>
+</div>
+<div class="flex gap-4 relative">
+<div class="z-10 bg-white border-2 border-slate-200 rounded-full w-5 h-5"></div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-400 uppercase">Ready for Pickup</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Revision Needed -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-slate-100">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">REQ-2023-072</span>
+<h3 class="text-lg font-bold text-blue-900 leading-tight">Community Tax Cert</h3>
+<p class="text-xs text-on-surface-variant opacity-60">Submitted: Oct 10, 2023</p>
+</div>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Attention Required</span>
+</div>
+<div class="bg-red-50 p-4 rounded-xl flex flex-col gap-3 mt-4 border border-red-100">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-sm mt-0.5">info</span>
+<p class="text-xs text-on-error-container font-medium leading-relaxed">Please re-upload a clear photo of your valid Government ID. The previous one was blurry.</p>
+</div>
+<button class="w-full py-2 bg-error text-white text-xs font-bold rounded-lg uppercase tracking-wide hover:bg-red-700 transition-colors">Re-upload Now</button>
+</div>
+</div>
+<!-- Past Requests Section -->
+<section class="mt-8">
+<div class="flex items-center justify-between mb-4 px-1">
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Past Requests</h2>
+<button class="text-xs font-bold text-primary hover:underline">See All</button>
+</div>
+<div class="space-y-3">
+<div class="bg-white/50 border border-slate-100 rounded-xl p-4 flex items-center justify-between">
+<div>
+<h4 class="text-sm font-bold text-slate-700">Voter's Certification</h4>
+<p class="text-[10px] text-slate-400 font-medium">Completed: Sep 15, 2023</p>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+<div class="bg-white/50 border border-slate-100 rounded-xl p-4 flex items-center justify-between">
+<div>
+<h4 class="text-sm font-bold text-slate-700">Health Certificate</h4>
+<p class="text-[10px] text-slate-400 font-medium">Completed: Aug 22, 2023</p>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Offline Sync Indicator -->
+<div class="mt-4 flex items-center justify-center gap-2 py-4">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Cloud Synced &amp; Secure</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full rounded-t-3xl z-50 px-4 pb-safe bg-white/80 backdrop-blur-md shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
+<div class="flex justify-around items-center h-20 w-full">
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-700 transition-colors px-5 py-2" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-inter text-[9px] font-bold uppercase tracking-wider">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-900 relative px-5 py-2" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-inter text-[9px] font-bold uppercase tracking-wider">Requests</span>
+<div class="absolute -top-1 w-12 h-1 bg-blue-900 rounded-full"></div>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-700 transition-colors px-5 py-2" href="#">
+<span class="material-symbols-outlined mb-1">grid_view</span>
+<span class="font-inter text-[9px] font-bold uppercase tracking-wider">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-700 transition-colors px-5 py-2" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-inter text-[9px] font-bold uppercase tracking-wider">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Floating Action Button -->
+<div class="fixed right-6 bottom-24 z-40">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</body></html>

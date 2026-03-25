@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hearing Status Tracking - Barangay Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "outline": "#757682",
+              "on-tertiary-container": "#ff8a83",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#444651",
+              "surface-container-highest": "#e1e2e4",
+              "surface-dim": "#d9dadc",
+              "on-secondary-fixed-variant": "#005236",
+              "error": "#ba1a1a",
+              "on-background": "#191c1e",
+              "on-tertiary-fixed-variant": "#930013",
+              "secondary-fixed-dim": "#4edea3",
+              "on-secondary": "#ffffff",
+              "surface-container": "#edeef0",
+              "tertiary": "#5c0008",
+              "on-surface": "#191c1e",
+              "surface-container-high": "#e7e8ea",
+              "tertiary-fixed": "#ffdad7",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff",
+              "surface-tint": "#4059aa",
+              "primary-container": "#1e3a8a",
+              "on-primary-fixed": "#00164e",
+              "on-secondary-container": "#00714d",
+              "on-tertiary-fixed": "#410004",
+              "on-secondary-fixed": "#002113",
+              "on-primary-container": "#90a8ff",
+              "primary": "#00236f",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "surface-bright": "#f8f9fb",
+              "background": "#f8f9fb",
+              "on-primary": "#ffffff",
+              "surface-container-low": "#f3f4f6",
+              "inverse-on-surface": "#f0f1f3",
+              "tertiary-container": "#860011",
+              "on-error-container": "#93000a",
+              "outline-variant": "#c5c5d3",
+              "secondary-container": "#6cf8bb",
+              "secondary": "#006c49",
+              "primary-fixed": "#dce1ff",
+              "surface-variant": "#e1e2e4",
+              "secondary-fixed": "#6ffbbe",
+              "surface": "#f8f9fb",
+              "inverse-surface": "#2e3132",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-primary-fixed-variant": "#264191",
+              "inverse-primary": "#b6c4ff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .tonal-shift {
+        background-color: rgba(210, 226, 255, 0.12);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center px-4 h-16 w-full max-w-none ml-auto mr-auto">
+<button class="material-symbols-outlined text-[#1E3A8A] p-2 active:scale-95 transition-transform duration-200 hover:bg-black/5 rounded-full" data-icon="arrow_back">arrow_back</button>
+<h1 class="ml-2 font-headline font-semibold text-lg tracking-tight text-[#1E3A8A]">My Hearings</h1>
+</div>
+</header>
+<main class="mt-20 px-6 max-w-md mx-auto space-y-6">
+<!-- Case Summary Header Card -->
+<section class="bg-surface-container-lowest p-6 rounded-full shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-label-md font-label uppercase tracking-widest text-outline text-[10px] block mb-1">Case Number</span>
+<h2 class="text-on-surface font-bold text-lg">#LP-2023-0842</h2>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Scheduled</span>
+</div>
+<h3 class="text-headline-sm font-headline text-primary mb-2">Neighborhood Noise Dispute</h3>
+<p class="text-body-lg text-on-surface-variant leading-relaxed">Residents of Cluster 4 vs. Commercial Unit 12B regarding late-night operation levels.</p>
+</section>
+<!-- Next Hearing Countdown Section -->
+<section class="bg-primary-container text-on-primary-container p-6 rounded-full overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" data-icon="event_upcoming">event_upcoming</span>
+</div>
+<div class="relative z-10">
+<p class="text-on-primary-container/80 text-[12px] font-bold uppercase tracking-[0.1em] mb-4">Next Hearing In</p>
+<div class="flex gap-4 mb-6">
+<div class="flex flex-col">
+<span class="text-4xl font-bold tracking-tighter">03</span>
+<span class="text-[10px] uppercase font-medium opacity-70">Days</span>
+</div>
+<div class="flex flex-col">
+<span class="text-4xl font-bold tracking-tighter">14</span>
+<span class="text-[10px] uppercase font-medium opacity-70">Hrs</span>
+</div>
+<div class="flex flex-col">
+<span class="text-4xl font-bold tracking-tighter">22</span>
+<span class="text-[10px] uppercase font-medium opacity-70">Mins</span>
+</div>
+</div>
+<div class="space-y-2 pt-4 border-t border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
+<span class="text-sm font-medium">Oct 28, 2026 • 2:00 PM</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span class="text-sm font-medium">Barangay Hall, Session Room B</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Layout: Mediator & Actions -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Assigned Mediator -->
+<div class="col-span-1 bg-surface-container-low p-5 rounded-full flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-surface-dim mb-3 overflow-hidden ring-2 ring-primary-container/20">
+<img alt="Mediator photo" class="w-full h-full object-cover" data-alt="Professional portrait of a male official" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY6ATWy0e7l2LBvAdw5IaX0Zx5yeNVzXZqczwkoDRVe7R-uvZhEzwsXNPL0UkNSU9mA0G-GcVEjFHvJAKxwXAvqTrZJgV_NUAAiR6yVcDOw_wPsw44zcPar1s-9vPnHXCAzmkZPJRtqnoXJGbryw1OnO-tlAtFROafoReayMuz9mfpAN9FjuvDlH8BQS5JHoZc6Fwzwg1Puw34wmXk9Zkd9lIG2xEkjIxjJIeupXVmwQJNuWEmty9rts7iQtwGEJZxy_YX7gXUmXle"/>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider mb-1">Assigned Mediator</span>
+<p class="text-sm font-bold text-on-surface">Hon. Ricardo Santos</p>
+<button class="mt-3 text-primary text-[12px] font-bold flex items-center gap-1 hover:underline active:scale-95 transition-all">
+                    Profile <span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Action Buttons Stack -->
+<div class="col-span-1 space-y-3">
+<button class="w-full h-[calc(50%-6px)] bg-surface-container-lowest flex flex-col justify-center items-center rounded-full shadow-sm active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-primary mb-1 group-hover:scale-110 transition-transform" data-icon="description">description</span>
+<span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight">Documents</span>
+</button>
+<button class="w-full h-[calc(50%-6px)] bg-surface-container-lowest flex flex-col justify-center items-center rounded-full shadow-sm active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-on-surface-variant mb-1 group-hover:scale-110 transition-transform" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight">Contact</span>
+</button>
+</div>
+</div>
+<!-- Mediation Progress Tracker -->
+<section class="bg-surface-container-low p-6 rounded-full">
+<h3 class="text-title-md font-headline text-on-surface mb-6">Mediation Progress</h3>
+<div class="relative space-y-0">
+<!-- Step 1: Completed -->
+<div class="flex gap-4 pb-8 relative">
+<div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-secondary"></div>
+<div class="z-10 w-6 h-6 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]" data-icon="check" data-weight="fill">check</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Complaint Filed</p>
+<p class="text-[12px] text-on-surface-variant">Sept 12, 2023 • 09:15 AM</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="flex gap-4 pb-8 relative">
+<div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-secondary"></div>
+<div class="z-10 w-6 h-6 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]" data-icon="check" data-weight="fill">check</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Initial Counseling</p>
+<p class="text-[12px] text-on-surface-variant">Sept 20, 2023 • 02:30 PM</p>
+</div>
+</div>
+<!-- Step 3: Active -->
+<div class="flex gap-4 pb-8 relative">
+<div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-outline-variant/30"></div>
+<div class="z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-primary-container/20">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Scheduled Hearing</p>
+<p class="text-[12px] text-on-surface-variant font-medium">Coming up on Oct 28</p>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="flex gap-4">
+<div class="z-10 w-6 h-6 rounded-full bg-surface-dim flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-outline">Resolution / Agreement</p>
+<p class="text-[12px] text-outline opacity-60">To be determined</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Postponement CTA -->
+<button class="w-full py-4 px-6 rounded-full border border-outline-variant/20 flex justify-between items-center group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="event_busy">event_busy</span>
+<span class="text-sm font-bold text-on-surface">Unable to attend?</span>
+</div>
+<span class="text-primary text-[12px] font-bold uppercase tracking-wider">Request Postponement</span>
+</button>
+<!-- Recent Updates Feed -->
+<section class="space-y-4">
+<h3 class="text-title-md font-headline text-on-surface px-1">Recent Activity</h3>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest p-4 rounded-full flex gap-4 items-start shadow-sm">
+<div class="p-2 bg-primary-container/10 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="mail">mail</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Notice of Hearing sent</p>
+<p class="text-[12px] text-on-surface-variant">Formal notice dispatched to Respondent (Mr. Aris Lim)</p>
+<span class="text-[10px] text-outline font-medium mt-1 block">Yesterday, 4:45 PM</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-full flex gap-4 items-start shadow-sm">
+<div class="p-2 bg-secondary-container/10 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="history_edu">history_edu</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Complaint Formally Filed</p>
+<p class="text-[12px] text-on-surface-variant">Lupon Secretariat verified all requirements</p>
+<span class="text-[10px] text-outline font-medium mt-1 block">3 days ago</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-[#1c1b1f]/80 backdrop-blur-md z-50 rounded-t-3xl shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1 active:scale-90 transition-all duration-200 ease-out hover:bg-[#f3f4f6]" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#D1E2FF] dark:bg-[#00458e] text-[#001d44] dark:text-[#d1e2ff] rounded-2xl px-5 py-1 active:scale-90 transition-all duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="description" data-weight="fill">description</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1 active:scale-90 transition-all duration-200 ease-out hover:bg-[#f3f4f6]" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1 active:scale-90 transition-all duration-200 ease-out hover:bg-[#f3f4f6]" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

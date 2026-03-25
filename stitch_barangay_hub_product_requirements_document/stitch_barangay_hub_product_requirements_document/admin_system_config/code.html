@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Config | Barangay Hub Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb3ad",
+              "tertiary-fixed": "#ffdad7",
+              "on-secondary-container": "#00714d",
+              "on-error": "#ffffff",
+              "primary-fixed-dim": "#b6c4ff",
+              "outline-variant": "#c5c5d3",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#edeef0",
+              "secondary": "#006c49",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#4edea3",
+              "on-surface": "#191c1e",
+              "surface-dim": "#d9dadc",
+              "surface-bright": "#f8f9fb",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#930013",
+              "secondary-fixed": "#6ffbbe",
+              "inverse-surface": "#2e3132",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#ff8a83",
+              "secondary-container": "#6cf8bb",
+              "on-background": "#191c1e",
+              "on-surface-variant": "#444651",
+              "on-secondary": "#ffffff",
+              "surface-container-highest": "#e1e2e4",
+              "background": "#f8f9fb",
+              "surface-container-low": "#f3f4f6",
+              "primary-container": "#1e3a8a",
+              "on-secondary-fixed": "#002113",
+              "inverse-primary": "#b6c4ff",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#dce1ff",
+              "on-primary-container": "#90a8ff",
+              "on-secondary-fixed-variant": "#005236",
+              "surface": "#f8f9fb",
+              "on-tertiary-fixed": "#410004",
+              "tertiary-container": "#860011",
+              "on-primary-fixed-variant": "#264191",
+              "surface-tint": "#4059aa",
+              "outline": "#757682",
+              "tertiary": "#5c0008",
+              "surface-container-high": "#e7e8ea",
+              "on-primary-fixed": "#00164e",
+              "surface-variant": "#e1e2e4",
+              "on-primary": "#ffffff",
+              "primary": "#00236f",
+              "inverse-on-surface": "#f0f1f3"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#1E3A8A]" data-icon="settings">settings</span>
+<h1 class="text-lg font-bold text-[#191c1e] font-['Inter'] tracking-tight">System Config</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-6">
+<span class="text-[#1E3A8A] font-bold text-sm cursor-pointer">System</span>
+<span class="text-slate-500 text-sm cursor-pointer hover:bg-slate-100 transition-colors px-2 py-1 rounded-lg">Logs</span>
+<span class="text-slate-500 text-sm cursor-pointer hover:bg-slate-100 transition-colors px-2 py-1 rounded-lg">Users</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-[10px] text-on-primary-container font-bold">AD</div>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto space-y-8">
+<!-- Global System Status: Bento Layout Header -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-surface-container-lowest rounded-full p-8 flex flex-col justify-between min-h-[200px]">
+<div>
+<span class="text-label-md uppercase tracking-widest text-outline font-medium mb-2 block">System Pulse</span>
+<h2 class="text-headline-sm font-semibold text-primary">Core Infrastructure Health</h2>
+</div>
+<div class="flex flex-wrap gap-8 mt-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="cloud_done">cloud_done</span>
+</div>
+<div>
+<p class="text-label-md text-outline">Supabase Cloud</p>
+<p class="text-title-md font-bold text-secondary">Operational</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="database">database</span>
+</div>
+<div>
+<p class="text-label-md text-outline">WatermelonDB</p>
+<p class="text-title-md font-bold text-secondary">Healthy (2.4ms)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Maintenance Mode Card -->
+<div class="bg-tertiary-container rounded-full p-8 flex flex-col justify-between text-on-tertiary">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl" data-icon="construction">construction</span>
+<div class="w-12 h-6 bg-tertiary-fixed-dim rounded-full flex items-center px-1 cursor-pointer">
+<div class="w-4 h-4 bg-tertiary rounded-full shadow-md"></div>
+</div>
+</div>
+<div>
+<h3 class="text-title-md font-bold text-tertiary-fixed">Maintenance Mode</h3>
+<p class="text-body-sm opacity-80 mt-1">Restrict all resident access for scheduled updates.</p>
+</div>
+</div>
+</section>
+<!-- Configuration Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Settings & Controls (8/12) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Security Policies (RLS) -->
+<div class="bg-surface-container-low rounded-full p-8">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="shield_lock">shield_lock</span>
+<h3 class="text-headline-sm font-semibold">Security Policies (RLS)</h3>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="admin_panel_settings">admin_panel_settings</span>
+<div>
+<p class="font-semibold text-on-surface">Restrict Role Updates to Admins</p>
+<p class="text-sm text-on-surface-variant">Prevent staff from elevating their own permissions.</p>
+</div>
+</div>
+<div class="w-10 h-5 bg-primary rounded-full flex items-center justify-end px-1">
+<div class="w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline" data-icon="enhanced_encryption">enhanced_encryption</span>
+<div>
+<p class="font-semibold text-on-surface">Encrypt Document Storage</p>
+<p class="text-sm text-on-surface-variant">AES-256 encryption for all resident ID uploads.</p>
+</div>
+</div>
+<div class="w-10 h-5 bg-primary rounded-full flex items-center justify-end px-1">
+<div class="w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Database & API Settings -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest rounded-full p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="sync">sync</span>
+<span class="text-title-md font-semibold">Sync Interval</span>
+</div>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-4xl font-bold text-primary">15</span>
+<span class="text-on-surface-variant font-medium">Minutes</span>
+</div>
+<input class="w-full accent-primary h-2 bg-surface-container rounded-lg appearance-none cursor-pointer" type="range"/>
+<div class="flex justify-between mt-2 text-[10px] text-outline font-bold uppercase tracking-widest">
+<span>Realtime</span>
+<span>Hourly</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-full p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="api">api</span>
+<span class="text-title-md font-semibold">API Endpoint</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg font-mono text-xs text-on-surface-variant mb-4 overflow-hidden text-ellipsis">
+                            https://api.brgyhub.gov/v1/prod
+                        </div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-medium text-on-secondary-container">Status: 200 OK (latency: 42ms)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: User Management & Logs (4/12) -->
+<div class="lg:col-span-4 space-y-8">
+<!-- User Role Management Card -->
+<div class="bg-primary rounded-full p-8 text-on-primary">
+<div class="flex justify-between items-start mb-6">
+<h3 class="text-headline-sm font-semibold">User Directory</h3>
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-white/10 pb-2">
+<span class="text-sm opacity-80">Residents</span>
+<span class="text-lg font-bold">12,482</span>
+</div>
+<div class="flex justify-between items-center border-b border-white/10 pb-2">
+<span class="text-sm opacity-80">Staff</span>
+<span class="text-lg font-bold">24</span>
+</div>
+<div class="flex justify-between items-center border-b border-white/10 pb-2">
+<span class="text-sm opacity-80">Officials</span>
+<span class="text-lg font-bold">12</span>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                        View All Users
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- System Activity Logs -->
+<div class="bg-surface-container-lowest rounded-full p-8 border border-outline-variant/15">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-title-md font-semibold">System Activity</h3>
+<span class="text-label-md text-primary font-bold cursor-pointer">View All</span>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-1 h-10 bg-secondary rounded-full"></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Sync Completed</p>
+<p class="text-xs text-on-surface-variant">WatermelonDB successfully mirrored to Cloud.</p>
+<p class="text-[10px] text-outline mt-1">2 mins ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-1 h-10 bg-primary-container rounded-full"></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Role Promotion: User #829</p>
+<p class="text-xs text-on-surface-variant">Admin 'Maria S.' elevated Resident to Staff.</p>
+<p class="text-[10px] text-outline mt-1">45 mins ago</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-1 h-10 bg-error rounded-full"></div>
+<div>
+<p class="text-sm font-bold text-on-surface">Failed Login Attempt</p>
+<p class="text-xs text-on-surface-variant">IP 192.168.1.45 blocked after 5 attempts.</p>
+<p class="text-[10px] text-outline mt-1">1 hour ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0_-8px_24px_rgba(25,28,30,0.08)] z-50 rounded-t-3xl md:hidden">
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium tracking-wide">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-medium tracking-wide">Directory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-medium tracking-wide">Analytics</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-medium tracking-wide">Logs</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#1E3A8A]/10 text-[#1E3A8A] rounded-xl px-3 py-1">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span class="text-[10px] font-medium tracking-wide">System</span>
+</div>
+</nav>
+<!-- Floating Action Button: Emergency SOS (Suppressed based on screen context, but present as ghost for layout) -->
+<!-- Hidden on Admin System Config per suppression rule -->
+</body></html>

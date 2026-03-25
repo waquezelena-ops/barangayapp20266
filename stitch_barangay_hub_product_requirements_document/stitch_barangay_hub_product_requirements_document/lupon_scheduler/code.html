@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lupon Hearing Scheduler | The Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#5c0008",
+              "secondary-container": "#6cf8bb",
+              "error-container": "#ffdad6",
+              "surface-dim": "#d9dadc",
+              "surface-container-high": "#e7e8ea",
+              "surface-container": "#edeef0",
+              "secondary-fixed": "#6ffbbe",
+              "primary-fixed": "#dce1ff",
+              "secondary-fixed-dim": "#4edea3",
+              "tertiary-fixed": "#ffdad7",
+              "outline-variant": "#c5c5d3",
+              "on-primary": "#ffffff",
+              "on-background": "#191c1e",
+              "background": "#f8f9fb",
+              "surface": "#f8f9fb",
+              "secondary": "#006c49",
+              "on-primary-container": "#90a8ff",
+              "inverse-primary": "#b6c4ff",
+              "on-error-container": "#93000a",
+              "surface-tint": "#4059aa",
+              "on-secondary-container": "#00714d",
+              "inverse-on-surface": "#f0f1f3",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "surface-container-low": "#f3f4f6",
+              "on-secondary-fixed": "#002113",
+              "error": "#ba1a1a",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-tertiary-container": "#ff8a83",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-fixed": "#410004",
+              "on-primary-fixed-variant": "#264191",
+              "surface-bright": "#f8f9fb",
+              "primary-container": "#1e3a8a",
+              "on-surface-variant": "#444651",
+              "primary": "#00236f",
+              "on-secondary-fixed-variant": "#005236",
+              "on-tertiary-fixed-variant": "#930013",
+              "on-secondary": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "on-surface": "#191c1e",
+              "surface-variant": "#e1e2e4",
+              "on-primary-fixed": "#00164e",
+              "surface-container-highest": "#e1e2e4",
+              "tertiary-container": "#860011",
+              "on-error": "#ffffff",
+              "outline": "#757682",
+              "surface-container-lowest": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #c5c5d3;
+        border-radius: 10px;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md flex items-center justify-between px-6 h-16 w-full max-w-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#1E3A8A]" data-icon="gavel">gavel</span>
+<h1 class="font-Inter font-semibold tracking-tight text-lg text-[#1E3A8A]">The Civic Sentinel</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="text-[10px] font-bold text-white">JD</span>
+</div>
+</div>
+</header>
+<main class="pt-20 px-6 max-w-7xl mx-auto">
+<!-- Breadcrumb & Header -->
+<div class="mb-10">
+<span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant opacity-70">Legal Mediation Hub</span>
+<h2 class="font-headline text-headline-sm mt-1">Schedule Lupon Hearing</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Scheduler Form -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Bento Card: Primary Form -->
+<section class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Case Identification -->
+<div class="space-y-4 md:col-span-2">
+<label class="block font-label text-label-md text-on-surface-variant">Case Reference Number</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="tag">tag</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary-container font-medium text-on-surface transition-all" placeholder="e.g. 2023-LUP-0842" type="text"/>
+</div>
+</div>
+<!-- Date Picker Mockup -->
+<div class="space-y-4">
+<label class="block font-label text-label-md text-on-surface-variant">Select Date</label>
+<div class="p-4 bg-surface-container-low rounded-[1.5rem] space-y-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-bold text-primary">October 2023</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="chevron_left">chevron_left</span>
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-outline uppercase mb-2">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center font-medium">
+<span class="p-2 text-surface-dim">25</span><span class="p-2 text-surface-dim">26</span><span class="p-2 text-surface-dim">27</span><span class="p-2 text-surface-dim">28</span><span class="p-2 text-surface-dim">29</span><span class="p-2 text-surface-dim">30</span><span class="p-2">1</span>
+<span class="p-2">2</span><span class="p-2">3</span><span class="p-2">4</span><span class="p-2">5</span><span class="p-2">6</span><span class="p-2">7</span><span class="p-2">8</span>
+<span class="p-2">9</span><span class="p-2">10</span><span class="p-2 bg-primary text-white rounded-full">11</span><span class="p-2">12</span><span class="p-2">13</span><span class="p-2">14</span><span class="p-2">15</span>
+</div>
+</div>
+</div>
+<!-- Time Slots -->
+<div class="space-y-4">
+<label class="block font-label text-label-md text-on-surface-variant">Available Time Slots</label>
+<div class="grid grid-cols-1 gap-3">
+<button class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors border-l-4 border-secondary">
+<span class="font-semibold text-on-surface">09:00 AM</span>
+<span class="text-[10px] text-secondary font-bold uppercase tracking-tight">Available</span>
+</button>
+<button class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors opacity-50 cursor-not-allowed">
+<span class="font-semibold text-on-surface">10:30 AM</span>
+<span class="text-[10px] text-error font-bold uppercase tracking-tight">Booked</span>
+</button>
+<button class="flex items-center justify-between p-4 bg-primary text-white rounded-xl shadow-lg shadow-primary-container/20">
+<span class="font-semibold">01:30 PM</span>
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors">
+<span class="font-semibold text-on-surface">03:00 PM</span>
+<span class="text-[10px] text-secondary font-bold uppercase tracking-tight">Available</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-10">
+<button class="w-full py-5 bg-gradient-to-r from-primary to-primary-container text-white rounded-full font-bold text-lg shadow-xl shadow-primary/30 flex items-center justify-center gap-3 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+                            Schedule Hearing
+                        </button>
+</div>
+</section>
+</div>
+<!-- Right Column: Conflicts & Context -->
+<div class="lg:col-span-5 space-y-8">
+<!-- Analytics/Status Card -->
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm border border-primary/5">
+<h3 class="font-title text-title-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+                        Schedule Conflicts
+                    </h3>
+<div class="space-y-6">
+<!-- Conflict Item 1 -->
+<div class="flex items-start gap-4">
+<div class="bg-error-container p-3 rounded-2xl">
+<span class="material-symbols-outlined text-on-error-container" data-icon="person_off">person_off</span>
+</div>
+<div class="flex-1">
+<p class="font-title text-body-lg font-semibold text-on-surface">Brgy. Captain Unavailable</p>
+<p class="text-on-surface-variant text-sm mt-1">Officer-in-charge is attending a district meeting from 10:00 AM to 12:00 PM.</p>
+<div class="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">High Impact</span>
+</div>
+</div>
+</div>
+<!-- Conflict Item 2 -->
+<div class="flex items-start gap-4">
+<div class="bg-tertiary-fixed p-3 rounded-2xl">
+<span class="material-symbols-outlined text-on-tertiary-fixed" data-icon="meeting_room">meeting_room</span>
+</div>
+<div class="flex-1">
+<p class="font-title text-body-lg font-semibold text-on-surface">Session Hall B Maintenance</p>
+<p class="text-on-surface-variant text-sm mt-1">Air conditioning repairs scheduled all day Oct 11.</p>
+<div class="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Relocation Needed</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Case Preview Summary -->
+<div class="bg-primary-container text-white rounded-[2rem] p-8 overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="font-label text-label-md uppercase tracking-widest opacity-80 mb-4">Case Context</h3>
+<div class="space-y-4">
+<div>
+<p class="text-white/60 text-xs">Complainant</p>
+<p class="font-headline text-headline-sm">Roberto Dela Cruz</p>
+</div>
+<div class="h-px bg-white/10 w-full"></div>
+<div>
+<p class="text-white/60 text-xs">Nature of Case</p>
+<p class="text-body-lg">Boundary Dispute (Property Line)</p>
+</div>
+<div class="flex items-center gap-4 pt-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-slate-300 flex items-center justify-center text-[10px] text-primary-container font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-UAwI8RRGrh3-9lQofHjzb3AsaazBhZpY4_3jyLX3Sj2uCjGq1ywIQAHeoVgInjZOATbJddUcd2KICo-kBvGwffOu7q1PuvmWGXdj0lOn4SDHOeQYnsM5Mao4BUVrkwLsi46_uI-OeSfAl-DOlO8OJAFEBzaalWKjSnO-_4BUjHDyBMD_a-GBy2FBcjbtZtSkVUY4SaafG55V3ibGGOl7BkyrgIieZS_9QoEzMqhCNvbqeymeWOsfPadfbpAF37qeP3i0mIw22RqI"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-slate-300 flex items-center justify-center text-[10px] text-primary-container font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsNRK3w3qhTjZdyjDXtIn0Uhl_gXnyn1nwLd4Yw2hFcSK0g301onEm9taq8zmy1AvrvlfMZaVROL9PvzoGjbKk_yVOUO4DHtpPCC8mmzMCrTV9Fx-HAcBaNMPRK1ulpXlAA9tI1_y_nL5vjg77zyItp4SOGKMX1SwwFObJT8aftfwleR0w4IK95IGhENYeRFFhftz6bgKOEaq0S-pIpk5_sNgiA-KbD35rcxq_8V4g8ytPOnAXJ_8QQ9l6zY2ywwilRBNAqidRN59c"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-on-primary-container flex items-center justify-center text-[10px] text-primary font-bold">
+                                        +3
+                                    </div>
+</div>
+<span class="text-xs opacity-70">5 Witnesses Involved</span>
+</div>
+</div>
+</div>
+<!-- Abstract graphic element -->
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md flex justify-around items-center px-4 pb-2 z-50 rounded-t-3xl shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-[#1E3A8A] transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-Inter text-[10px] font-medium tracking-wide uppercase mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-[#1E3A8A] transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-Inter text-[10px] font-medium tracking-wide uppercase mt-1">Documents</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-[#1E3A8A] transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="font-Inter text-[10px] font-medium tracking-wide uppercase mt-1">SOS</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#1E3A8A] text-white rounded-2xl px-5 py-2 transition-transform duration-200 scale-110">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-Inter text-[10px] font-medium tracking-wide uppercase mt-1">Hearings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-[#1E3A8A] transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-Inter text-[10px] font-medium tracking-wide uppercase mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

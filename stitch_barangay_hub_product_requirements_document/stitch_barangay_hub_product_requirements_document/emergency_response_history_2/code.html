@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency History - The Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ba1a1a",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-secondary-fixed": "#002113",
+                        "surface": "#f8f9fb",
+                        "secondary": "#006c49",
+                        "primary": "#00236f",
+                        "outline-variant": "#c5c5d3",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "outline": "#757682",
+                        "on-tertiary-container": "#ff8a83",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e1e2e4",
+                        "surface-dim": "#d9dadc",
+                        "on-primary-container": "#90a8ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-surface-variant": "#444651",
+                        "surface-bright": "#f8f9fb",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-tint": "#4059aa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#dce1ff",
+                        "inverse-on-surface": "#f0f1f3",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "tertiary-container": "#860011",
+                        "background": "#f8f9fb",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-container-low": "#f3f4f6",
+                        "tertiary": "#5c0008",
+                        "on-primary-fixed": "#00164e",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-container": "#1e3a8a",
+                        "surface-container": "#edeef0",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-fixed": "#ffdad7",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8ea",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#00714d"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 dark:bg-slate-950/80 backdrop-blur-md">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#1E3A8A] dark:text-blue-400">arrow_back</span>
+</button>
+<h1 class="font-['Inter'] font-semibold text-lg tracking-tight text-[#1E3A8A] dark:text-blue-400">Emergency History</h1>
+</div>
+<button class="hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#1E3A8A] dark:text-blue-400">filter_list</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Offline status indicator -->
+<div class="flex items-center justify-center gap-2 py-2 px-4 rounded-full bg-surface-container-low text-on-surface-variant self-center mx-auto w-fit">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Last Sync: 10 mins ago</span>
+</div>
+<!-- Summary Section: Intentional Asymmetry Cards -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-none flex flex-col justify-between border-l-4 border-primary h-36">
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase text-on-surface-variant">Avg. Response Time</span>
+<div class="flex flex-col">
+<span class="text-3xl font-bold tracking-tight text-primary">4m 12s</span>
+<span class="text-[10px] text-secondary font-semibold mt-1">↓ 12% from last week</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-none flex flex-col justify-between h-36">
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase text-on-surface-variant">Alerts Resolved</span>
+<div class="flex flex-col">
+<span class="text-3xl font-bold tracking-tight text-on-surface">28/30</span>
+<span class="text-[10px] text-on-surface-variant font-medium mt-1">This current month</span>
+</div>
+</div>
+</section>
+<!-- Incident List -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-semibold tracking-tight">Recent Incidents</h2>
+<span class="text-xs font-medium text-primary bg-primary/5 px-3 py-1 rounded-full uppercase tracking-wider">All Records</span>
+</div>
+<div class="space-y-4">
+<!-- Incident Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-[2rem] flex flex-col gap-4 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<img alt="Elena Cruz" class="w-12 h-12 rounded-2xl object-cover" data-alt="Portrait of a young woman smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhy0nrhSOzObCkCvgc4CsnL0Ejgyu1f_RRWiUBK5lcAug198g1GfPgjiK4VyBAc6V0x_034kpkm_jWXNP7bhQs6f_51zBaZC-3NDwtieLeO55qM_nRKD0POgSHtvS0WmHe6gxXx1AbPRUPp11-kMdoXS-fP3Da4b56EhpZ-WDGtjhZtf-kWtsCqViuCHyN_bKKC97lvKt9LiJ52QOiicQGXuAQlSg4sbCgixKnJcaY3sSdbbIBhDBof7oz_IQlby8-nKIOHHw6ZGOa"/>
+<div>
+<h3 class="font-semibold text-on-surface">Elena Cruz</h3>
+<p class="text-xs text-on-surface-variant">2 days ago • Unit 402</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Resolved</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-2xl">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Medical Emergency</p>
+<p class="text-xs text-on-surface-variant line-clamp-1">Severe allergy attack at Blk 4</p>
+</div>
+</div>
+</div>
+<!-- Incident Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-[2rem] flex flex-col gap-4 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<img alt="Marcus Thompson" class="w-12 h-12 rounded-2xl object-cover" data-alt="Portrait of a mature man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFIMtjsyR2fDX0PrOOQltn9IdjCofXSqAuhthVfF9hFUlx1CKjAGombxApbY47x6mcnxxyedBNspj2qSGjHST6hS3rFSp4QfSOc2Ja2kQ5QK7R_f6I_w2vKjacAnGOlVdgxcj3FfTj7im50TpR7gMrj4xTDxlUYPRNSf6WZvlXg3YisKKEdKOosjGfKEy__s2woN29jRATJoI26_WbSmVeiASBu8xcca7i-5mI11FZMtgKbZtCM-iW928miqA394EpdkoqHTDk7x4d"/>
+<div>
+<h3 class="font-semibold text-on-surface">Marcus Thompson</h3>
+<p class="text-xs text-on-surface-variant">3 days ago • Main Lobby</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-primary-fixed text-primary rounded-full text-[10px] font-bold uppercase tracking-wider">Dispatched</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-2xl">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Security Alert</p>
+<p class="text-xs text-on-surface-variant line-clamp-1">Unidentified person in restricted zone</p>
+</div>
+</div>
+</div>
+<!-- Incident Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-[2rem] flex flex-col gap-4 shadow-sm opacity-80">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<img alt="Sam Wilson" class="w-12 h-12 rounded-2xl object-cover" data-alt="Portrait of a young man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2qSesQ8Km4wXNk367g2ogiiya42dKILD88pMTFMVMxWRILgHVAd0RThp4kPEfeYvO6Kp_GYF_iO7uVnSEbiwQiz2CxT_JXo8DfRIFGarKdRVy4z-hIB1IY0mWx8Zi07Z12136nrRr2vESxxC0j8JWh_XPO-EKyHW_7uIeJSFUxo7rzllVti9vQl7j8MHN2JySYtdiG-67tNstY13UdGS1baPoN9lqXs67g5WvuK9IpwZdUbmtaMHE4bYzyQGAQq7IjCHHvXoz_bLY"/>
+<div>
+<h3 class="font-semibold text-on-surface">Sam Wilson</h3>
+<p class="text-xs text-on-surface-variant">5 days ago • Parking B2</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full text-[10px] font-bold uppercase tracking-wider">Cancelled</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-2xl">
+<div class="w-10 h-10 rounded-xl bg-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" style="font-variation-settings: 'FILL' 1;">minor_crash</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Minor Incident</p>
+<p class="text-xs text-on-surface-variant line-clamp-1">Accidental SOS trigger from smart watch</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg rounded-t-3xl z-50 shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-[#1E3A8A] dark:text-blue-300 rounded-2xl px-5 py-2 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Alerts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,45 @@
+# PRD: Barangay Hub - Ultimate Technical Prompt (Admin & Auto-Role Edition)
+
+## 1. Project Overview
+**Objective:** Build a React Native (Expo) app using Supabase and WatermelonDB (Offline-First). The system supports a hierarchical role-based access control (RBAC) system with automatic resident onboarding and an Admin management suite.
+
+## 2. User Hierarchy & Roles
+| Role | Access Level | Key Capabilities |
+| :--- | :--- | :--- |
+| **Resident (Default)** | Level 1 | SOS, Document Requests, Health Scheduling, Lupon Complaints (Personal only). |
+| **Barangay Staff** | Level 2 | Approve documents, update inventory, schedule Lupon hearings. |
+| **Barangay Official** | Level 3 | Analytics & Monitoring Tab, community statistics, and trends. |
+| **System Admin** | Level 4 | Promote users to Staff/Official, user directory management, system config. |
+
+## 3. Core Features & Technical Logic
+### A. Automated Onboarding
+- **Logic:** Supabase Database Trigger on `auth.users` insert.
+- **Function:** `handle_new_user()` sets default role to `resident` in `public.profiles`.
+- **Verification:** Users start as "Unverified." Staff must verify residency before "Barangay Services" (ID/Clearance) are unlocked.
+
+### B. Admin Management Module (Admin Only)
+- **User Directory:** Searchable list of all registered residents.
+- **Role Management:** Toggle/dropdown to upgrade roles.
+- **Security:** Supabase Row Level Security (RLS) restricts `UPDATE` on roles to `admin` only.
+
+### C. Official’s Analytics & Monitoring (Officials Only)
+- **Daily Stats:** Counters for SOS, pending clearances, health visits.
+- **Weekly Trends:** Line charts for complaints and health issues.
+- **Inventory Alerts:** Low-stock notifications for the Health Center.
+
+### D. Offline-First Synchronization
+- **Tech Stack:** WatermelonDB for local persistence + Supabase for sync.
+- **Logic:** All roles can perform tasks offline (e.g., Staff marking documents "Ready"). Sync occurs automatically upon reconnection.
+
+## 4. Implementation Pillars
+- **Auto-Role Assignment:** PostgreSQL function `handle_new_user()`.
+- **Role Verification:** Supabase JWT Claims for instant UI branching based on role.
+- **Data Protection:** RLS Policies (e.g., `USING (auth.jwt() ->> 'role' = 'admin')`).
+
+## 5. Proposed Screen List
+1. **Resident Dashboard (Default):** SOS button, service status, and quick links to Requests/Health.
+2. **Staff Management Dashboard:** Task list for document approvals, inventory management, and Lupon schedules.
+3. **Official Analytics Hub:** Data visualizations, community trends, and inventory alerts.
+4. **Admin User Directory:** Searchable resident list with role promotion controls.
+5. **Document Request/Status:** Form for requesting clearances and tracking status.
+6. **SOS & Emergency Feed:** Real-time emergency alerts for residents and staff.

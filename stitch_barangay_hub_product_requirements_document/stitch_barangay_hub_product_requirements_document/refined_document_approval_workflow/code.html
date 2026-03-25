@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Approval | Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#e1e2e4",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-bright": "#f8f9fb",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "secondary": "#006c49",
+                        "primary-fixed": "#dce1ff",
+                        "on-surface": "#191c1e",
+                        "surface-dim": "#d9dadc",
+                        "outline": "#757682",
+                        "on-primary-fixed": "#00164e",
+                        "on-primary-container": "#90a8ff",
+                        "on-background": "#191c1e",
+                        "primary-container": "#1e3a8a",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f3",
+                        "background": "#f8f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary": "#00236f",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-tertiary-container": "#ff8a83",
+                        "tertiary": "#5c0008",
+                        "inverse-primary": "#b6c4ff",
+                        "surface": "#f8f9fb",
+                        "tertiary-container": "#860011",
+                        "on-surface-variant": "#444651",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#410004",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e1e2e4",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container": "#edeef0",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "on-primary-fixed-variant": "#264191",
+                        "outline-variant": "#c5c5d3",
+                        "on-secondary-fixed": "#002113",
+                        "surface-tint": "#4059aa",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#00714d",
+                        "inverse-surface": "#2e3132",
+                        "secondary-container": "#6cf8bb"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#f8f9fb] dark:bg-slate-900 flex items-center justify-between px-6 py-4 w-full sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors p-2 rounded-full active:opacity-80 scale-95 duration-200">
+<span class="material-symbols-outlined text-[#1E3A8A] dark:text-blue-400">menu</span>
+</button>
+<h1 class="font-['Inter'] font-semibold text-lg tracking-tight text-[#1E3A8A] dark:text-blue-400">Document Approval</h1>
+</div>
+<!-- Offline Sync Status Indicator -->
+<div class="hidden md:flex items-center gap-2 px-3 py-1 bg-secondary-container/20 rounded-full border border-secondary-container/30">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="text-[10px] font-medium text-on-secondary-container uppercase tracking-widest">Last Sync: 2m ago</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors p-2 rounded-full active:opacity-80 scale-95 duration-200">
+<span class="material-symbols-outlined text-[#1E3A8A] dark:text-blue-400">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-xs font-bold">ST</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 space-y-10">
+<!-- Analytics & Filter Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 flex flex-col justify-end">
+<h2 class="text-3xl font-bold tracking-tight text-on-background mb-2">Staff Overview</h2>
+<p class="text-on-surface-variant body-lg">Reviewing level 2 clearance requests for District 4.</p>
+</div>
+<div class="md:col-span-4 bg-surface-container-lowest p-6 rounded-xl flex items-center justify-between">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-outline mb-1 block">Pending Action</span>
+<span class="text-4xl font-bold text-primary">24</span>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold uppercase tracking-widest text-secondary mb-1 block">Throughput</span>
+<span class="text-xl font-semibold text-secondary">+12%</span>
+</div>
+</div>
+</section>
+<!-- Search and Tab Filters -->
+<section class="space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex gap-2 p-1 bg-surface-container-low rounded-xl w-fit">
+<button class="px-6 py-2 rounded-lg text-sm font-semibold bg-white shadow-sm text-primary">Pending</button>
+<button class="px-6 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-white/50">In Progress</button>
+<button class="px-6 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-white/50">Ready</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative flex-1 md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search resident..." type="text"/>
+</div>
+<button class="flex items-center gap-2 bg-primary px-4 py-2 rounded-xl text-on-primary text-sm font-bold shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">tune</span>
+                        Filters
+                    </button>
+</div>
+</div>
+<!-- Batch Action Bar -->
+<div class="bg-surface-container-low px-6 py-3 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="text-sm font-bold text-on-surface">Select All Standard Requests</span>
+</label>
+<span class="text-xs text-outline font-medium">12 items selected</span>
+</div>
+<button class="text-primary text-sm font-bold px-4 py-2 rounded-lg hover:bg-primary/5 transition-colors">
+                    Batch Approve
+                </button>
+</div>
+</section>
+<!-- Main Document Review Card (Expanded View Example) -->
+<section class="space-y-6">
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10">
+<div class="grid grid-cols-1 lg:grid-cols-2">
+<!-- Left Column: Verification & Resident Info -->
+<div class="p-8 border-r border-surface-container-low">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-2xl bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a male resident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWFEDWoCjkD0A-YEToyntTLaox5iZNlJoEr6h1oajuGvUjKtv5XyEjNUT2vvsSTvjMh1D9y65-b5BqTE1ye74ERpCHnTJlriC_SNxyODUxXNzgfFJJPBQcJ0d7hXh8B-AYPS7JIL243E9_s3mZkTRGH7ERVlCpvKbG6jJNTK0L07mdNvQVZveKJGOZc5O4_ljrFxMUopFuGNc3quFtuoJ57npIbaw8v_zjD9hj_Oe-XqoF5qytk0uKBonBolaPYJdtRBVDBHXosC_i"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-xl font-bold text-on-surface">Ricardo S. Dela Cruz</h3>
+<span class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span> Verified
+                                        </span>
+</div>
+<p class="text-sm text-outline">District 4, Purok Maligaya</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-outline uppercase tracking-widest">ID: #4402-991</span>
+</div>
+<div class="space-y-6">
+<div>
+<h4 class="text-xs font-bold text-outline uppercase tracking-widest mb-4">Resident Comparison Data</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low rounded-xl">
+<span class="text-[10px] font-bold text-outline uppercase block mb-1">Database Residency</span>
+<span class="text-sm font-semibold text-on-surface">5 Years, 4 Months</span>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<span class="text-[10px] font-bold text-outline uppercase block mb-1">Voter Status</span>
+<span class="text-sm font-semibold text-secondary">Registered (Precinct 012)</span>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl col-span-2">
+<span class="text-[10px] font-bold text-outline uppercase block mb-1">Attached valid ID</span>
+<div class="mt-2 aspect-video bg-surface-dim rounded-lg flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-60" data-alt="Blurred identification card for document verification placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz3bMw3iINN6lZactaWNqIe5kCD29W6aDmy-5IjSvkdGLSO6b-FZhQpg3IvjY9KWnMkBVS09q6fdET04XkiWhtK--28mvc9hSEbXCvEUfTs17el462Cbuk4Jt-UUhqfgQJDN_6bq_3t8gG-ooLh4PFv2FuRfdBSew4dl6orJKkIO8EE-oS82AHCdykZHjj0gr24G6A9drZQH2yTpVTsG8wjAUGXgR9EvmUpaqq8WLYVy2C_-QNVIY179__zGj80JnAEtyKEtSZ9mdX"/>
+<span class="absolute text-xs font-bold text-on-surface bg-white/90 px-3 py-1 rounded-full shadow-sm">View Full Document</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Document Draft & Actions -->
+<div class="p-8 bg-surface-bright/50">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Certificate of Residency</h3>
+<p class="text-sm text-outline">Purpose: Local Employment</p>
+</div>
+<div class="bg-primary-container/10 px-3 py-1 rounded-lg">
+<span class="text-xs font-bold text-primary">Standard Request</span>
+</div>
+</div>
+<!-- Document Preview Area -->
+<div class="aspect-[1/1.4] bg-white rounded-xl shadow-inner border border-outline-variant/20 p-8 flex flex-col relative">
+<div class="text-center mb-6">
+<h5 class="text-[10px] font-bold uppercase tracking-widest text-on-surface">Republic of the Philippines</h5>
+<h4 class="text-xs font-extrabold text-primary">BARANGAY CLEARANCE CENTER</h4>
+</div>
+<div class="flex-1 space-y-4">
+<div class="h-2 w-3/4 bg-surface-container rounded"></div>
+<div class="h-2 w-full bg-surface-container rounded"></div>
+<div class="h-2 w-5/6 bg-surface-container rounded"></div>
+<div class="h-2 w-1/2 bg-surface-container rounded"></div>
+</div>
+<!-- Official Seal/Signature Integration Area -->
+<div class="absolute bottom-12 right-12 text-center group">
+<div class="w-24 h-24 border-2 border-dashed border-primary/30 rounded-full flex flex-col items-center justify-center bg-primary/5 hover:bg-primary/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-1">approval_delegation</span>
+<span class="text-[8px] font-bold text-primary uppercase leading-tight">Apply<br/>Digital Seal</span>
+</div>
+</div>
+</div>
+<!-- Approval Actions -->
+<div class="mt-8 space-y-4">
+<div class="relative">
+<input class="w-full bg-white border border-outline-variant/30 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Add optional reason for revision or rejection..." type="text"/>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center justify-center py-4 bg-tertiary/5 text-tertiary rounded-xl hover:bg-tertiary/10 transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1">close</span>
+<span class="text-[10px] font-bold uppercase">Reject</span>
+</button>
+<button class="flex flex-col items-center justify-center py-4 bg-amber-500/10 text-amber-700 rounded-xl hover:bg-amber-500/20 transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1">warning</span>
+<span class="text-[10px] font-bold uppercase">Revision</span>
+</button>
+<button class="flex flex-col items-center justify-center py-4 bg-secondary text-on-secondary rounded-xl shadow-lg shadow-secondary/20 hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined mb-1">check_circle</span>
+<span class="text-[10px] font-bold uppercase">Approve</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Smaller Pending Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface font-bold">EM</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Elena M. Mercado</h4>
+<p class="text-xs text-outline">Brgy. Clearance • Employment</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-1 h-8 bg-surface-container-low rounded-full"></div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-primary/5">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface font-bold">JT</div>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Juan T. Tamad</h4>
+<p class="text-xs text-outline">Indigency • Scholarship</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-1 h-8 bg-surface-container-low rounded-full"></div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-primary/5">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-t-3xl shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#1E3A8A] dark:hover:text-blue-400">
+<span class="material-symbols-outlined mb-1">inventory_2</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#1E3A8A]/10 dark:bg-blue-900/30 text-[#1E3A8A] dark:text-blue-300 rounded-2xl px-4 py-1 scale-110 transition-transform duration-300 ease-out">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Requests</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#1E3A8A] dark:hover:text-blue-400">
+<span class="material-symbols-outlined mb-1">gavel</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Lupon</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#1E3A8A] dark:hover:text-blue-400">
+<span class="material-symbols-outlined mb-1">chat_bubble</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Chat</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Audit | Barangay Hub Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#93000a",
+              "outline-variant": "#c5c5d3",
+              "surface": "#f8f9fb",
+              "on-secondary-container": "#00714d",
+              "surface-variant": "#e1e2e4",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#191c1e",
+              "outline": "#757682",
+              "surface-container-low": "#f3f4f6",
+              "on-tertiary-fixed": "#410004",
+              "surface-dim": "#d9dadc",
+              "primary": "#00236f",
+              "primary-container": "#1e3a8a",
+              "background": "#f8f9fb",
+              "surface-container": "#edeef0",
+              "error-container": "#ffdad6",
+              "surface-tint": "#4059aa",
+              "inverse-primary": "#b6c4ff",
+              "on-tertiary-container": "#ff8a83",
+              "on-secondary-fixed-variant": "#005236",
+              "secondary": "#006c49",
+              "on-secondary": "#ffffff",
+              "on-surface-variant": "#444651",
+              "tertiary": "#5c0008",
+              "error": "#ba1a1a",
+              "inverse-surface": "#2e3132",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed": "#002113",
+              "surface-bright": "#f8f9fb",
+              "primary-fixed-dim": "#b6c4ff",
+              "primary-fixed": "#dce1ff",
+              "on-error": "#ffffff",
+              "on-primary-fixed": "#00164e",
+              "tertiary-container": "#860011",
+              "secondary-fixed-dim": "#4edea3",
+              "on-primary-container": "#90a8ff",
+              "tertiary-fixed": "#ffdad7",
+              "surface-container-high": "#e7e8ea",
+              "inverse-on-surface": "#f0f1f3",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e2e4",
+              "on-tertiary-fixed-variant": "#930013",
+              "on-primary-fixed-variant": "#264191",
+              "secondary-fixed": "#6ffbbe",
+              "secondary-container": "#6cf8bb",
+              "on-surface": "#191c1e"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#1E3A8A] text-2xl" data-icon="admin_panel_settings">admin_panel_settings</span>
+<h1 class="text-lg font-bold text-[#1E3A8A] tracking-tight font-headline">System Audit</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500" data-icon="search">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f3f4f6] transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+<div class="bg-[#f3f4f6] h-[1px] w-full"></div>
+</header>
+<main class="pt-24 px-6 max-w-5xl mx-auto space-y-10">
+<!-- Summary Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm flex flex-col justify-between min-h-[140px]">
+<div class="flex justify-between items-start">
+<span class="text-label-md font-medium text-outline uppercase tracking-wider">Total Events</span>
+<span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+</div>
+<div class="mt-4">
+<span class="text-[2.75rem] font-bold text-on-background leading-none tracking-tighter">12,842</span>
+<p class="text-secondary text-sm font-medium mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                        +12% this week
+                    </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm flex flex-col justify-between min-h-[140px]">
+<div class="flex justify-between items-start">
+<span class="text-label-md font-medium text-outline uppercase tracking-wider">Security Alerts (Critical)</span>
+<span class="material-symbols-outlined text-error" data-icon="security_update_warning">security_update_warning</span>
+</div>
+<div class="mt-4">
+<span class="text-[2.75rem] font-bold text-on-background leading-none tracking-tighter">03</span>
+<p class="text-error text-sm font-medium mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="priority_high">priority_high</span>
+                        Immediate action required
+                    </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm flex flex-col justify-between min-h-[140px]">
+<div class="flex justify-between items-start">
+<span class="text-label-md font-medium text-outline uppercase tracking-wider">Recent Role Changes</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="manage_accounts">manage_accounts</span>
+</div>
+<div class="mt-4">
+<span class="text-[2.75rem] font-bold text-on-background leading-none tracking-tighter">24</span>
+<p class="text-outline text-sm font-medium mt-1">Last 48 hours</p>
+</div>
+</div>
+</section>
+<!-- Filters -->
+<section class="flex flex-wrap items-center gap-3 overflow-x-auto no-scrollbar py-2">
+<button class="bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-semibold shadow-md active:scale-95 transition-transform">All Events</button>
+<button class="bg-surface-container-high text-on-surface-variant px-5 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors active:scale-95">Security</button>
+<button class="bg-surface-container-high text-on-surface-variant px-5 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors active:scale-95">Role Change</button>
+<button class="bg-surface-container-high text-on-surface-variant px-5 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors active:scale-95">System Sync</button>
+<button class="bg-surface-container-high text-on-surface-variant px-5 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors active:scale-95">Config Update</button>
+</section>
+<!-- Audit Feed -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-semibold text-on-background">Chronological Feed</h2>
+<div class="flex items-center gap-2 text-outline text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="sort">sort</span>
+                    Newest First
+                </div>
+</div>
+<div class="space-y-4">
+<!-- Audit Card 1: Role Change -->
+<div class="bg-surface-container-lowest p-5 rounded-full shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-on-background font-bold">Captain J. Cruz</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">Role Change</span>
+</div>
+<p class="text-on-surface-variant body-lg">Promoted <span class="font-semibold text-on-background">Juan Dela Cruz</span> to Staff</p>
+<div class="flex items-center gap-4 mt-2 text-xs text-outline">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+                                        2 mins ago
+                                    </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="lan">lan</span>
+                                        192.168.1.42
+                                    </span>
+</div>
+</div>
+</div>
+<button class="self-end md:self-center opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container-low p-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Audit Card 2: Security Alert -->
+<div class="bg-surface-container-lowest p-5 rounded-full shadow-sm border-l-4 border-error hover:shadow-md transition-shadow group">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-error/5 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="gpp_bad" style="font-variation-settings: 'FILL' 1;">gpp_bad</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-on-background font-bold text-error">System Automated Process</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">Security</span>
+</div>
+<p class="text-on-surface-variant body-lg">Unauthorized Access Attempt Blocked from <span class="font-mono text-error font-medium">Unknown-U72</span></p>
+<div class="flex items-center gap-4 mt-2 text-xs text-outline">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+                                        45 mins ago
+                                    </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="public">public</span>
+                                        203.0.113.1
+                                    </span>
+</div>
+</div>
+</div>
+<button class="self-end md:self-center bg-error-container text-on-error-container px-4 py-2 rounded-full text-xs font-bold uppercase tracking-tight">Investigate</button>
+</div>
+</div>
+<!-- Audit Card 3: Config Update -->
+<div class="bg-surface-container-lowest p-5 rounded-full shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-on-background font-bold">Admin Sarah Lee</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">Config Update</span>
+</div>
+<p class="text-on-surface-variant body-lg">Updated <span class="font-semibold text-on-background">Notification Webhooks</span> policy for Critical Alerts</p>
+<div class="flex items-center gap-4 mt-2 text-xs text-outline">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+                                        2 hours ago
+                                    </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="lan">lan</span>
+                                        192.168.1.15
+                                    </span>
+</div>
+</div>
+</div>
+<button class="self-end md:self-center opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container-low p-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Audit Card 4: System Sync -->
+<div class="bg-surface-container-lowest p-5 rounded-full shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary/5 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="sync">sync</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-on-background font-bold">System Automated Process</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">System Sync</span>
+</div>
+<p class="text-on-surface-variant body-lg">Successfully synchronized <span class="font-semibold text-on-background">Resident Database</span> with Municipal Node</p>
+<div class="flex items-center gap-4 mt-2 text-xs text-outline">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+                                        4 hours ago
+                                    </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="cloud_done">cloud_done</span>
+                                        Node Alpha-9
+                                    </span>
+</div>
+</div>
+</div>
+<button class="self-end md:self-center opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container-low p-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Offline-First Architecture Status -->
+<section class="flex flex-col items-center py-8">
+<div class="bg-surface-container-low px-6 py-3 rounded-full flex items-center gap-3">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</div>
+<span class="text-sm font-semibold text-secondary tracking-tight">Cloud Synced</span>
+<span class="w-[1px] h-4 bg-outline-variant"></span>
+<span class="text-xs text-on-surface-variant font-medium">Last updated: Just now</span>
+</div>
+<p class="mt-4 text-[10px] text-outline uppercase tracking-[0.2em] font-bold">Governance Integrity Protocol v4.2.1</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-[15px] shadow-[0_-8px_24px_rgba(25,28,30,0.08)] rounded-t-full flex justify-around items-center px-4 pb-safe z-50">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#1E3A8A] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#1E3A8A] text-white rounded-full px-4 py-1.5 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history_edu">history_edu</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase">Audit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#1E3A8A] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#1E3A8A] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="analytics">analytics</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 hover:text-[#1E3A8A] transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase">Settings</span>
+</a>
+</nav>
+</body></html>

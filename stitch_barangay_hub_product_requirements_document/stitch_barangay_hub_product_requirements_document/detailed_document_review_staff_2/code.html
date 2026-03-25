@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Review | Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb3ad",
+              "tertiary-container": "#860011",
+              "surface-tint": "#4059aa",
+              "surface-container-low": "#f3f4f6",
+              "error": "#ba1a1a",
+              "primary": "#00236f",
+              "on-tertiary-fixed": "#410004",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#e1e2e4",
+              "surface-container": "#edeef0",
+              "on-secondary-fixed-variant": "#005236",
+              "error-container": "#ffdad6",
+              "inverse-primary": "#b6c4ff",
+              "primary-fixed": "#dce1ff",
+              "on-tertiary-container": "#ff8a83",
+              "secondary": "#006c49",
+              "on-tertiary-fixed-variant": "#930013",
+              "tertiary": "#5c0008",
+              "on-primary-fixed": "#00164e",
+              "inverse-surface": "#2e3132",
+              "secondary-fixed-dim": "#4edea3",
+              "surface-dim": "#d9dadc",
+              "surface-container-lowest": "#ffffff",
+              "secondary-container": "#6cf8bb",
+              "on-primary-fixed-variant": "#264191",
+              "surface-container-highest": "#e1e2e4",
+              "on-secondary-fixed": "#002113",
+              "on-secondary-container": "#00714d",
+              "outline-variant": "#c5c5d3",
+              "on-error": "#ffffff",
+              "outline": "#757682",
+              "on-primary": "#ffffff",
+              "surface": "#f8f9fb",
+              "on-surface": "#191c1e",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-surface-variant": "#444651",
+              "on-primary-container": "#90a8ff",
+              "surface-container-high": "#e7e8ea",
+              "inverse-on-surface": "#f0f1f3",
+              "on-background": "#191c1e",
+              "tertiary-fixed": "#ffdad7",
+              "primary-container": "#1e3a8a",
+              "background": "#f8f9fb",
+              "secondary-fixed": "#6ffbbe",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f8f9fb"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center px-4 h-16 w-full max-w-none">
+<button class="mr-4 p-2 hover:bg-[#f3f4f6] rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#1E3A8A]">arrow_back</span>
+</button>
+<h1 class="text-[#1E3A8A] font-['Inter'] font-semibold tracking-tight text-lg">Document Review</h1>
+<div class="ml-auto flex items-center gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[11px] font-semibold uppercase tracking-wider rounded-full">Level 2 Staff</span>
+</div>
+</div>
+<div class="bg-[#f3f4f6] h-[1px] w-full"></div>
+</header>
+<main class="pt-20 px-4 md:px-8 max-w-7xl mx-auto space-y-6">
+<!-- Document Metadata Header -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="md:col-span-2 flex flex-col justify-center">
+<h2 class="text-headline-sm font-semibold text-on-surface">Resident Verification</h2>
+<p class="text-on-surface-variant body-lg">Reviewing residency requirements for <span class="font-semibold text-primary">Mateo Rodriguez</span></p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-label-md text-outline uppercase tracking-widest">Status</p>
+<p class="text-title-md font-bold text-primary">Pending Review</p>
+</div>
+<div class="text-right">
+<p class="text-label-md text-outline uppercase tracking-widest">Uploaded</p>
+<p class="text-body-lg text-on-surface">Oct 24, 10:15 AM</p>
+</div>
+</div>
+</section>
+<!-- Main Review Layout: Bento Grid Style -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Document Viewer -->
+<div class="lg:col-span-8 space-y-6">
+<!-- National ID Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="p-4 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">badge</span>
+<span class="font-semibold text-on-surface">National ID (Front)</span>
+</div>
+<span class="text-label-md text-secondary font-bold uppercase">Verified Format</span>
+</div>
+<div class="aspect-[1.58/1] w-full bg-surface-container-high relative flex items-center justify-center p-8">
+<img alt="National ID Preview" class="max-w-full h-auto rounded-lg shadow-md border border-outline-variant/20" data-alt="A professional government issued identification card sample" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxWBgOC6hW53YwO3hbJ_d6zSEUZnYU_m30UM_rrqt_dDMA8GaYsfoOdRHSLIBqJpgWHJHXg7IpN1ykaNAdEIkKUO10Za2x0rp_LLBo5e8MVmzQ4GxOSBFMRIx-QeR8DmqH7PoPS0Bba4DChityOjaoiHXL5Zub734TH1BjwK_JjYEdgPP6-hWzAaUZIBIZlTIVCq-568TY-31wamX0J9jJtqGYiLtIAmIqMngcVUFusKgZNmZD_l6lIXzFgF6WohOBzXl2d-exFcEn"/>
+</div>
+</div>
+<!-- Utility Bill Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="p-4 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+<span class="font-semibold text-on-surface">Meralco Utility Bill</span>
+</div>
+<span class="text-label-md text-outline font-bold uppercase">Proof of Residency</span>
+</div>
+<div class="aspect-[1/1.4] w-full bg-surface-container-high relative flex items-center justify-center p-8">
+<img alt="Utility Bill Preview" class="max-w-full h-auto rounded-md shadow-lg border border-outline-variant/20" data-alt="A detailed digital copy of a monthly electricity bill" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-rORJlb2BkiQERgAwN3kdLZ4IgOdrAqo22QSUbWIdx04EIA9rHsfVBJRKnBrxIqHEUdOhNeZGyuEx34cYmeqcVkA9aGObzEZAdJtND-IquRx-Ge6itjqVxMoNQ3Ob0AV0BEMfqOFL4kgJ0bhqqDqkOcgkLN-39yzt6hBk2Dgl04NtqszJpN7d5rhTywLHqMIyuG35ufjmbFiARjIWLYXaOvg-bGvRKkgb_233UMyXi9dRFtNxULNl81_weg0ab_BiF4fzRdMqSWTN"/>
+</div>
+</div>
+</div>
+<!-- Right Column: Verification Intelligence & Timeline -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Data Comparison Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-6">
+<h3 class="text-title-md font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">analytics</span>
+                        Identity Match
+                    </h3>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-low rounded-lg">
+<div class="flex justify-between items-end mb-2">
+<span class="text-label-md text-outline uppercase tracking-tighter">Name Match</span>
+<span class="text-headline-sm font-bold text-secondary">100%</span>
+</div>
+<div class="grid grid-cols-2 gap-4 text-sm">
+<div>
+<p class="text-[10px] text-outline uppercase">Profile</p>
+<p class="font-medium text-on-surface">Mateo Rodriguez</p>
+</div>
+<div>
+<p class="text-[10px] text-outline uppercase">Extracted</p>
+<p class="font-medium text-on-surface">Mateo Rodriguez</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border-l-4 border-secondary">
+<div class="flex justify-between items-end mb-2">
+<span class="text-label-md text-outline uppercase tracking-tighter">Address Match</span>
+<span class="text-headline-sm font-bold text-secondary">High</span>
+</div>
+<div class="grid grid-cols-2 gap-4 text-sm">
+<div>
+<p class="text-[10px] text-outline uppercase">Profile</p>
+<p class="font-medium text-on-surface leading-tight">Unit 402, Azure Heights</p>
+</div>
+<div>
+<p class="text-[10px] text-outline uppercase">Extracted</p>
+<p class="font-medium text-on-surface leading-tight">402 Azure Heights Condominium</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Log -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<h3 class="text-title-md font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">history</span>
+                        Status Timeline
+                    </h3>
+<div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-variant">
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-[12px] h-[12px] rounded-full bg-secondary border-4 border-surface-container-lowest"></div>
+<p class="text-sm font-bold text-on-surface">Document Uploaded</p>
+<p class="text-xs text-on-surface-variant">Oct 24, 10:15 AM • Self-Service Portal</p>
+</div>
+<div class="relative opacity-50">
+<div class="absolute -left-[21px] top-1 w-[12px] h-[12px] rounded-full bg-outline border-4 border-surface-container-lowest"></div>
+<p class="text-sm font-bold text-on-surface">Staff Assignment</p>
+<p class="text-xs text-on-surface-variant">Pending distribution to reviewer</p>
+</div>
+</div>
+</div>
+<!-- Review Comments -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<label class="block text-title-md font-bold text-primary mb-3">Reviewer Notes</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary text-body-lg p-4 h-32 placeholder:text-outline" placeholder="Add internal reason or feedback for the resident..."></textarea>
+<p class="text-[10px] text-outline mt-2 italic">*Comments will be visible to the resident if revision is requested.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Fixed Mobile & Desktop) -->
+<div class="fixed bottom-0 left-0 w-full bg-[#ffffff]/80 backdrop-blur-lg px-4 py-6 md:px-12 shadow-[0_-8px_24px_rgba(25,28,30,0.08)] z-50">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-4">
+<button class="flex-1 py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold rounded-xl flex items-center justify-center gap-2 active:scale-95 duration-200 shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                Approve Document
+            </button>
+<div class="flex gap-4 flex-1">
+<button class="flex-1 py-4 bg-surface-container-high text-on-surface font-semibold rounded-xl flex items-center justify-center gap-2 active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#854d0e]">edit_document</span>
+                    Request Revision
+                </button>
+<button class="flex-1 py-4 bg-tertiary text-on-tertiary font-semibold rounded-xl flex items-center justify-center gap-2 active:scale-95 duration-200">
+<span class="material-symbols-outlined">cancel</span>
+                    Reject
+                </button>
+</div>
+</div>
+</div>
+<!-- Hidden Bottom Nav for top-level context parity (As specified in JSON) -->
+<nav class="hidden">
+<!-- Dashboard, Documents (Active), Residents, Settings -->
+<div class="style_active_navigation">Documents</div>
+</nav>
+</body></html>

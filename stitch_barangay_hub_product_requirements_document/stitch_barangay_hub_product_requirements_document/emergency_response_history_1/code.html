@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Response History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline": "#757682",
+              "secondary-fixed-dim": "#4edea3",
+              "secondary": "#006c49",
+              "on-secondary-fixed-variant": "#005236",
+              "error": "#ba1a1a",
+              "on-error": "#ffffff",
+              "surface-tint": "#4059aa",
+              "surface-container-highest": "#e1e2e4",
+              "surface-bright": "#f8f9fb",
+              "secondary-fixed": "#6ffbbe",
+              "on-secondary-container": "#00714d",
+              "surface-variant": "#e1e2e4",
+              "inverse-on-surface": "#f0f1f3",
+              "surface": "#f8f9fb",
+              "on-primary": "#ffffff",
+              "inverse-primary": "#b6c4ff",
+              "inverse-surface": "#2e3132",
+              "surface-container-lowest": "#ffffff",
+              "on-surface": "#191c1e",
+              "surface-container": "#edeef0",
+              "on-tertiary-container": "#ff8a83",
+              "tertiary": "#5c0008",
+              "outline-variant": "#c5c5d3",
+              "on-primary-fixed": "#00164e",
+              "on-primary-container": "#90a8ff",
+              "background": "#f8f9fb",
+              "surface-container-high": "#e7e8ea",
+              "on-surface-variant": "#444651",
+              "tertiary-fixed": "#ffdad7",
+              "tertiary-container": "#860011",
+              "surface-container-low": "#f3f4f6",
+              "on-background": "#191c1e",
+              "on-primary-fixed-variant": "#264191",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "primary-fixed": "#dce1ff",
+              "on-secondary-fixed": "#002113",
+              "on-tertiary-fixed-variant": "#930013",
+              "secondary-container": "#6cf8bb",
+              "error-container": "#ffdad6",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#1e3a8a",
+              "primary": "#00236f",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-error-container": "#93000a",
+              "surface-dim": "#d9dadc",
+              "on-tertiary-fixed": "#410004",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-border { border: none !important; }
+      .tonal-shift { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(243,244,246,1) 100%); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-100 cursor-pointer transition-opacity duration-200 active:opacity-70" data-icon="menu">menu</span>
+<h1 class="text-blue-900 dark:text-blue-50 font-bold tracking-tighter headline-sm">Civic Sentinel</h1>
+</div>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-fixed-dim transition-opacity duration-200 active:opacity-70">
+<img class="w-full h-full object-cover" data-alt="Admin User Profile headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxjrKBsQPNRF2xv1kzgI8GFqOxiddW0C9R_103oiViLPnZrDsr-ZSrwCA3mpkoqySmEZdWdQFrmW_WxCCua35hWA6dJkIkPyzp6nPc8OPd_nUXkdFdpqJVDVa9nhZt1Pz8f60e30OqkQ4LSMwtSoie8DsBb2lvKUxx-CE8Plb9ZhBbRjNEdA57Nh_zIGNioD7rvON1a_K67wu0JcjPucUVfggEOuk0vwHV0Fdym85bATMG2If1906y-ypODaWx84PlbwUM-_bLwwhy"/>
+</div>
+</div>
+<div class="bg-slate-200/50 dark:bg-slate-800/50 h-[1px]"></div>
+</header>
+<main class="pt-24 px-6 max-w-5xl mx-auto space-y-10">
+<!-- Dashboard Header -->
+<section>
+<h2 class="font-inter headline-sm font-semibold tracking-tight text-on-background">Emergency History</h2>
+<p class="text-on-surface-variant body-lg mt-1">Reviewing 128 incidents from the last 30 days.</p>
+</section>
+<!-- Quick Stats Bento -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm flex flex-col justify-between h-40 border border-outline-variant/10">
+<div class="flex justify-between items-start">
+<span class="text-label-md font-medium text-primary tracking-widest uppercase">Avg Response Time</span>
+<span class="material-symbols-outlined text-secondary" data-icon="speed">speed</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-display-md font-bold tracking-tight text-on-background">4:12</span>
+<span class="text-secondary font-semibold body-lg">↓ 12%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-sm flex flex-col justify-between h-40 border border-outline-variant/10">
+<div class="flex justify-between items-start">
+<span class="text-label-md font-medium text-primary tracking-widest uppercase">Total SOS Alerts</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="notifications_active">notifications_active</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-display-md font-bold tracking-tight text-on-background">342</span>
+<span class="text-on-surface-variant label-md">This Month</span>
+</div>
+</div>
+</section>
+<!-- Incident Filter Tags -->
+<section class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-5 py-2 bg-primary text-on-primary rounded-full text-label-md font-semibold whitespace-nowrap">All Incidents</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-label-md font-semibold whitespace-nowrap">Medical</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-label-md font-semibold whitespace-nowrap">Fire</button>
+<button class="px-5 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-label-md font-semibold whitespace-nowrap">Security</button>
+</section>
+<!-- Historical List -->
+<section class="space-y-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-full p-6 shadow-sm flex flex-col md:flex-row md:items-center gap-6 group hover:bg-surface-bright transition-colors duration-200">
+<div class="flex-shrink-0 flex items-center justify-center w-16 h-16 rounded-full bg-error-container text-tertiary-container">
+<span class="material-symbols-outlined text-3xl" data-icon="medical_services">medical_services</span>
+</div>
+<div class="flex-grow space-y-1">
+<div class="flex items-center gap-3">
+<span class="text-label-md text-on-surface-variant">#SOS-9821</span>
+<span class="text-label-md bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">Resolved</span>
+</div>
+<h3 class="text-title-md font-bold text-on-background">Elena Richardson</h3>
+<p class="text-on-surface-variant body-lg">Cardiac Distress • Oct 14, 2023 | 14:22</p>
+</div>
+<div class="flex flex-col items-start md:items-end justify-center md:border-l md:border-outline-variant/20 md:pl-6">
+<span class="text-label-md text-on-surface-variant mb-1">Responder</span>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Paramedic John Doe profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYRsjnsp2bkKz33kmS28oMsvb4Gv30AE4xEkcoNZytYTC2SyjRweflRZvhM_bIzuJ8pqBFOTb0O6a9L-r6AolEzOEUSvHrOaRUk7Y5Vu1FrAxeGqXB-Br64LIvTe80NOgXFkoTtJnNagfXiyxNuXO21uWJ74gY4zrz0IDNgdF3iPIP_EnbLefiXPMTbvQD851ZZVqFW36LXkqZALFVDE1QcBlyEH4iMqsZ6J4hsBrCjqCLJmIpno3m1qVh_XFIhXUcRDYtoAfIE3lF"/>
+</div>
+<span class="text-body-lg font-medium">J. Henderson (EMS)</span>
+</div>
+</div>
+<div class="hidden md:block">
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-full p-6 shadow-sm flex flex-col md:flex-row md:items-center gap-6 group hover:bg-surface-bright transition-colors duration-200">
+<div class="flex-shrink-0 flex items-center justify-center w-16 h-16 rounded-full bg-orange-100 text-orange-900">
+<span class="material-symbols-outlined text-3xl" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<div class="flex-grow space-y-1">
+<div class="flex items-center gap-3">
+<span class="text-label-md text-on-surface-variant">#SOS-9815</span>
+<span class="text-label-md bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded-full">Dispatched</span>
+</div>
+<h3 class="text-title-md font-bold text-on-background">Marcus Thorne</h3>
+<p class="text-on-surface-variant body-lg">Kitchen Smoke Alarm • Oct 14, 2023 | 09:15</p>
+</div>
+<div class="flex flex-col items-start md:items-end justify-center md:border-l md:border-outline-variant/20 md:pl-6">
+<span class="text-label-md text-on-surface-variant mb-1">Responder</span>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Firefighter profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR-Qj-9QufNtYkh7WEA8oV731PnRHa-2bv5VgZJlBuKUW4j2rpGLibL3jDrYiEiFGhQekjfuKPIzDbZUfkgO5rHGjDRGNm_0AFGD_mBmNeiukW0nXWo17vGxyeF7rDMlAoa0-5OjRMpVwcVOOgWWOG0O2W55YGYsFlnOmZm2NqSqr4K1Mt_tGC0Tw1f_nBEQb__GRRX1hvTthAIqim-1S07FO-DS7YzzE2vGaCuOccuTPPI6PvukU2P3wPAS9rrjdBdVH-oO981xu9"/>
+</div>
+<span class="text-body-lg font-medium">Station 42 (FD)</span>
+</div>
+</div>
+<div class="hidden md:block">
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-full p-6 shadow-sm flex flex-col md:flex-row md:items-center gap-6 group hover:bg-surface-bright transition-colors duration-200">
+<div class="flex-shrink-0 flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-900">
+<span class="material-symbols-outlined text-3xl" data-icon="policy">policy</span>
+</div>
+<div class="flex-grow space-y-1">
+<div class="flex items-center gap-3">
+<span class="text-label-md text-on-surface-variant">#SOS-9790</span>
+<span class="text-label-md bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full">Hospitalized</span>
+</div>
+<h3 class="text-title-md font-bold text-on-background">Sarah Jenkins</h3>
+<p class="text-on-surface-variant body-lg">Fall/Impact • Oct 13, 2023 | 18:45</p>
+</div>
+<div class="flex flex-col items-start md:items-end justify-center md:border-l md:border-outline-variant/20 md:pl-6">
+<span class="text-label-md text-on-surface-variant mb-1">Responder</span>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Response officer Sarah profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOFLgUwEIRYD4NREV95_EXQtT3Rz-56phokdJuw4CrDH3_a_gAzeclJ9kBbC458DJzRFBJlR4PgdTREsMPV5SXqmwviMyscBdHm2rB3BN6u4lI8p-t3jGKo3pY0vOMcjfHx4BfJ90NxyO7iFNdFUGCgJ6agEP_VH55UqCRq_7wFPIyYn9TBLUAoi69BHPZs8nLfQF874lxkhS-atBksRXck74_lvG_Fohv0AYVLULqarQbAWrPj5ydDfIj8AX04M5DLVea58S7jhdh"/>
+</div>
+<span class="text-body-lg font-medium">S. O'Neill (Security)</span>
+</div>
+</div>
+<div class="hidden md:block">
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- More Load Action -->
+<div class="flex justify-center pt-4">
+<button class="flex items-center gap-2 text-primary font-semibold hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Load Older Records</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg shadow-[0_-8px_24px_rgba(0,0,0,0.08)] rounded-t-3xl z-50 tonal-shift">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-200 ease-out scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-inter label-md font-medium tracking-wide">Audit</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-100 rounded-2xl px-5 py-2 transition-all duration-200 ease-out scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="font-inter label-md font-medium tracking-wide">Emergency</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-200 ease-out scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-inter label-md font-medium tracking-wide">Directory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-200 ease-out scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter label-md font-medium tracking-wide">Settings</span>
+</a>
+</nav>
+</body></html>

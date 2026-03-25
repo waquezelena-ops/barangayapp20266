@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Staff Operations Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#444651",
+                        "surface-container-low": "#f3f4f6",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-variant": "#e1e2e4",
+                        "outline-variant": "#c5c5d3",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-container": "#90a8ff",
+                        "inverse-surface": "#2e3132",
+                        "inverse-primary": "#b6c4ff",
+                        "on-error": "#ffffff",
+                        "outline": "#757682",
+                        "tertiary-fixed": "#ffdad7",
+                        "tertiary-container": "#860011",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f8f9fb",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-container-highest": "#e1e2e4",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e7e8ea",
+                        "on-secondary-fixed": "#002113",
+                        "background": "#f8f9fb",
+                        "primary-container": "#1e3a8a",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeef0",
+                        "tertiary": "#5c0008",
+                        "on-secondary-container": "#00714d",
+                        "on-tertiary-fixed": "#410004",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "surface-dim": "#d9dadc",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006c49",
+                        "surface-bright": "#f8f9fb",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#f0f1f3",
+                        "primary": "#00236f",
+                        "surface-tint": "#4059aa",
+                        "on-tertiary-container": "#ff8a83",
+                        "on-primary-fixed": "#00164e"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md flex justify-between items-center px-6 h-16 w-full border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center">
+<img alt="User Profile" data-alt="Professional headshot of a barangay staff member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi-6AnBd6qdMI_iQvIAKQu8--chSYDv57_DPKAuYhsxKPrh4g-3yzhFd3t_c6p2th6wp3knLpMQbXhMfvK7-i2MmyMal1b8xmqfOSwquiY3nzboiaDcctIwk1AWXynf6hR8dG0Pt1ZPxuxgQRL7xawbNSAXMauK9hlQKQJB2eHgm-etGqaakwZ8eTFa15mRiAYLOfJNw4LZTP6yq-9RVa1V50gaZPVcuWQpAmDbJ7_tzSrqwAE4DuznciP_i_RP7yWqQGjlspmyYpC"/>
+</div>
+<h1 class="font-headline font-bold text-primary-container text-xl tracking-tight">Staff Operations</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-transform active:scale-95 relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<main class="mt-20 px-6 max-w-5xl mx-auto space-y-10">
+<!-- Offline Sync Indicator (Enhanced for prominence) -->
+<section class="flex items-center justify-between bg-surface-container-high/40 px-4 py-3 rounded-2xl border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="bg-secondary-container p-2 rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container text-lg" style="font-variation-settings: 'FILL' 1;">signal_wifi_off</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-label uppercase tracking-widest text-on-surface-variant font-bold">Local Environment</span>
+<span class="text-sm font-semibold text-on-surface">Offline Mode: Ready for field work</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-label font-bold text-secondary uppercase bg-secondary-container px-2 py-1 rounded-lg">WatermelonDB Active</span>
+</div>
+</section>
+<!-- Stats Row: Intentional Asymmetry -->
+<section class="grid grid-cols-12 gap-4">
+<div class="col-span-12 md:col-span-5 bg-primary-container text-on-primary rounded-[24px] p-6 shadow-xl relative overflow-hidden flex flex-col justify-between min-h-[160px]">
+<div class="z-10">
+<span class="text-on-primary/70 font-label text-xs uppercase tracking-widest">Active Operations</span>
+<h2 class="text-5xl font-bold mt-2">14</h2>
+</div>
+<div class="z-10 flex items-center gap-2 text-sm font-medium">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>6 pending sync to cloud</span>
+</div>
+<!-- Abstract BG Shape -->
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+</div>
+<div class="col-span-6 md:col-span-3 bg-surface-container-lowest border border-outline-variant/10 rounded-[24px] p-5 flex flex-col justify-between">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div>
+<h3 class="text-3xl font-bold text-on-surface">08</h3>
+<p class="text-xs font-medium text-on-surface-variant uppercase mt-1">Pending Docs</p>
+</div>
+</div>
+<div class="col-span-6 md:col-span-4 bg-surface-container-lowest border border-outline-variant/10 rounded-[24px] p-5 flex flex-col justify-between">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<h3 class="text-3xl font-bold text-on-surface">03</h3>
+<p class="text-xs font-medium text-on-surface-variant uppercase mt-1">Inventory Alerts</p>
+</div>
+</div>
+</section>
+<!-- Task List Section -->
+<section class="space-y-6">
+<div class="flex items-center justify-between px-2">
+<h2 class="text-xl font-headline font-semibold text-on-surface">Priority Operations</h2>
+<button class="text-primary font-label text-sm font-bold uppercase tracking-wider">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Task Item 1: Approve Documents -->
+<div class="bg-surface-container-lowest p-5 rounded-[24px] flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:bg-surface-container-low/50">
+<div class="flex items-start gap-4">
+<div class="mt-1 w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">Approve Documents</span>
+<span class="text-[10px] text-on-surface-variant font-medium">ID: #4402</span>
+</div>
+<h4 class="text-base font-semibold text-on-surface">Verify Barangay Clearance - Maria Santos</h4>
+<p class="text-sm text-on-surface-variant">Requested: 2 hours ago • For Employment (Local)</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-full text-sm font-bold bg-primary-container text-on-primary transition-transform active:scale-95 shadow-sm">Review</button>
+<button class="p-2.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Task Item 2: Update Inventory -->
+<div class="bg-surface-container-lowest p-5 rounded-[24px] flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:bg-surface-container-low/50">
+<div class="flex items-start gap-4">
+<div class="mt-1 w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">medical_services</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">Update Inventory</span>
+<span class="text-[10px] text-on-surface-variant font-medium">ID: #SYS-INV-102</span>
+</div>
+<h4 class="text-base font-semibold text-on-surface">Health Center Supplies Audit</h4>
+<p class="text-sm text-on-surface-variant">Last Audit: 15 days ago • 12 items below threshold</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-full text-sm font-bold bg-primary-container text-on-primary transition-transform active:scale-95 shadow-sm">Audit Now</button>
+<button class="p-2.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Task Item 3: Schedule Lupon Hearings -->
+<div class="bg-surface-container-lowest p-5 rounded-[24px] flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:bg-surface-container-low/50">
+<div class="flex items-start gap-4">
+<div class="mt-1 w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">gavel</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-surface-container-highest text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">Schedule Hearings</span>
+<span class="text-[10px] text-on-surface-variant font-medium">ID: #LUPON-55</span>
+</div>
+<h4 class="text-base font-semibold text-on-surface">Conflict Resolution: Case #22-09</h4>
+<p class="text-sm text-on-surface-variant">Status: Mediation Needed • Complainant: Reyes, R.</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 md:flex-none px-6 py-2.5 rounded-full text-sm font-bold bg-surface-container-highest text-on-surface transition-transform active:scale-95">Set Date</button>
+<button class="p-2.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Bento Grid -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-[#D1E2FF]/30 p-6 rounded-[24px] flex flex-col justify-between aspect-square md:aspect-auto md:h-40">
+<span class="material-symbols-outlined text-primary-container text-3xl">add_box</span>
+<span class="font-semibold text-primary-container text-sm leading-tight">Create New Resident Profile</span>
+</div>
+<div class="bg-secondary-container/20 p-6 rounded-[24px] flex flex-col justify-between aspect-square md:aspect-auto md:h-40">
+<span class="material-symbols-outlined text-secondary text-3xl">emergency_share</span>
+<span class="font-semibold text-on-secondary-container text-sm leading-tight">Emergency Broadcast</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#ffffff]/80 backdrop-blur-[15px] z-50 rounded-t-[24px] shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<a class="flex flex-col items-center justify-center bg-[#D1E2FF] text-[#001d4a] rounded-[16px] px-5 py-1.5 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Management</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 hover:bg-[#f3f4f6] rounded-[16px] active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">inventory</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 hover:bg-[#f3f4f6] rounded-[16px] active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Lupon</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 hover:bg-[#f3f4f6] rounded-[16px] active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Chat</span>
+</a>
+</nav>
+</body></html>

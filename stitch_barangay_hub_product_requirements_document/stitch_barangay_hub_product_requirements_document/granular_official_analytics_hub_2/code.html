@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Civic Sentinel - Analytics Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline": "#757682",
+              "on-primary-fixed": "#00164e",
+              "on-error-container": "#93000a",
+              "surface": "#f8f9fb",
+              "primary-fixed": "#dce1ff",
+              "primary": "#00236f",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "surface-container-lowest": "#ffffff",
+              "error": "#ba1a1a",
+              "secondary-fixed-dim": "#4edea3",
+              "surface-tint": "#4059aa",
+              "surface-container-high": "#e7e8ea",
+              "on-secondary-container": "#00714d",
+              "tertiary-fixed": "#ffdad7",
+              "on-primary-fixed-variant": "#264191",
+              "on-primary": "#ffffff",
+              "tertiary": "#5c0008",
+              "on-tertiary-fixed-variant": "#930013",
+              "background": "#f8f9fb",
+              "surface-container-highest": "#e1e2e4",
+              "surface-container": "#edeef0",
+              "secondary": "#006c49",
+              "on-surface-variant": "#444651",
+              "surface-bright": "#f8f9fb",
+              "on-tertiary-container": "#ff8a83",
+              "inverse-surface": "#2e3132",
+              "primary-container": "#1e3a8a",
+              "secondary-fixed": "#6ffbbe",
+              "on-primary-container": "#90a8ff",
+              "inverse-on-surface": "#f0f1f3",
+              "tertiary-container": "#860011",
+              "on-error": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "primary-fixed-dim": "#b6c4ff",
+              "secondary-container": "#6cf8bb",
+              "on-tertiary-fixed": "#410004",
+              "outline-variant": "#c5c5d3",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-variant": "#e1e2e4",
+              "error-container": "#ffdad6",
+              "on-surface": "#191c1e",
+              "on-background": "#191c1e",
+              "surface-container-low": "#f3f4f6",
+              "on-secondary-fixed": "#002113",
+              "inverse-primary": "#b6c4ff",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d9dadc"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-background min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none fixed top-0 w-full z-50">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-400" data-icon="analytics">analytics</span>
+<h1 class="text-blue-900 dark:text-blue-100 font-bold italic font-inter tracking-tight headline-sm font-semibold">The Civic Sentinel</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-full text-on-surface-variant hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+<span class="text-label-md font-medium">Filter by Zone</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Official Profile Avatar of a Barangay Leader" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM_bPL_u42hqi9pms93bKAoKLx_OWUmw-uUPtFOgHmoIglRG3X6fsLS4-4giZiwD_ozh2BOuaHnb-0RqK6cteBP6kWI2lCJFngIExYfgohk1awPEqwiErwD_H9EgTQwxeYsl7l6hsyBpOnO1jcZVuicDb8vfepS7N8Z808HCbe4EM1uhEOmK5V7vXNqzaMNcFBoqiEJC75EgARPKwO1QAJ8dhPQ7ykxwdnKvOY5ACfIuEixjJ6yeBjN65k0OCw7fsxMVpOM2WX14dE"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-200/50 dark:bg-slate-800/50 h-[1px] w-full"></div>
+</header>
+<main class="pt-24 px-6 max-w-screen-2xl mx-auto mb-12">
+<!-- Header Section with Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+<div>
+<p class="text-secondary font-semibold tracking-wider text-[11px] uppercase mb-1">Level 3 Authority</p>
+<h2 class="text-on-background font-bold text-3xl tracking-tight">Analytics Hub Overview</h2>
+<p class="text-on-surface-variant mt-1">Real-time governance monitoring for District 4.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-6 py-3 bg-surface-container-high rounded-full text-on-surface-variant font-semibold hover:bg-slate-200 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+                    Download Detailed PDF
+                </button>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-full font-semibold shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+                    Sync Data
+                </button>
+</div>
+</div>
+<!-- KPI Row: Intentional Asymmetry -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- SOS KPI (Urgent) -->
+<div class="bg-tertiary-container/10 p-6 rounded-3xl border-l-4 border-tertiary relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<span class="text-tertiary-container font-bold text-label-md uppercase tracking-widest">Active SOS Alerts</span>
+<span class="material-symbols-outlined text-tertiary animate-pulse" data-icon="emergency" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-extrabold text-on-surface tracking-tighter">04</span>
+<span class="text-tertiary font-medium text-sm">+2 from last hour</span>
+</div>
+<div class="mt-4 h-1 w-full bg-tertiary/10 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-3/4"></div>
+</div>
+</div>
+<!-- Clearances KPI -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-label-md uppercase tracking-widest">Pending Clearances</span>
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-extrabold text-on-surface tracking-tighter">128</span>
+<span class="text-secondary font-medium text-sm">82% processed</span>
+</div>
+<div class="mt-4 flex gap-1">
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full"></div>
+</div>
+</div>
+<!-- Health Visits KPI -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-bold text-label-md uppercase tracking-widest">Health Center Visits</span>
+<span class="material-symbols-outlined text-secondary" data-icon="medical_services">medical_services</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-extrabold text-on-surface tracking-tighter">42</span>
+<span class="text-on-surface-variant/60 font-medium text-sm">Daily Total</span>
+</div>
+<div class="mt-4 flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-300"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-400"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary text-white text-[10px] flex items-center justify-center font-bold">+39</div>
+</div>
+</div>
+</div>
+<!-- Main Data Visualization Grid (Bento Style) -->
+<div class="bento-grid">
+<!-- Weekly Incident Trends (Large) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-title-md font-bold text-on-surface">Weekly Incident Trends</h3>
+<p class="text-on-surface-variant text-sm">Comparison of emergency dispatch categories</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[11px] font-bold uppercase text-on-surface-variant">Medical</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="text-[11px] font-bold uppercase text-on-surface-variant">Security</span>
+</div>
+</div>
+</div>
+<div class="flex-grow flex items-end justify-between h-64 gap-2 px-4">
+<!-- Visual Chart Placeholder (CSS Bars for Line Chart Feel) -->
+<div class="relative w-full h-full flex items-end gap-6 group">
+<div class="flex-1 bg-surface-container-low rounded-t-xl relative group h-full">
+<div class="absolute bottom-1/4 left-0 right-0 h-1 bg-primary rounded-full z-10"></div>
+<div class="absolute bottom-1/3 left-0 right-0 h-1 bg-tertiary rounded-full z-10 opacity-60"></div>
+<span class="absolute -bottom-6 left-0 right-0 text-center text-[10px] font-bold text-outline uppercase">Mon</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-t-xl relative h-full">
+<div class="absolute bottom-1/2 left-0 right-0 h-1 bg-primary rounded-full z-10"></div>
+<div class="absolute bottom-1/4 left-0 right-0 h-1 bg-tertiary rounded-full z-10 opacity-60"></div>
+<span class="absolute -bottom-6 left-0 right-0 text-center text-[10px] font-bold text-outline uppercase">Tue</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-t-xl relative h-full">
+<div class="absolute bottom-2/3 left-0 right-0 h-1 bg-primary rounded-full z-10"></div>
+<div class="absolute bottom-1/2 left-0 right-0 h-1 bg-tertiary rounded-full z-10 opacity-60"></div>
+<span class="absolute -bottom-6 left-0 right-0 text-center text-[10px] font-bold text-outline uppercase">Wed</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-t-xl relative h-full">
+<div class="absolute bottom-1/3 left-0 right-0 h-1 bg-primary rounded-full z-10"></div>
+<div class="absolute bottom-3/4 left-0 right-0 h-1 bg-tertiary rounded-full z-10 opacity-60"></div>
+<span class="absolute -bottom-6 left-0 right-0 text-center text-[10px] font-bold text-outline uppercase">Thu</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-t-xl relative h-full">
+<div class="absolute bottom-3/4 left-0 right-0 h-1 bg-primary rounded-full z-10"></div>
+<div class="absolute bottom-1/2 left-0 right-0 h-1 bg-tertiary rounded-full z-10 opacity-60"></div>
+<span class="absolute -bottom-6 left-0 right-0 text-center text-[10px] font-bold text-outline uppercase">Fri</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-t-xl relative h-full">
+<div class="absolute bottom-1/2 left-0 right-0 h-1 bg-primary rounded-full z-10"></div>
+<div class="absolute bottom-1/3 left-0 right-0 h-1 bg-tertiary rounded-full z-10 opacity-60"></div>
+<span class="absolute -bottom-6 left-0 right-0 text-center text-[10px] font-bold text-outline uppercase">Sat</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-t-xl relative h-full">
+<div class="absolute bottom-1/4 left-0 right-0 h-1 bg-primary rounded-full z-10"></div>
+<div class="absolute bottom-1/4 left-0 right-0 h-1 bg-tertiary rounded-full z-10 opacity-60"></div>
+<span class="absolute -bottom-6 left-0 right-0 text-center text-[10px] font-bold text-outline uppercase">Sun</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Document Processing Throughput (Circular) -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 bg-primary text-on-primary p-8 rounded-[2rem] shadow-xl relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-title-md font-bold mb-1">Document Throughput</h3>
+<p class="text-on-primary-container text-xs mb-8 uppercase tracking-widest font-bold">Target vs. Actual</p>
+<div class="flex items-center justify-center py-4">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-primary-container" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-secondary-container rounded-full" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="110" stroke-width="12"></circle>
+</svg>
+<div class="absolute text-center">
+<span class="text-4xl font-extrabold block">75%</span>
+<span class="text-[10px] uppercase font-bold text-on-primary-container">Efficiency</span>
+</div>
+</div>
+</div>
+<div class="mt-8 space-y-3">
+<div class="flex justify-between text-xs font-bold uppercase">
+<span>Target approvals</span>
+<span>200/day</span>
+</div>
+<div class="flex justify-between text-xs font-bold uppercase">
+<span>Actual approvals</span>
+<span>150/day</span>
+</div>
+</div>
+</div>
+<!-- Background decorative element -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16"></div>
+</div>
+<!-- Health Inventory (Bar Chart) -->
+<div class="col-span-12 md:col-span-6 lg:col-span-5 bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm">
+<h3 class="text-title-md font-bold text-on-surface mb-6">Health Inventory Status</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-label-md font-bold text-on-surface-variant uppercase">
+<span>Vaccines (Astra/Phizer)</span>
+<span class="text-secondary">85%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-label-md font-bold text-on-surface-variant uppercase">
+<span>PPE Kits</span>
+<span class="text-error">22%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error w-[22%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-label-md font-bold text-on-surface-variant uppercase">
+<span>First Aid Supplies</span>
+<span class="text-primary">64%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[64%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-container">
+<button class="text-primary font-bold text-sm flex items-center gap-2">
+                        View Detailed Log
+                        <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Critical System Alerts -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-low p-8 rounded-[2rem]">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<h3 class="text-title-md font-bold text-on-surface">Critical System Alerts</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[20px]" data-icon="battery_alert">battery_alert</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Low Battery: SOS Sensor Z-14</p>
+<p class="text-[11px] text-on-surface-variant">Zone 4 - Plaza Square</p>
+</div>
+</div>
+<span class="text-[11px] font-bold text-outline uppercase">2m ago</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="sync_problem">sync_problem</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Database Sync Latency</p>
+<p class="text-[11px] text-on-surface-variant">Main Registry Hub</p>
+</div>
+</div>
+<span class="text-[11px] font-bold text-outline uppercase">15m ago</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/50 rounded-2xl">
+<div class="flex items-center gap-4 opacity-50">
+<div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 text-[20px]" data-icon="router">router</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Offline Gateway: Hub-09</p>
+<p class="text-[11px] text-on-surface-variant">Residential Block B</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full uppercase">Resolved</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden glass-nav shadow-[0_-8px_24px_rgba(0,0,0,0.08)] fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-3xl">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1.5 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Overview</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1.5 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">SOS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1.5 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Health</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-blue-100/50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 rounded-xl px-4 py-1.5 transition-transform active:scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="trending_up" data-weight="fill" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Trends</span>
+</div>
+</nav>
+</body></html>

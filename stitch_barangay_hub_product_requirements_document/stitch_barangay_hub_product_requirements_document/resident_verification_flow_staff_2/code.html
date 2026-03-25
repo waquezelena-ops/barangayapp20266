@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#ffffff",
+              "surface-container-low": "#f3f4f6",
+              "surface-container": "#edeef0",
+              "on-background": "#191c1e",
+              "error": "#ba1a1a",
+              "on-tertiary-container": "#ff8a83",
+              "on-secondary": "#ffffff",
+              "on-surface-variant": "#444651",
+              "outline": "#757682",
+              "surface-bright": "#f8f9fb",
+              "on-error-container": "#93000a",
+              "background": "#f8f9fb",
+              "on-primary-fixed": "#00164e",
+              "surface-container-highest": "#e1e2e4",
+              "primary": "#00236f",
+              "surface-tint": "#4059aa",
+              "surface-container-high": "#e7e8ea",
+              "inverse-primary": "#b6c4ff",
+              "surface-dim": "#d9dadc",
+              "on-primary-container": "#90a8ff",
+              "inverse-surface": "#2e3132",
+              "primary-fixed": "#dce1ff",
+              "tertiary-fixed": "#ffdad7",
+              "tertiary": "#5c0008",
+              "inverse-on-surface": "#f0f1f3",
+              "on-secondary-container": "#00714d",
+              "primary-fixed-dim": "#b6c4ff",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "tertiary-container": "#860011",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#006c49",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed-variant": "#930013",
+              "on-tertiary-fixed": "#410004",
+              "on-secondary-fixed-variant": "#005236",
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#6cf8bb",
+              "on-surface": "#191c1e",
+              "secondary-fixed-dim": "#4edea3",
+              "on-secondary-fixed": "#002113",
+              "error-container": "#ffdad6",
+              "surface": "#f8f9fb",
+              "secondary-fixed": "#6ffbbe",
+              "surface-variant": "#e1e2e4",
+              "outline-variant": "#c5c5d3",
+              "primary-container": "#1e3a8a",
+              "on-primary-fixed-variant": "#264191"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(15px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 backdrop-blur-md shadow-sm flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#1E3A8A]" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+<h1 class="text-lg font-bold text-[#1E3A8A] tracking-tighter">Civic Sentinel</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64" placeholder="Find unverified residents..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-[#1E3A8A]">search</span>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto space-y-10">
+<!-- Header Section & Sync Indicator -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<p class="text-[0.75rem] font-medium tracking-wide uppercase text-secondary mb-1">Internal Operations</p>
+<h2 class="text-2xl font-semibold tracking-tight">Resident Verification</h2>
+</div>
+<div class="flex items-center gap-2 bg-secondary-container/30 px-3 py-1.5 rounded-full self-start">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<span class="text-[11px] font-medium tracking-wide uppercase text-on-secondary-container">Sync Ready</span>
+</div>
+</section>
+<!-- Filter Tabs (Asymmetric Layout) -->
+<nav class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+<button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap">All Unverified (12)</button>
+<button class="bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high px-6 py-2.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap">In Review</button>
+<button class="bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high px-6 py-2.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap">Action Required</button>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<!-- Resident List (Bento Grid Style Column) -->
+<div class="lg:col-span-5 space-y-6">
+<h3 class="text-[11px] font-medium tracking-wide uppercase text-outline px-2">Pending Residents</h3>
+<div class="space-y-4">
+<!-- Resident Item 1 (Selected/Expanded Context) -->
+<div class="bg-surface-container-lowest p-5 rounded-full shadow-sm flex items-center justify-between group cursor-pointer border-2 border-primary/10">
+<div class="flex items-center gap-4">
+<div class="relative w-14 h-14 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young adult male" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU8XfCung8w8Sc23vJ--VsL3-JmzFdvWi3UaG8-79yf_uOVjX5tAHNyj6CnTSWLYomwjT_l51F2NjDXqvXcKrXYodtPkKfv6WEW6j9QgzPRBQPwzpudaagsutx07EyobHAfZ8dGrodfaKBs-pATXXHVWyKWQHkWDLWvKdfFEbDw4UrY7BkrV-TorzhfoAKKgzkAZ7NKo_APjo3J-M6WNaC-ot6N-PpdCdqg3C3UesalzAkpAkFurhqwEt1OpXlU3jJNnCu1ZhzbyA5"/>
+</div>
+<div>
+<h4 class="font-semibold text-on-surface">Mateo Rodriguez</h4>
+<p class="text-xs text-outline">Joined Oct 24, 2023</p>
+</div>
+</div>
+<span class="bg-error-container/20 text-error text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Needs Verification</span>
+</div>
+<!-- Resident Item 2 -->
+<div class="bg-surface-container-low/50 hover:bg-surface-container-low p-5 rounded-full flex items-center justify-between group cursor-pointer transition-colors">
+<div class="flex items-center gap-4">
+<div class="relative w-14 h-14 rounded-full overflow-hidden bg-surface-container grayscale opacity-80">
+<img class="w-full h-full object-cover" data-alt="Portrait of a smiling young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBooiT9H5YzO707HEI9-t7qvmxvPeeOB88SZDoZb6c1gY3cDzpKX4XzxJrdwoE2LHaJFTrRck7qigAITabpBx6oKvjADPUidbJLQ3HH5DbMOoEFWSSlkUjDocKEK_08_tlVwc0MX8XWluwhaIEqdJDyAewo3VIOj2wIjkcMpCGWcSsRGdjMlE1UTGG5mRbhNfEiM_869tqPlaisYmf7yLL0vVBWduEUZ-p7MEQY81YHg6qayVmbSCA0WqWq1RUMQgf-ACVi7bs1uCD-"/>
+</div>
+<div>
+<h4 class="font-semibold text-on-surface-variant">Sofia Chen</h4>
+<p class="text-xs text-outline">Joined Oct 23, 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+<!-- Resident Item 3 -->
+<div class="bg-surface-container-low/50 hover:bg-surface-container-low p-5 rounded-full flex items-center justify-between group cursor-pointer transition-colors">
+<div class="flex items-center gap-4">
+<div class="relative w-14 h-14 rounded-full overflow-hidden bg-surface-container grayscale opacity-80">
+<img class="w-full h-full object-cover" data-alt="Smiling man with beard portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcgsO50IFTwpvlNhfFilEUwK9lzvIDNXQJcF16N7rJs5BScVbKPwlsnKa261_AbIT8RV1imEAP6-wOpPBmnSPNaVsCkO6nsKRcjsTkAMwgE2usNQjs2IIexkpd2iXVU-xc8QHV5vMqqmDg2zxpuXyIoqMB0VwGD8glhktXrOrTgkQgtecr7--aSyqAGM4kLZRkr4GuJo8NOxbZmzthxIP0QS-1j7GCwV0_LwIG_1gKFCJnslFdliL7hKvVA5F-CrGeLqHtYGXiNHXJ"/>
+</div>
+<div>
+<h4 class="font-semibold text-on-surface-variant">David Okafor</h4>
+<p class="text-xs text-outline">Joined Oct 22, 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Detailed Verification Card (Intentional Asymmetry) -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-sm border border-outline-variant/10">
+<div class="p-8 space-y-8">
+<!-- Profile Header -->
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="w-32 h-32 rounded-3xl overflow-hidden bg-surface-container shrink-0 rotate-3">
+<img class="w-full h-full object-cover -rotate-3 hover:scale-110 transition-transform duration-500" data-alt="Profile photo of Mateo Rodriguez for verification" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHWNczSo46inwU_d2qNaIKkPoukTDlCa73JP2bD5tPYNKsLYMwWUNJ8ajyZ1z_k4PfNgnWmg2bKl96h7V7qkt3V4vYKniodulFCcv4K8v5hKszAY5nSB49LQc4CK1H1CNTlgkZkyV2li9ojiKcuPNH_I1hgumNCT7tkKx2-BG0mtD2V_8dq8Z8GECiKNolhF4siZ6L4wDk_sGhfCgacIzH4EYgcPg6lyB0b63uVBLrus507aaEMaPsUaWYnTLoOW8SjzuEwlZuHFZS"/>
+</div>
+<div class="space-y-4">
+<div>
+<h3 class="text-3xl font-bold tracking-tight text-primary">Mateo Rodriguez</h3>
+<p class="text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                        Unit 402, Azure Heights, Zone 4
+                                    </p>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold">Age</p>
+<p class="font-semibold">28 Years</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold">Phone</p>
+<p class="font-semibold">+63 917 123 4567</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Document Preview Section -->
+<div class="bg-surface-container-low rounded-3xl p-6 space-y-4">
+<div class="flex justify-between items-center">
+<h4 class="text-sm font-bold uppercase tracking-wide">Verification Documents</h4>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold">2 Files Uploaded</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- ID Preview -->
+<div class="relative group cursor-zoom-in">
+<div class="aspect-video rounded-xl overflow-hidden bg-white border border-outline-variant/20 shadow-sm">
+<img class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform" data-alt="Blurred generic identification card document" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmtUn4WDi4SyXaRpay92WTzcuPMO5XBCzS6oHmUbwqEhhcXh8lv0wxTGA1I916duvtWEcgwLnB538ouM1XknNsMpcPilzzcY4BNVPBg2fB5veqLDPjXTn7NkxXFROO47kYNpLnxbDLeo1HOMBP0Sou_q2j8QgEVfXcCjeNcKRuTXP0vvbOB1HyLrNaS9fqexWTUUk89-t2dhH9oWm2wyjmH4_efR1lSMXzHwd3h3rXW60LS445S9tXrb1ceZP-J2JJ50HIBjFI90GQ"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
+</div>
+</div>
+<p class="mt-2 text-xs font-semibold px-1">National ID_Front.jpg</p>
+</div>
+<!-- Residency Preview -->
+<div class="relative group cursor-zoom-in">
+<div class="aspect-video rounded-xl overflow-hidden bg-white border border-outline-variant/20 shadow-sm">
+<img class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform" data-alt="Official utility bill document for proof of address" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiLVwTrj77NjEeBeHg6TNG3AnRO4UJUWKCDyzWNI8Ae__E0G0-D_rm6N2WBLsGsSHdsoNuf8Q3rghjJVRBwOV171P8lCG4-6bGzBi0c0R5TAd7WCYejFHACxkxbkSlia8nHtlHVLceXSENp26SEcfsFBPgSqb7u6f8O--Sk2RYeDtL0i46gNkUkLwGAO1yaCJA66VB5tj5_rvj6X19hPdk9bUIuNRZraYnzcLsvEufX2EEnGAUJSVNNs4RDv_R6Bf7hPY3w7cNGhkV"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
+</div>
+</div>
+<p class="mt-2 text-xs font-semibold px-1">Meralco_Bill_Sept.pdf</p>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-col sm:flex-row gap-3 pt-4">
+<button class="flex-1 bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-4 rounded-full font-bold shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+                                Approve Verification
+                            </button>
+<button class="flex-1 bg-surface-container-high text-on-surface-variant px-6 py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-lg">contact_support</span>
+                                Request Info
+                            </button>
+<button class="px-6 py-4 rounded-full font-bold text-error hover:bg-error-container/10 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">block</span>
+                                Deny
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#ffffff]/80 backdrop-blur-lg shadow-[0_-8px_24px_rgba(25,28,30,0.08)] rounded-t-[24px] z-50">
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 transition-all" href="#">
+<span class="material-symbols-outlined">pending_actions</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Requests</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#D1E2FF] text-[#001d3d] rounded-2xl px-5 py-1.5 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Residents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 transition-all" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] px-5 py-1.5 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

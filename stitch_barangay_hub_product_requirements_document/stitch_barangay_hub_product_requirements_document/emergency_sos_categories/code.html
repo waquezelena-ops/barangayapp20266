@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency SOS - Civic Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed": "#00164e",
+              "primary-fixed-dim": "#b6c4ff",
+              "on-primary-fixed-variant": "#264191",
+              "on-error-container": "#93000a",
+              "on-background": "#191c1e",
+              "tertiary": "#5c0008",
+              "surface-dim": "#d9dadc",
+              "secondary-fixed-dim": "#4edea3",
+              "on-secondary-fixed": "#002113",
+              "on-primary": "#ffffff",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "outline-variant": "#c5c5d3",
+              "secondary-fixed": "#6ffbbe",
+              "on-surface": "#191c1e",
+              "inverse-on-surface": "#f0f1f3",
+              "outline": "#757682",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#444651",
+              "primary-container": "#1e3a8a",
+              "surface-container-low": "#f3f4f6",
+              "on-tertiary-fixed-variant": "#930013",
+              "surface-container": "#edeef0",
+              "primary": "#00236f",
+              "inverse-surface": "#2e3132",
+              "inverse-primary": "#b6c4ff",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#dce1ff",
+              "surface-container-high": "#e7e8ea",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface": "#f8f9fb",
+              "tertiary-fixed": "#ffdad7",
+              "surface-container-highest": "#e1e2e4",
+              "tertiary-container": "#860011",
+              "surface-variant": "#e1e2e4",
+              "error": "#ba1a1a",
+              "on-tertiary-container": "#ff8a83",
+              "on-primary-container": "#90a8ff",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-tint": "#4059aa",
+              "background": "#f8f9fb",
+              "secondary-container": "#6cf8bb",
+              "on-error": "#ffffff",
+              "on-secondary-container": "#00714d",
+              "surface-bright": "#f8f9fb",
+              "on-tertiary-fixed": "#410004",
+              "secondary": "#006c49"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sos-pulse {
+            box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(186, 26, 26, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fb]/80 dark:bg-[#191c1e]/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Resident Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a male resident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5S1uMiU3To7G8qLaufqimoptvREBC4soLiztmz6FV4tA__EfCNb6gZVoBahaI8QsDMSDd15YOA-8ZAdJ6HNRg08R_KS3ul8jHbf5EgwJKr7UShqqJrxPlnIiQmNF5R9EVE5UkQ-KkVpDMUkKU2nZLV4EiNrTaALH5QipBr1hupH1UTqCSwFlID7xCQoFhFvUljYqDf4PJBhZpz6cSWFtbamO_2PuTvN7lvuUlReMiUE0zowGavAksbK7mY4w3YTykIMnhYzbqeDLy"/>
+</div>
+<span class="font-inter headline-sm font-semibold tracking-tight text-[#1E3A8A] dark:text-[#D1E2FF] text-lg font-bold">Civic Sentinel</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full transition-all duration-200 ease-in-out active:scale-95 hover:bg-[#f3f4f6] dark:hover:bg-[#44474e] text-[#44474e] dark:text-[#c4c6cf]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 mb-24 px-6 py-8 max-w-2xl mx-auto w-full">
+<!-- Urgent Header Section -->
+<section class="mb-10 text-center">
+<h1 class="text-display-md font-bold text-on-background mb-2 tracking-tight">Emergency Center</h1>
+<p class="text-body-lg text-on-surface-variant max-w-md mx-auto">Select a category below to trigger an immediate alert. Help is standing by 24/7.</p>
+</section>
+<!-- SOS Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Medical Emergency Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col justify-between transition-all duration-200 group active:scale-[0.98]">
+<div>
+<div class="w-12 h-12 rounded-xl bg-error-container flex items-center justify-center mb-4 text-error">
+<span class="material-symbols-outlined text-3xl" data-icon="medical_services">medical_services</span>
+</div>
+<h2 class="text-headline-sm font-semibold text-on-surface mb-2">Medical Emergency</h2>
+<p class="text-body-lg text-on-surface-variant mb-6">Chest pain, severe injury, breathing difficulty, or fainting.</p>
+</div>
+<button class="w-full bg-error text-on-error py-4 rounded-full font-semibold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+<span class="text-label-md uppercase tracking-widest">Hold to Trigger</span>
+</button>
+</div>
+<!-- Police / Security Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col justify-between transition-all duration-200 group active:scale-[0.98]">
+<div>
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-4 text-on-primary-container">
+<span class="material-symbols-outlined text-3xl" data-icon="local_police">local_police</span>
+</div>
+<h2 class="text-headline-sm font-semibold text-on-surface mb-2">Police &amp; Security</h2>
+<p class="text-body-lg text-on-surface-variant mb-6">Crime in progress, intruder, or immediate threat to safety.</p>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-full font-semibold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+<span class="text-label-md uppercase tracking-widest">Hold to Trigger</span>
+</button>
+</div>
+<!-- Fire Emergency Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col justify-between transition-all duration-200 group active:scale-[0.98]">
+<div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center mb-4 text-tertiary">
+<span class="material-symbols-outlined text-3xl" data-icon="fire_truck">fire_truck</span>
+</div>
+<h2 class="text-headline-sm font-semibold text-on-surface mb-2">Fire / Gas Leak</h2>
+<p class="text-body-lg text-on-surface-variant mb-6">Visible flames, heavy smoke, or strong smell of gas.</p>
+</div>
+<button class="w-full bg-tertiary text-on-tertiary py-4 rounded-full font-semibold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+<span class="text-label-md uppercase tracking-widest">Hold to Trigger</span>
+</button>
+</div>
+<!-- Natural Disaster Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col justify-between transition-all duration-200 group active:scale-[0.98]">
+<div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center mb-4 text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl" data-icon="flood">flood</span>
+</div>
+<h2 class="text-headline-sm font-semibold text-on-surface mb-2">Natural Disaster</h2>
+<p class="text-body-lg text-on-surface-variant mb-6">Severe flooding, earthquake, or extreme storm damage.</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-4 rounded-full font-semibold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+<span class="text-label-md uppercase tracking-widest">Hold to Trigger</span>
+</button>
+</div>
+</div>
+<!-- Location Context Card -->
+<section class="mt-10">
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col md:flex-row items-center gap-6">
+<div class="w-full md:w-32 h-32 rounded-lg overflow-hidden bg-surface-container-highest relative">
+<img alt="Location Map" class="w-full h-full object-cover opacity-60" data-alt="A stylized minimalist map of a city neighborhood" data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBICcRrdbS9wGm0sc7AOjvuyA4mfXrvdrlfW1bagYrc-qc7D9LpPT6m17f7aaW57KL0LBev7cBiaH-d6PN4vViXmlh7bK_bRrWIFllK1LIhTxrhDmkKf3z9OG_gVWSPdOdcg6Oh0bfkb_2VOQy5_q4Tm4SiM8BFfHCm-wkOc7pmT5XdvNmQnlj4j1xlKxjEoTjztTgMDbTRid7bCritOp7ix3H0utHYoq69k8vSLFpdNrruFmpXSW38KSC9VR_qaOu_5cqlmYAue9yn"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<span class="text-label-md text-primary font-bold uppercase tracking-widest">Your Current Location</span>
+<h3 class="text-title-md font-semibold text-on-surface mt-1">Building 4, Apartment 302</h3>
+<p class="text-body-lg text-on-surface-variant">Central Heights Resident Complex</p>
+<p class="text-label-md text-outline mt-2 italic">Alerts will automatically include your precise GPS coordinates.</p>
+</div>
+</div>
+</section>
+<!-- Secondary Help Action -->
+<section class="mt-12 mb-8 text-center">
+<p class="text-body-lg text-on-surface-variant mb-4">Not an emergency?</p>
+<button class="px-8 py-3 bg-surface-container-high text-on-surface-variant rounded-full font-semibold hover:bg-surface-container-highest transition-colors active:scale-95">
+                Contact Building Concierge
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-4 pb-2 bg-white/80 dark:bg-[#191c1e]/80 backdrop-blur-[15px] rounded-t-[24px] z-50 shadow-[0_-8px_24px_rgba(25,28,30,0.08)]">
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1 hover:text-[#1E3A8A] dark:hover:text-white transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Hub</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#D1E2FF] dark:bg-[#004494] text-[#001d4a] dark:text-[#d1e2ff] rounded-full px-5 py-1 transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1 hover:text-[#1E3A8A] dark:hover:text-white transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] px-5 py-1 hover:text-[#1E3A8A] dark:hover:text-white transition-transform duration-200 scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-[11px] font-medium tracking-wide uppercase mt-1">Settings</span>
+</a>
+</nav>
+<!-- Urgent Floating Indicator (Only for high alert screen) -->
+<div class="fixed bottom-24 right-6 pointer-events-none">
+<div class="w-12 h-12 bg-error rounded-full sos-pulse flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+</div>
+</body></html>
